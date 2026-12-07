@@ -71,11 +71,11 @@ public class GridViewSort
                 (y2, y1) = (y1, y2);
             }
 
-            PathSegmentCollection pathSegmentCollection = [ new LineSegment(new Point(x2, y1), true), new LineSegment(new Point(x3, y2), true) ];
+            PathSegmentCollection pathSegmentCollection = [new LineSegment(new Point(x2, y1), true), new LineSegment(new Point(x3, y2), true)];
 
             PathFigure pathFigure = new(new Point(x1, y1), pathSegmentCollection, true);
 
-            PathFigureCollection pathFigureCollection = [ pathFigure ];
+            PathFigureCollection pathFigureCollection = [pathFigure];
 
             return new PathGeometry(pathFigureCollection);
         }
@@ -83,29 +83,65 @@ public class GridViewSort
     #endregion SortGlyphAdorner nested class
 
     #region Public attached properties
-    public static bool GetAutoSort(DependencyObject obj) => (bool)obj.GetValue(AutoSortProperty);
+    public static bool GetAutoSort(DependencyObject obj)
+    {
+        return (bool)obj.GetValue(AutoSortProperty);
+    }
 
-    public static ICommand GetCommand(DependencyObject obj) => (ICommand)obj.GetValue(CommandProperty);
+    public static ICommand GetCommand(DependencyObject obj)
+    {
+        return (ICommand)obj.GetValue(CommandProperty);
+    }
 
-    public static string GetPropertyName(DependencyObject obj) => (string)obj.GetValue(PropertyNameProperty);
+    public static string GetPropertyName(DependencyObject obj)
+    {
+        return (string)obj.GetValue(PropertyNameProperty);
+    }
 
-    public static bool GetShowSortGlyph(DependencyObject obj) => (bool)obj.GetValue(ShowSortGlyphProperty);
+    public static bool GetShowSortGlyph(DependencyObject obj)
+    {
+        return (bool)obj.GetValue(ShowSortGlyphProperty);
+    }
 
-    public static ImageSource GetSortGlyphAscending(DependencyObject obj) => (ImageSource)obj.GetValue(SortGlyphAscendingProperty);
+    public static ImageSource GetSortGlyphAscending(DependencyObject obj)
+    {
+        return (ImageSource)obj.GetValue(SortGlyphAscendingProperty);
+    }
 
-    public static ImageSource GetSortGlyphDescending(DependencyObject obj) => (ImageSource)obj.GetValue(SortGlyphDescendingProperty);
+    public static ImageSource GetSortGlyphDescending(DependencyObject obj)
+    {
+        return (ImageSource)obj.GetValue(SortGlyphDescendingProperty);
+    }
 
-    public static void SetAutoSort(DependencyObject obj, bool value) => obj.SetValue(AutoSortProperty, value);
+    public static void SetAutoSort(DependencyObject obj, bool value)
+    {
+        obj.SetValue(AutoSortProperty, value);
+    }
 
-    public static void SetCommand(DependencyObject obj, ICommand value) => obj.SetValue(CommandProperty, value);
+    public static void SetCommand(DependencyObject obj, ICommand value)
+    {
+        obj.SetValue(CommandProperty, value);
+    }
 
-    public static void SetPropertyName(DependencyObject obj, string value) => obj.SetValue(PropertyNameProperty, value);
+    public static void SetPropertyName(DependencyObject obj, string value)
+    {
+        obj.SetValue(PropertyNameProperty, value);
+    }
 
-    public static void SetShowSortGlyph(DependencyObject obj, bool value) => obj.SetValue(ShowSortGlyphProperty, value);
+    public static void SetShowSortGlyph(DependencyObject obj, bool value)
+    {
+        obj.SetValue(ShowSortGlyphProperty, value);
+    }
 
-    public static void SetSortGlyphAscending(DependencyObject obj, ImageSource value) => obj.SetValue(SortGlyphAscendingProperty, value);
+    public static void SetSortGlyphAscending(DependencyObject obj, ImageSource value)
+    {
+        obj.SetValue(SortGlyphAscendingProperty, value);
+    }
 
-    public static void SetSortGlyphDescending(DependencyObject obj, ImageSource value) => obj.SetValue(SortGlyphDescendingProperty, value);
+    public static void SetSortGlyphDescending(DependencyObject obj, ImageSource value)
+    {
+        obj.SetValue(SortGlyphDescendingProperty, value);
+    }
 
     public static readonly DependencyProperty AutoSortProperty =
         DependencyProperty.RegisterAttached(
@@ -169,9 +205,15 @@ public class GridViewSort
     #endregion Public attached properties
 
     #region Private attached properties
-    private static GridViewColumnHeader GetSortedColumnHeader(DependencyObject obj) => (GridViewColumnHeader)obj.GetValue(SortedColumnHeaderProperty);
+    private static GridViewColumnHeader GetSortedColumnHeader(DependencyObject obj)
+    {
+        return (GridViewColumnHeader)obj.GetValue(SortedColumnHeaderProperty);
+    }
 
-    private static void SetSortedColumnHeader(DependencyObject obj, GridViewColumnHeader value) => obj.SetValue(SortedColumnHeaderProperty, value);
+    private static void SetSortedColumnHeader(DependencyObject obj, GridViewColumnHeader value)
+    {
+        obj.SetValue(SortedColumnHeaderProperty, value);
+    }
 
     private static readonly DependencyProperty SortedColumnHeaderProperty =
         DependencyProperty.RegisterAttached("SortedColumnHeader", typeof(GridViewColumnHeader), typeof(GridViewSort), new UIPropertyMetadata(null));

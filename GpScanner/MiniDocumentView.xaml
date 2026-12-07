@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="GpScanner.MiniDocumentView"
+﻿<UserControl
+    x:Class="GpScanner.MiniDocumentView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Extensions="clr-namespace:Extensions;assembly=Extensions"
@@ -23,43 +24,34 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock VerticalAlignment="Center"
-                        AutomationProperties.Name="{twainctrl:Loc DOCUMENT}"
-                        Text="{twainctrl:Loc DOCUMENT}" />
+                    <TextBlock VerticalAlignment="Center" AutomationProperties.Name="{twainctrl:Loc DOCUMENT}" Text="{twainctrl:Loc DOCUMENT}" />
                     <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
                     <Button twainctrl:Policy.PolicyName="ResimSilGeriAl" Command="{Binding TwainCtrl.ResimSilGeriAl}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/undo.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/undo.png" />
                     </Button>
-                    <Button twainctrl:Policy.PolicyName="Tümünüİşaretle"
+                    <Button
+                        twainctrl:Policy.PolicyName="Tümünüİşaretle"
                         AutomationProperties.Name="{twainctrl:Loc ALL}"
                         BorderBrush="Cyan"
                         Command="{Binding TwainCtrl.Tümünüİşaretle}"
                         ToolTip="{twainctrl:Loc ALL}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/selectall.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/selectall.png" />
                     </Button>
-                    <Button twainctrl:Policy.PolicyName="TümününİşaretiniKaldır"
+                    <Button
+                        twainctrl:Policy.PolicyName="TümününİşaretiniKaldır"
                         AutomationProperties.Name="{twainctrl:Loc NONE}"
                         Command="{Binding TwainCtrl.TümününİşaretiniKaldır}"
                         ToolTip="{twainctrl:Loc NONE}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/none.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/none.png" />
                     </Button>
-                    <Button twainctrl:Policy.PolicyName="Tersiniİşaretle"
+                    <Button
+                        twainctrl:Policy.PolicyName="Tersiniİşaretle"
                         AutomationProperties.Name="{twainctrl:Loc REVERSE}"
                         Command="{Binding TwainCtrl.Tersiniİşaretle}"
                         ToolTip="{twainctrl:Loc REVERSE}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/inverse.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/inverse.png" />
                     </Button>
-                    <Button twainctrl:Policy.PolicyName="InsertClipBoardImage"
-                        BorderBrush="Cyan"
-                        Command="{Binding TwainCtrl.InsertClipBoardImage}">
+                    <Button twainctrl:Policy.PolicyName="InsertClipBoardImage" BorderBrush="Cyan" Command="{Binding TwainCtrl.InsertClipBoardImage}">
                         <Image Width="16" Height="16">
                             <Image.Source>
                                 <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -80,12 +72,11 @@
                         </Image>
                     </Button>
                     <Button twainctrl:Policy.PolicyName="SeçiliKaydet" Command="{Binding TwainCtrl.SaveSelectedFilesPdfFile}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/save.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/save.png" />
                     </Button>
                 </StackPanel>
-                <ToggleButton Grid.Column="1"
+                <ToggleButton
+                    Grid.Column="1"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Top"
                     Background="{x:Null}"
@@ -93,13 +84,12 @@
                     Command="{Binding ModifyGridWidth}"
                     CommandParameter="0"
                     IsChecked="{Binding DocumentPanelIsExpanded}">
-                    <Image Width="16"
-                        Height="16"
-                        Source="/TwainControl;component/Icons/delete.png" />
+                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                 </ToggleButton>
             </Grid>
         </GroupBox.Header>
-        <ListBox Extensions:ScrollDragDrop.ScrollOnDragDrop="True"
+        <ListBox
+            Extensions:ScrollDragDrop.ScrollOnDragDrop="True"
             d:ItemsSource="{d:SampleData ItemCount=5}"
             twainctrl:Policy.PolicyName="LoadImage"
             AllowDrop="True"
@@ -119,55 +109,50 @@
             </ListBox.ItemContainerStyle>
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <CheckBox VerticalContentAlignment="Center"
-                        Background="{Binding ScannedImageNotifyBrush}"
-                        IsChecked="{Binding Seçili}">
+                    <CheckBox VerticalContentAlignment="Center" Background="{Binding ScannedImageNotifyBrush}" IsChecked="{Binding Seçili}">
                         <StackPanel Drop="StackPanel_Drop" GiveFeedback="StackPanel_GiveFeedback">
                             <TextBlock HorizontalAlignment="Center"><InlineUIContainer>
-                                    <Extensions:NumericUpDown Height="20"
+                                    <Extensions:NumericUpDown
+                                        Height="20"
                                         Interval="1"
                                         Maximum="1"
                                         Minimum="-1"
                                         NumericUpdownTextBoxVisibility="Collapsed"
                                         Value="{Binding RotationAngle}" />
-                                </InlineUIContainer><Run AllowDrop="True"
+                                </InlineUIContainer><Run
+                                    AllowDrop="True"
                                     Cursor="SizeAll"
                                     FontFamily="Wingdings"
                                     FontSize="24"
                                     FontWeight="Bold"
                                     MouseLeftButtonDown="MiniDocumentRun_MouseLeftButtonDown"
-                                    Text="B" /><Hyperlink twainctrl:Policy.PolicyName="ResimSil"
+                                    Text="B" /><Hyperlink
+                                    twainctrl:Policy.PolicyName="ResimSil"
                                     Command="{Binding DataContext.TwainCtrl.ResimSil, RelativeSource={RelativeSource AncestorType=Window}}"
                                     CommandParameter="{Binding Mode=OneWay}"
                                     TextDecorations="None">
                                     <InlineUIContainer>
-                                        <Image Width="16"
-                                            Height="16"
-                                            Source="/TwainControl;component/Icons/delete.png" />
+                                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                                     </InlineUIContainer>
                                 </Hyperlink></TextBlock>
                             <StackPanel Orientation="Horizontal">
-                                <PdfViewer:PdfShadowedImage Width="72"
+                                <PdfViewer:PdfShadowedImage
+                                    Width="72"
                                     Height="72"
                                     d:Height="{Binding PreviewWidth, Source={x:Static properties:Settings.Default}}"
                                     d:Source="/GpScanner;component/scanner.ico"
                                     d:Width="{Binding PreviewWidth, Source={x:Static properties:Settings.Default}}">
                                     <PdfViewer:PdfShadowedImage.Source>
                                         <PriorityBinding>
-                                            <Binding IsAsync="True"
-                                                Mode="OneWay"
-                                                Path="ResimThumb" />
-                                            <Binding Converter="{StaticResource FilePathToIconConverter}"
-                                                IsAsync="True"
-                                                Path="FilePath" />
+                                            <Binding IsAsync="True" Mode="OneWay" Path="ResimThumb" />
+                                            <Binding Converter="{StaticResource FilePathToIconConverter}" IsAsync="True" Path="FilePath" />
                                         </PriorityBinding>
                                     </PdfViewer:PdfShadowedImage.Source>
                                 </PdfViewer:PdfShadowedImage>
-                                <Extensions:ContentToggleButton DataContext="{Binding DataContext.TwainCtrl, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    IsEnabled="{Binding DataContext.Seçili, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                    PlacementMode="Left">
+                                <Extensions:ContentToggleButton DataContext="{Binding DataContext.TwainCtrl, RelativeSource={RelativeSource AncestorType=Window}}" IsEnabled="{Binding DataContext.Seçili, RelativeSource={RelativeSource Mode=TemplatedParent}}" PlacementMode="Left">
                                     <Extensions:ContentToggleButton.OverContent>
-                                        <Extensions:ResizablePanel Width="410"
+                                        <Extensions:ResizablePanel
+                                            Width="410"
                                             Height="410"
                                             MinWidth="410"
                                             MinHeight="410">
@@ -177,16 +162,15 @@
                                                     <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
                                                 <twainctrl:DrawControl x:Name="DrawControl" SilentApply="True" />
-                                                <Button Grid.Row="1"
+                                                <Button
+                                                    Grid.Row="1"
                                                     AutomationProperties.Name="{twainctrl:Loc LOAD}"
                                                     Command="{Binding LoadMiniDraw}"
                                                     Content="{twainctrl:Loc LOAD}">
                                                     <Button.CommandParameter>
                                                         <MultiBinding Converter="{StaticResource CloneConverter}">
                                                             <Binding Mode="OneWay" Source="{x:Reference DrawControl}" />
-                                                            <Binding Mode="OneWay"
-                                                                Path="DataContext.Resim"
-                                                                RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                                                            <Binding Mode="OneWay" Path="DataContext.Resim" RelativeSource="{RelativeSource Mode=TemplatedParent}" />
                                                         </MultiBinding>
                                                     </Button.CommandParameter>
                                                 </Button>

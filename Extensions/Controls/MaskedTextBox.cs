@@ -96,19 +96,40 @@ public class MaskedTextBox : TextBox
         base.OnPreviewTextInput(e);
     }
 
-    private static void OnIncludeLiteralsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).InitializeMask();
+    private static void OnIncludeLiteralsPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).InitializeMask();
+    }
 
-    private static void OnIncludePromptPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).InitializeMask();
+    private static void OnIncludePromptPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).InitializeMask();
+    }
 
-    private static void OnMaskPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).InitializeMask();
+    private static void OnMaskPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).InitializeMask();
+    }
 
-    private static void OnPromptCharChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).InitializeMask();
+    private static void OnPromptCharChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).InitializeMask();
+    }
 
-    private static void OnTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).SyncTextAndValue(TextProperty, e.NewValue);
+    private static void OnTextChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).SyncTextAndValue(TextProperty, e.NewValue);
+    }
 
-    private static void OnValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).RaiseValueChanged(e);
+    private static void OnValueChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).RaiseValueChanged(e);
+    }
 
-    private static void OnValueTypeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => ((MaskedTextBox)d).SyncTextAndValue(ValueProperty, ((MaskedTextBox)d).Value);
+    private static void OnValueTypeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((MaskedTextBox)d).SyncTextAndValue(ValueProperty, ((MaskedTextBox)d).Value);
+    }
 
     private object ConvertTextToValue()
     {
@@ -274,5 +295,8 @@ public class MaskedTextBox : TextBox
         }
     }
 
-    private void UpdateText() => Text = MaskProvider?.ToDisplayString() ?? string.Empty;
+    private void UpdateText()
+    {
+        Text = MaskProvider?.ToDisplayString() ?? string.Empty;
+    }
 }

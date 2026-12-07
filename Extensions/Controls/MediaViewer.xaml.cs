@@ -807,10 +807,10 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         {
             ObservableCollection<SubtitleContent> content = [];
             const string pattern = "<[/]?[ib]>";
-            foreach (string element in File.ReadAllText(filepath, Encoding.GetEncoding(SelectedEncodingCodePage)).Split([ "\r\n\r\n" ], StringSplitOptions.RemoveEmptyEntries))
+            foreach (string element in File.ReadAllText(filepath, Encoding.GetEncoding(SelectedEncodingCodePage)).Split(["\r\n\r\n"], StringSplitOptions.RemoveEmptyEntries))
             {
-                string[] lines = element.Split([ '\n' ], StringSplitOptions.RemoveEmptyEntries);
-                string[] times = lines[1].Split([ " --> " ], StringSplitOptions.RemoveEmptyEntries);
+                string[] lines = element.Split(['\n'], StringSplitOptions.RemoveEmptyEntries);
+                string[] times = lines[1].Split([" --> "], StringSplitOptions.RemoveEmptyEntries);
                 content.Add(new SubtitleContent { StartTime = TimeSpan.Parse(times[0]), EndTime = TimeSpan.Parse(times[1]), Text = Regex.Replace(string.Concat(lines.Skip(2).Take(lines.Length - 2)), pattern, string.Empty), Segment = lines[0] });
             }
 
@@ -922,7 +922,10 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         return File.Exists(autosrtfile) ? autosrtfile : null;
     }
 
-    private static Vector3D GetNormal(double t, double y) => (Vector3D)GetPosition(t, y);
+    private static Vector3D GetNormal(double t, double y)
+    {
+        return (Vector3D)GetPosition(t, y);
+    }
 
     private static Point GetTextureCoordinate(double t, double y)
     {
@@ -1087,9 +1090,15 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         }
     }
 
-    private void FlipHor_Click(object sender, RoutedEventArgs e) => FlipX = FlipX == 1 ? -1 : 1;
+    private void FlipHor_Click(object sender, RoutedEventArgs e)
+    {
+        FlipX = FlipX == 1 ? -1 : 1;
+    }
 
-    private void FlipVer_Click(object sender, RoutedEventArgs e) => FlipY = FlipY == 1 ? -1 : 1;
+    private void FlipVer_Click(object sender, RoutedEventArgs e)
+    {
+        FlipY = FlipY == 1 ? -1 : 1;
+    }
 
     private void Forward_Click(object sender, RoutedEventArgs e)
     {
@@ -1115,7 +1124,10 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         return image;
     }
 
-    private TextBlock GenerateWhiteTextBlock(string text) => new() { Text = text, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center };
+    private TextBlock GenerateWhiteTextBlock(string text)
+    {
+        return new() { Text = text, Foreground = Brushes.White, HorizontalAlignment = HorizontalAlignment.Center };
+    }
 
     private MediaState GetMediaState(MediaElement myMedia)
     {
@@ -1131,9 +1143,12 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         return index < PlayList.Count - 1 ? PlayList[index + 1] : null;
     }
 
-    private ObservableCollection<SubtitleContent> GetParserSubtitleContent(string file) => string.Equals(Path.GetExtension(file), ".srt", StringComparison.OrdinalIgnoreCase)
+    private ObservableCollection<SubtitleContent> GetParserSubtitleContent(string file)
+    {
+        return string.Equals(Path.GetExtension(file), ".srt", StringComparison.OrdinalIgnoreCase)
                                                                                            ? ParseSrtFile(file)
                                                                                            : string.Equals(Path.GetExtension(file), ".vtt", StringComparison.OrdinalIgnoreCase) ? ParseVttFile(file) : null;
+    }
 
     private void MediaElement_MediaEnded(object sender, RoutedEventArgs e)
     {
@@ -1254,9 +1269,15 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         timer?.Stop();
     }
 
-    private void Slider_HeightValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e) => PixelateSize = new Size(PixelateSize.Width, e.NewValue);
+    private void Slider_HeightValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        PixelateSize = new Size(PixelateSize.Width, e.NewValue);
+    }
 
-    private void Slider_WidthValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e) => PixelateSize = new Size(e.NewValue, PixelateSize.Height);
+    private void Slider_WidthValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        PixelateSize = new Size(e.NewValue, PixelateSize.Height);
+    }
 
     private void SlowBackward_Click(object sender, RoutedEventArgs e)
     {
@@ -1304,5 +1325,8 @@ public partial class MediaViewer : UserControl, INotifyPropertyChanged
         }
     }
 
-    private void Viewport3D_MouseWheel(object sender, MouseWheelEventArgs e) => Fov -= e.Delta / 100d;
+    private void Viewport3D_MouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        Fov -= e.Delta / 100d;
+    }
 }

@@ -128,7 +128,7 @@ namespace GpScanner.ViewModel
                 return;
             }
 
-            foreach (string cat in data.Split([ '|' ], StringSplitOptions.RemoveEmptyEntries))
+            foreach (string cat in data.Split(['|'], StringSplitOptions.RemoveEmptyEntries))
             {
                 string[] parts = cat.Split(':');
                 if (parts.Length != 2)
@@ -144,7 +144,7 @@ namespace GpScanner.ViewModel
                     continue;
                 }
 
-                foreach (string extPair in parts[1].Split([ ';' ], StringSplitOptions.RemoveEmptyEntries))
+                foreach (string extPair in parts[1].Split([';'], StringSplitOptions.RemoveEmptyEntries))
                 {
                     string[] kv = extPair.Split('=');
                     if (kv.Length != 2)

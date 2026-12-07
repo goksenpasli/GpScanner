@@ -34,5 +34,8 @@ public sealed class DocxInternalThumbnailExtractConverter : IValueConverter
         return bitmap?.ToBitmapImage(ImageFormat.Png, 145);
     }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

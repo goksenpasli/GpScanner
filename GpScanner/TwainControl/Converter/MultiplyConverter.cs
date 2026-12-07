@@ -8,9 +8,15 @@ public sealed class MultiplyConverter : IValueConverter
 {
     public double Factor { get; set; } = 1.0;
 
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => Multiply(value, targetType, parameter, culture, divide: false);
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return Multiply(value, targetType, parameter, culture, divide: false);
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Multiply(value, targetType, parameter, culture, divide: true);
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return Multiply(value, targetType, parameter, culture, divide: true);
+    }
 
     private static bool TryToDouble(object value, CultureInfo culture, out double d)
     {

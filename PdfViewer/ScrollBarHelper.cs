@@ -36,17 +36,35 @@ namespace PdfViewer
             }
         }
 
-        public static int GetDuration(DependencyObject obj) => (int)obj.GetValue(DurationProperty);
+        public static int GetDuration(DependencyObject obj)
+        {
+            return (int)obj.GetValue(DurationProperty);
+        }
 
-        public static string GetPdfFilePath(DependencyObject obj) => (string)obj.GetValue(PdfFilePathProperty);
+        public static string GetPdfFilePath(DependencyObject obj)
+        {
+            return (string)obj.GetValue(PdfFilePathProperty);
+        }
 
-        public static int GetThumbSize(DependencyObject obj) => (int)obj.GetValue(ThumbSizeProperty);
+        public static int GetThumbSize(DependencyObject obj)
+        {
+            return (int)obj.GetValue(ThumbSizeProperty);
+        }
 
-        public static void SetDuration(DependencyObject obj, int value) => obj.SetValue(DurationProperty, value);
+        public static void SetDuration(DependencyObject obj, int value)
+        {
+            obj.SetValue(DurationProperty, value);
+        }
 
-        public static void SetPdfFilePath(DependencyObject obj, string value) => obj.SetValue(PdfFilePathProperty, value);
+        public static void SetPdfFilePath(DependencyObject obj, string value)
+        {
+            obj.SetValue(PdfFilePathProperty, value);
+        }
 
-        public static void SetThumbSize(DependencyObject obj, int value) => obj.SetValue(ThumbSizeProperty, value);
+        public static void SetThumbSize(DependencyObject obj, int value)
+        {
+            obj.SetValue(ThumbSizeProperty, value);
+        }
 
         private static void OnPdfFilePathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {

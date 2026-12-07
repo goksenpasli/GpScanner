@@ -5,7 +5,10 @@ namespace TwainControl;
 
 public partial class TwainCtrl
 {
-    public static void SaveSettings() => Settings.Default.Save();
+    public static void SaveSettings()
+    {
+        Settings.Default.Save();
+    }
 
     internal struct PdfCharacterInformation
     {

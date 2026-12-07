@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="GpScanner.ReminderView"
+﻿<UserControl
+    x:Class="GpScanner.ReminderView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -33,7 +34,8 @@
                     </Button>
                 </StackPanel>
             </TabItem.Header>
-            <ListBox d:ItemsSource="{d:SampleData ItemCount=1}"
+            <ListBox
+                d:ItemsSource="{d:SampleData ItemCount=1}"
                 ItemsSource="{Binding Source={StaticResource Reminder}}"
                 SelectedItem="{Binding SelectedReminder}"
                 VirtualizingPanel.ScrollUnit="Pixel">
@@ -45,15 +47,14 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel>
-                            <CheckBox HorizontalAlignment="Center"
-                                FontWeight="Bold"
-                                IsChecked="{Binding Seen}">
+                            <CheckBox HorizontalAlignment="Center" FontWeight="Bold" IsChecked="{Binding Seen}">
                                 <Hyperlink Command="{Binding DataContext.OpenOriginalFile, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding FileName, Mode=OneWay}">
                                     <Run Text="{Binding Tarih}" />
                                     <Run Text="{Binding Açıklama}" />
                                 </Hyperlink>
                             </CheckBox>
-                            <ContentPresenter Width="384"
+                            <ContentPresenter
+                                Width="384"
                                 Height="384"
                                 Content="{Binding Mode=OneWay, Path=FileName}"
                                 ContentTemplateSelector="{StaticResource FastPdfThumbViewerSelector}"
@@ -68,9 +69,7 @@
                 <StackPanel Orientation="Horizontal">
                     <TextBlock VerticalAlignment="Center" Text="{twainctrl:Loc CALENDAR}" />
                     <Button Command="{Binding UndoApplyCalendarData}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/undo.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/undo.png" />
                     </Button>
                 </StackPanel>
             </TabItem.Header>
@@ -79,9 +78,7 @@
                     <ColumnDefinition Width="2*" />
                     <ColumnDefinition Width="3*" />
                 </Grid.ColumnDefinitions>
-                <ListBox d:ItemsSource="{d:SampleData ItemCount=5}"
-                    ItemsSource="{Binding Source={StaticResource GörülenReminder}}"
-                    SelectedItem="{Binding SelectedReminder}">
+                <ListBox d:ItemsSource="{d:SampleData ItemCount=5}" ItemsSource="{Binding Source={StaticResource GörülenReminder}}" SelectedItem="{Binding SelectedReminder}">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel>
@@ -97,9 +94,7 @@
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <ContentPresenter Grid.Column="1"
-                    Content="{Binding Mode=OneWay, Path=SelectedReminder.FileName}"
-                    ContentTemplateSelector="{StaticResource UnIndexedThumbViewerSelector}" />
+                <ContentPresenter Grid.Column="1" Content="{Binding Mode=OneWay, Path=SelectedReminder.FileName}" ContentTemplateSelector="{StaticResource UnIndexedThumbViewerSelector}" />
             </Grid>
         </TabItem>
     </TabControl>

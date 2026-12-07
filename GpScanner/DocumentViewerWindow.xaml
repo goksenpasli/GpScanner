@@ -1,4 +1,5 @@
-﻿<Window x:Class="GpScanner.DocumentViewerWindow"
+﻿<Window
+    x:Class="GpScanner.DocumentViewerWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Extensions="clr-namespace:Extensions;assembly=Extensions"
@@ -19,7 +20,8 @@
         <EventTrigger RoutedEvent="Loaded">
             <BeginStoryboard>
                 <Storyboard>
-                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                    <DoubleAnimation
+                        Storyboard.TargetProperty="Opacity"
                         From="0.75"
                         To="1"
                         Duration="0:0:0.35" />
@@ -45,17 +47,20 @@
             <ColumnDefinition Width="3" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <RepeatButton Command="{Binding Back}"
+        <RepeatButton
+            Command="{Binding Back}"
             CommandParameter="{Binding ElementName=Lb}"
             Content="é"
             FontFamily="Wingdings"
             FontSize="16" />
-        <GridSplitter Grid.RowSpan="3"
+        <GridSplitter
+            Grid.RowSpan="3"
             Grid.Column="1"
             Width="3"
             HorizontalAlignment="Stretch"
             Background="{StaticResource GroupBoxBackGround}" />
-        <ContentControl x:Name="Cnt"
+        <ContentControl
+            x:Name="Cnt"
             Grid.RowSpan="3"
             Grid.Column="2"
             d:ContentTemplate="{StaticResource PdfViewerDocumentViewerTemplateFull}"
@@ -63,7 +68,8 @@
             Content="{Binding FilePath, IsAsync=True, Mode=OneWay}"
             ContentTemplateSelector="{StaticResource DocumentViewerSelector}"
             PreviewMouseWheel="Cnt_PreviewMouseWheel" />
-        <ListBox x:Name="Lb"
+        <ListBox
+            x:Name="Lb"
             Grid.Row="1"
             Grid.Column="0"
             d:ItemsSource="{d:SampleData ItemCount=15}"
@@ -84,11 +90,13 @@
                             <RowDefinition />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <ContentControl HorizontalAlignment="Center"
+                        <ContentControl
+                            HorizontalAlignment="Center"
                             d:ContentTemplateSelector="{StaticResource DocumentViewerMiniSelector}"
                             Content="{Binding IsAsync=True, Mode=OneWay}"
                             ContentTemplateSelector="{StaticResource DocumentViewerMiniSelector}" />
-                        <TextBlock Grid.Row="1"
+                        <TextBlock
+                            Grid.Row="1"
                             HorizontalAlignment="Center"
                             d:Text="FileName"
                             TextWrapping="Wrap">
@@ -100,13 +108,12 @@
             </ListBox.ItemTemplate>
             <ListBox.ItemsPanel>
                 <ItemsPanelTemplate>
-                    <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False"
-                        ItemSize="170,260"
-                        SpacingMode="None" />
+                    <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False" ItemSize="170,260" SpacingMode="None" />
                 </ItemsPanelTemplate>
             </ListBox.ItemsPanel>
         </ListBox>
-        <RepeatButton Grid.Row="2"
+        <RepeatButton
+            Grid.Row="2"
             Command="{Binding Forward}"
             CommandParameter="{Binding ElementName=Lb}"
             Content="ê"

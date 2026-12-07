@@ -73,7 +73,10 @@ namespace Extensions
                                         SolidColorBrush backgroundColor = null,
                                         SolidColorBrush borderColor = null,
                                         bool staysOpen = true,
-                                        Visibility showClosebutton = Visibility.Visible) => ShowBalloonNearTrayInternal(element, timeoutMs, marginX, marginY, backgroundColor, borderColor, staysOpen, showClosebutton);
+                                        Visibility showClosebutton = Visibility.Visible)
+        {
+            ShowBalloonNearTrayInternal(element, timeoutMs, marginX, marginY, backgroundColor, borderColor, staysOpen, showClosebutton);
+        }
 
         public void ShowBalloonNearTray(string title, string message, int timeoutMs = 2500, int marginX = 2, int marginY = 2, SolidColorBrush backgroundColor = null, SolidColorBrush borderColor = null, SolidColorBrush textColor = null)
         {
@@ -139,7 +142,10 @@ namespace Extensions
             InitializeNotifyIcon();
         }
 
-        private void OnUnloaded(object sender, RoutedEventArgs e) => UnInitializeNotifyIcon();
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            UnInitializeNotifyIcon();
+        }
 
         private void ShowBalloonNearTrayInternal(UIElement content, int timeoutMs, int marginX, int marginY, SolidColorBrush backgroundColor, SolidColorBrush borderColor, bool staysOpen = false, Visibility showClosebutton = Visibility.Visible)
         {

@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.PageCropControl"
+﻿<UserControl
+    x:Class="TwainControl.PageCropControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -22,7 +23,8 @@
     <GroupBox>
         <GroupBox.Header>
             <StackPanel>
-                <CheckBox VerticalAlignment="Center"
+                <CheckBox
+                    VerticalAlignment="Center"
                     VerticalContentAlignment="Center"
                     local:Policy.PolicyName="CropScan"
                     IsChecked="{Binding Path=CropScan, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
@@ -48,9 +50,7 @@
                         </TextBlock>
                     </StackPanel>
                 </CheckBox>
-                <CheckBox VerticalContentAlignment="Center"
-                    local:Policy.PolicyName="AutoCropImage"
-                    IsChecked="{Binding AutoCropImage, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}">
+                <CheckBox VerticalContentAlignment="Center" local:Policy.PolicyName="AutoCropImage" IsChecked="{Binding AutoCropImage, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}">
                     <StackPanel IsEnabled="{Binding AutoCropImage, Mode=OneWay, Source={x:Static properties:Settings.Default}}" Orientation="Horizontal">
                         <Image Width="16" Height="16">
                             <Image.Source>
@@ -64,7 +64,8 @@
                             <Run Text="{local:Loc SCAN}" />
                             <Run Text="{local:Loc TRIMIMAGE}" />
                         </TextBlock>
-                        <Extensions:NumericUpDown Interval="1"
+                        <Extensions:NumericUpDown
+                            Interval="1"
                             Maximum="255"
                             Minimum="1"
                             Value="{Binding Path=AutoCropThreshold, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -75,9 +76,7 @@
                 <UniformGrid Columns="2">
                     <Button local:Policy.PolicyName="PrepareCropCurrentImage" Command="{Binding PrepareCropCurrentImage}">
                         <StackPanel Orientation="Horizontal">
-                            <Image Width="32"
-                                Height="32"
-                                VerticalAlignment="Center">
+                            <Image Width="32" Height="32" VerticalAlignment="Center">
                                 <Image.Source>
                                     <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                         <Binding Source="Shell32.dll" />
@@ -95,13 +94,9 @@
                         </StackPanel>
                     </Button>
                     <UniformGrid Rows="2">
-                        <Button local:Policy.PolicyName="ApplyCropCurrentImage"
-                            BorderBrush="Cyan"
-                            Command="{Binding ApplyCropCurrentImage}">
+                        <Button local:Policy.PolicyName="ApplyCropCurrentImage" BorderBrush="Cyan" Command="{Binding ApplyCropCurrentImage}">
                             <StackPanel Orientation="Horizontal">
-                                <Image Width="32"
-                                    Height="32"
-                                    VerticalAlignment="Center">
+                                <Image Width="32" Height="32" VerticalAlignment="Center">
                                     <Image.Source>
                                         <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                             <Binding Source="Shell32.dll" />
@@ -116,15 +111,14 @@
                                 </TextBlock>
                             </StackPanel>
                         </Button>
-                        <Button local:Policy.PolicyName="ApplyCropAllImages"
+                        <Button
+                            local:Policy.PolicyName="ApplyCropAllImages"
                             Command="{Binding ApplyCropAllImages}"
                             ToolTipService.IsEnabled="{Binding SelectedImageWidthHeightIsEqual, Converter={StaticResource ReverseBooleanConverter}}"
                             ToolTipService.ShowOnDisabled="True">
                             <StackPanel Orientation="Horizontal">
                                 <Canvas Width="32" Height="32">
-                                    <Image Width="32"
-                                        Height="32"
-                                        VerticalAlignment="Center">
+                                    <Image Width="32" Height="32" VerticalAlignment="Center">
                                         <Image.Source>
                                             <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                                 <Binding Source="Shell32.dll" />
@@ -132,7 +126,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <Image Canvas.Left="4"
+                                    <Image
+                                        Canvas.Left="4"
                                         Canvas.Top="4"
                                         Width="24"
                                         Height="24"
@@ -144,7 +139,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <TextBlock Canvas.Left="6"
+                                    <TextBlock
+                                        Canvas.Left="6"
                                         Canvas.Top="9"
                                         Width="19"
                                         d:Text="0"
@@ -175,15 +171,11 @@
                                             </Style.Triggers>
                                         </Style>
                                     </StackPanel.Style>
-                                    <TextBlock VerticalAlignment="Center"
-                                        FontWeight="Bold"
-                                        Foreground="Red">
+                                    <TextBlock VerticalAlignment="Center" FontWeight="Bold" Foreground="Red">
                                         <Run Text="{local:Loc STOP}" />
                                         <Run Text="{local:Loc GRAPH}" />
                                     </TextBlock>
-                                    <Image Width="32"
-                                        Height="32"
-                                        VerticalAlignment="Center">
+                                    <Image Width="32" Height="32" VerticalAlignment="Center">
                                         <Image.Source>
                                             <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                                 <Binding Source="Shell32.dll" />
@@ -191,12 +183,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <TextBlock FontSize="20"
-                                        Foreground="Red"
-                                        Text="≠" />
-                                    <Image Width="24"
-                                        Height="24"
-                                        VerticalAlignment="Center">
+                                    <TextBlock FontSize="20" Foreground="Red" Text="≠" />
+                                    <Image Width="24" Height="24" VerticalAlignment="Center">
                                         <Image.Source>
                                             <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                                 <Binding Source="Shell32.dll" />
@@ -204,12 +192,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <TextBlock FontSize="20"
-                                        Foreground="Red"
-                                        Text="≠" />
-                                    <Image Width="28"
-                                        Height="28"
-                                        VerticalAlignment="Center">
+                                    <TextBlock FontSize="20" Foreground="Red" Text="≠" />
+                                    <Image Width="28" Height="28" VerticalAlignment="Center">
                                         <Image.Source>
                                             <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                                 <Binding Source="Shell32.dll" />
@@ -217,7 +201,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <TextBlock VerticalAlignment="Center"
+                                    <TextBlock
+                                        VerticalAlignment="Center"
                                         Foreground="Red"
                                         Text="{Binding DistinctImages}"
                                         TextWrapping="Wrap" />
@@ -257,27 +242,32 @@
                             <RowDefinition />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <Extensions:NumericUpDown Grid.Column="1"
+                        <Extensions:NumericUpDown
+                            Grid.Column="1"
                             Maximum="{Binding ElementName=BottomCrop, Path=Value}"
                             Minimum="0"
                             Value="{Binding Top, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                        <Extensions:NumericUpDown Grid.Row="1"
+                        <Extensions:NumericUpDown
+                            Grid.Row="1"
                             Maximum="{Binding ElementName=BottomCrop, Path=Value}"
                             Minimum="0"
                             Value="{Binding Left, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                        <Extensions:NumericUpDown Grid.Row="1"
+                        <Extensions:NumericUpDown
+                            Grid.Row="1"
                             Grid.Column="2"
                             Maximum="{Binding PageWidth}"
                             Minimum="0"
                             Value="{Binding Right, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                        <Extensions:NumericUpDown Grid.Row="2"
+                        <Extensions:NumericUpDown
+                            Grid.Row="2"
                             Grid.Column="1"
                             Maximum="{Binding PageHeight}"
                             Minimum="0"
                             Value="{Binding Bottom, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
                     </Grid>
                     <Separator Grid.Column="3" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-                    <Extensions:NumericUpDown Grid.Column="4"
+                    <Extensions:NumericUpDown
+                        Grid.Column="4"
                         Maximum="{Binding CropAllMaximumWidth}"
                         Minimum="0"
                         Value="{Binding CropAllMargin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -289,9 +279,7 @@
                 <RowDefinition />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                IsEnabled="{Binding AutoCropImage, Mode=OneWay, Source={x:Static properties:Settings.Default}, Converter={StaticResource ReverseBooleanConverter}}"
-                VerticalScrollBarVisibility="Auto">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" IsEnabled="{Binding AutoCropImage, Mode=OneWay, Source={x:Static properties:Settings.Default}, Converter={StaticResource ReverseBooleanConverter}}" VerticalScrollBarVisibility="Auto">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -303,7 +291,8 @@
                         <RowDefinition />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <Slider x:Name="TopCrop"
+                    <Slider
+                        x:Name="TopCrop"
                         Grid.Column="1"
                         Margin="1"
                         AutoToolTipPlacement="TopLeft"
@@ -312,7 +301,8 @@
                         Maximum="{Binding ElementName=BottomCrop, Path=Value}"
                         Style="{DynamicResource Slider}"
                         Value="{Binding Top, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                    <Slider x:Name="LeftCrop"
+                    <Slider
+                        x:Name="LeftCrop"
                         Grid.Row="1"
                         Margin="1"
                         AutoToolTipPlacement="TopLeft"
@@ -323,14 +313,16 @@
                         Orientation="Vertical"
                         Style="{DynamicResource Slider}"
                         Value="{Binding Left, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                    <Canvas x:Name="Cnv"
+                    <Canvas
+                        x:Name="Cnv"
                         Grid.Row="1"
                         Grid.Column="1"
                         Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                         Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                         Margin="3"
                         ClipToBounds="True">
-                        <Border Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
+                        <Border
+                            Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Height="295"
                             d:Width="242"
@@ -346,13 +338,15 @@
                                 </Style>
                             </Border.Style>
                         </Border>
-                        <Image Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
+                        <Image
+                            Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Height="295"
                             d:Width="242"
                             Source="{Binding SeçiliResim.ResimThumb}" />
                         <Extensions:Magnifier ContentPanel="{Binding ElementName=Cnv}" />
-                        <Rectangle Canvas.Left="{Binding Value, ElementName=LeftCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Rectangle
+                            Canvas.Left="{Binding Value, ElementName=LeftCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Canvas.Left="20"
@@ -370,7 +364,8 @@
                                 </TransformGroup>
                             </Rectangle.RenderTransform>
                         </Rectangle>
-                        <Line Canvas.Left="{Binding Value, ElementName=LeftCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Line
+                            Canvas.Left="{Binding Value, ElementName=LeftCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             d:Canvas.Left="20"
                             d:Y2="295"
                             Stroke="Red"
@@ -379,7 +374,8 @@
                             X2="0"
                             Y1="0"
                             Y2="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}" />
-                        <Rectangle Canvas.Left="{Binding Value, ElementName=RightCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Rectangle
+                            Canvas.Left="{Binding Value, ElementName=RightCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Canvas.Left="220"
@@ -388,7 +384,8 @@
                             Fill="#3300FFFF"
                             IsHitTestVisible="False"
                             RenderTransformOrigin="0,0.5" />
-                        <Line Canvas.Left="{Binding Value, ElementName=RightCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Line
+                            Canvas.Left="{Binding Value, ElementName=RightCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             d:Canvas.Left="220"
                             d:Y2="295"
                             Stroke="Cyan"
@@ -397,7 +394,8 @@
                             X2="0"
                             Y1="0"
                             Y2="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}" />
-                        <Rectangle Canvas.Top="{Binding Value, ElementName=TopCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Rectangle
+                            Canvas.Top="{Binding Value, ElementName=TopCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Canvas.Top="20"
@@ -415,7 +413,8 @@
                                 </TransformGroup>
                             </Rectangle.RenderTransform>
                         </Rectangle>
-                        <Line Canvas.Top="{Binding Value, ElementName=TopCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Line
+                            Canvas.Top="{Binding Value, ElementName=TopCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             d:Canvas.Top="20"
                             d:X2="242"
                             Stroke="Green"
@@ -424,7 +423,8 @@
                             X2="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Y1="0"
                             Y2="0" />
-                        <Rectangle Canvas.Top="{Binding Value, ElementName=BottomCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Rectangle
+                            Canvas.Top="{Binding Value, ElementName=BottomCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             Width="{Binding PageWidth, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             Height="{Binding PageHeight, ConverterParameter=10, Converter={StaticResource DivideConverter}}"
                             d:Canvas.Top="260"
@@ -433,7 +433,8 @@
                             Fill="#34FFA500"
                             IsHitTestVisible="False"
                             RenderTransformOrigin="0.5,0" />
-                        <Line Canvas.Top="{Binding Value, ElementName=BottomCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
+                        <Line
+                            Canvas.Top="{Binding Value, ElementName=BottomCrop, ConverterParameter=10, Converter={StaticResource DivideConverter}, Mode=OneWay}"
                             d:Canvas.Top="260"
                             d:X2="242"
                             Stroke="Orange"
@@ -443,7 +444,8 @@
                             Y1="0"
                             Y2="0" />
                     </Canvas>
-                    <Slider x:Name="RightCrop"
+                    <Slider
+                        x:Name="RightCrop"
                         Grid.Row="1"
                         Grid.Column="2"
                         Margin="1"
@@ -454,7 +456,8 @@
                         Orientation="Vertical"
                         Style="{DynamicResource Slider}"
                         Value="{Binding Right, Mode=TwoWay, Source={x:Static properties:Settings.Default}, UpdateSourceTrigger=PropertyChanged}" />
-                    <Slider x:Name="BottomCrop"
+                    <Slider
+                        x:Name="BottomCrop"
                         Grid.Row="2"
                         Grid.Column="1"
                         Margin="1"
@@ -470,9 +473,7 @@
             <UniformGrid Grid.Row="1" Columns="2">
                 <Button local:Policy.PolicyName="ResetCrop" Command="{Binding ResetCrop}">
                     <StackPanel Orientation="Horizontal">
-                        <Image Width="32"
-                            Height="32"
-                            VerticalAlignment="Bottom">
+                        <Image Width="32" Height="32" VerticalAlignment="Bottom">
                             <Image.Source>
                                 <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                     <Binding Source="Shell32.dll" />
@@ -497,7 +498,8 @@
                                     </MultiBinding>
                                 </Image.Source>
                             </Image>
-                            <TextBlock VerticalAlignment="Center"
+                            <TextBlock
+                                VerticalAlignment="Center"
                                 FontWeight="Bold"
                                 Foreground="Red"
                                 Text="{local:Loc IGNOREWIDTHHEIGHTEQUAL}" />
@@ -505,9 +507,7 @@
                     </ToggleButton.ToolTip>
                     <StackPanel Orientation="Horizontal">
                         <Canvas Width="32" Height="32">
-                            <Image Width="32"
-                                Height="32"
-                                VerticalAlignment="Center">
+                            <Image Width="32" Height="32" VerticalAlignment="Center">
                                 <Image.Source>
                                     <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                         <Binding Source="Shell32.dll" />
@@ -515,7 +515,8 @@
                                     </MultiBinding>
                                 </Image.Source>
                             </Image>
-                            <Image Canvas.Left="4"
+                            <Image
+                                Canvas.Left="4"
                                 Canvas.Top="4"
                                 Width="24"
                                 Height="24"
@@ -527,7 +528,8 @@
                                     </MultiBinding>
                                 </Image.Source>
                             </Image>
-                            <Image Canvas.Left="8"
+                            <Image
+                                Canvas.Left="8"
                                 Canvas.Top="8"
                                 Width="16"
                                 Height="16"

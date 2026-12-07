@@ -201,7 +201,10 @@ namespace TwainControl
                 });
         }
 
-        private static XmlNodeList GetTableNodes(XmlDocument contentXmlDocument, XmlNamespaceManager nmsManager) => contentXmlDocument.SelectNodes("/office:document-content/office:body/office:spreadsheet/table:table", nmsManager);
+        private static XmlNodeList GetTableNodes(XmlDocument contentXmlDocument, XmlNamespaceManager nmsManager)
+        {
+            return contentXmlDocument.SelectNodes("/office:document-content/office:body/office:spreadsheet/table:table", nmsManager);
+        }
 
         private static XmlNamespaceManager InitializeXmlNamespaceManager(XmlDocument xmlDocument)
         {

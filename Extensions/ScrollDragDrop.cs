@@ -19,7 +19,7 @@ public static class ScrollDragDrop
 
         IEnumerable<T> FindChildren()
         {
-            Queue<DependencyObject> queue = new([ parent ]);
+            Queue<DependencyObject> queue = new([parent]);
 
             while (queue.Any())
             {
@@ -80,7 +80,10 @@ public static class ScrollDragDrop
         return null;
     }
 
-    public static bool GetScrollOnDragDrop(DependencyObject element) => element is null ? throw new ArgumentNullException(nameof(element)) : (bool)element.GetValue(ScrollOnDragDropProperty);
+    public static bool GetScrollOnDragDrop(DependencyObject element)
+    {
+        return element is null ? throw new ArgumentNullException(nameof(element)) : (bool)element.GetValue(ScrollOnDragDropProperty);
+    }
 
     public static void SetScrollOnDragDrop(DependencyObject element, bool value)
     {
@@ -135,7 +138,13 @@ public static class ScrollDragDrop
         }
     }
 
-    private static void Subscribe(FrameworkElement container) => container.PreviewDragOver += OnContainerPreviewDragOver;
+    private static void Subscribe(FrameworkElement container)
+    {
+        container.PreviewDragOver += OnContainerPreviewDragOver;
+    }
 
-    private static void Unsubscribe(FrameworkElement container) => container.PreviewDragOver -= OnContainerPreviewDragOver;
+    private static void Unsubscribe(FrameworkElement container)
+    {
+        container.PreviewDragOver -= OnContainerPreviewDragOver;
+    }
 }

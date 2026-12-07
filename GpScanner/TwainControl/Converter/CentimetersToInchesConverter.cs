@@ -13,5 +13,8 @@ public class CentimetersToInchesConverter : IMultiValueConverter
                ? centimeters == 0 ? Translation.GetResStringValue("ORİGİNAL") : cultureInfo.Name == "en-US" ? $"{centimeters / 2.54:N2} in" : $"{centimeters:N2} cm"
                : DependencyProperty.UnsetValue;
     }
-    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

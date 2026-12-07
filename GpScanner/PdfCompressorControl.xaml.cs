@@ -85,6 +85,9 @@ namespace GpScanner
             }
         }
 
-        private void Compressor_ProgressChanged(object sender, double e) => Dispatcher.BeginInvoke(() => SetValue(ProgressValueProperty, e));
+        private void Compressor_ProgressChanged(object sender, double e)
+        {
+            _ = Dispatcher.BeginInvoke(() => SetValue(ProgressValueProperty, e));
+        }
     }
 }

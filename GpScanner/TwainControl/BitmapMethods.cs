@@ -148,7 +148,10 @@ public static class BitmapMethods
             });
     }
 
-    public static Bitmap BitmapSourceToBitmap(this BitmapSource bitmapsource) => Compressor.BitmapSourceToBitmap(bitmapsource);
+    public static Bitmap BitmapSourceToBitmap(this BitmapSource bitmapsource)
+    {
+        return Compressor.BitmapSourceToBitmap(bitmapsource);
+    }
 
     public static WriteableBitmap BwAdaptiveThreshold(this BitmapSource source, int blockSize = 5, int c = 25)
     {

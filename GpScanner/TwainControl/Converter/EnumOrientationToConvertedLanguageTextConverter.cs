@@ -15,5 +15,8 @@ public sealed class EnumOrientationToConvertedLanguageTextConverter : IMultiValu
             _ => string.Empty
         };
     }
-    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

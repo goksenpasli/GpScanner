@@ -19,7 +19,10 @@ namespace TwainControl
             return decoder.Frames.Count;
         }
 
-        public IEnumerable<PdfCharacterInformation> GetPdfCharacters() => null;
+        public IEnumerable<PdfCharacterInformation> GetPdfCharacters()
+        {
+            return null;
+        }
 
         public bool IsValidFile(string filename)
         {
@@ -29,9 +32,15 @@ namespace TwainControl
                 _ => false,
             };
         }
-        public Task<BitmapFrame> LoadImageAsync(string filename) => throw new NotImplementedException();
+        public Task<BitmapFrame> LoadImageAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber) => throw new NotImplementedException();
+        public Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber)
+        {
+            throw new NotImplementedException();
+        }
 
         public async Task<IEnumerable<BitmapFrame>> LoadTiffPagesAsync(string filename)
         {
@@ -66,8 +75,14 @@ namespace TwainControl
             return frames;
         }
 
-        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true) => throw new NotImplementedException();
+        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename) => throw new NotImplementedException();
+        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -7,7 +7,10 @@ namespace TwainControl;
 
 public class J2kImageViewer : ImageViewer
 {
-    public static bool IsJ2kFile(string filepath) => string.Equals(Path.GetExtension(filepath), ".j2k", StringComparison.InvariantCultureIgnoreCase);
+    public static bool IsJ2kFile(string filepath)
+    {
+        return string.Equals(Path.GetExtension(filepath), ".j2k", StringComparison.InvariantCultureIgnoreCase);
+    }
 
     protected override async Task LoadImageAsync(string filepath, ImageViewer imageViewer)
     {

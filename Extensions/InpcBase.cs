@@ -29,13 +29,25 @@ public abstract class InpcBase : INotifyPropertyChanged, INotifyPropertyChanging
         return Validator.TryValidateObject(data, validationContext, results, validateAllProperties: true);
     }
 
-    protected static void StaticPropertyChanged(string propertyName) => StaticEventPropertyChanged?.Invoke(null, new PropertyChangedEventArgs(propertyName));
+    protected static void StaticPropertyChanged(string propertyName)
+    {
+        StaticEventPropertyChanged?.Invoke(null, new PropertyChangedEventArgs(propertyName));
+    }
 
-    protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
 
-    protected virtual void OnPropertyChanged<T>(string propertyName, T oldValue, T newValue) => PropertyChanged?.Invoke(this, new PropertyChangedExtendedEventArgs<T>(propertyName, oldValue, newValue));
+    protected virtual void OnPropertyChanged<T>(string propertyName, T oldValue, T newValue)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedExtendedEventArgs<T>(propertyName, oldValue, newValue));
+    }
 
-    protected virtual void OnPropertyChanging(string propertyName) => PropertyChanging?.Invoke(this, new PropertyChangingEventArgs(propertyName));
+    protected virtual void OnPropertyChanging(string propertyName)
+    {
+        PropertyChanging?.Invoke(this, new PropertyChangingEventArgs(propertyName));
+    }
 
     protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string propertyName = null)
     {

@@ -33,7 +33,10 @@ namespace Extensions
             maskedTextBlock.UpdateText();
         }
 
-        private void MaskedTextBlock_Loaded(object sender, RoutedEventArgs e) => UpdateText();
+        private void MaskedTextBlock_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateText();
+        }
 
         private void UpdateText()
         {

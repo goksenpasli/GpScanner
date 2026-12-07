@@ -9,9 +9,15 @@ namespace TwainControl.Converter;
 
 public sealed class PdfPageCountConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is string path && File.Exists(path) && Settings.Default.ShowDocumentPageCount ? GetPageCount(path) : null;
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return value is string path && File.Exists(path) && Settings.Default.ShowDocumentPageCount ? GetPageCount(path) : null;
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 
     private async Task<int> GetPageCount(string path)
     {

@@ -43,7 +43,10 @@ public static class ExtensionMethods
         return bitmap.Clone(rect, format);
     }
 
-    public static bool Contains(this string source, string toCheck, StringComparison comp) => source?.IndexOf(toCheck, comp) >= 0;
+    public static bool Contains(this string source, string toCheck, StringComparison comp)
+    {
+        return source?.IndexOf(toCheck, comp) >= 0;
+    }
 
     public static Bitmap ConvertBlackAndWhite(this Bitmap bitmap, int bWthreshold = 160, bool grayscale = false)
     {
@@ -103,7 +106,7 @@ public static class ExtensionMethods
     {
         ConcurrentBag<string> filesNames = [];
 
-        ConcurrentBag<string> pendingQueue = [ path ];
+        ConcurrentBag<string> pendingQueue = [path];
 
         _ = Parallel.ForEach(
             pendingQueue,
@@ -111,10 +114,10 @@ public static class ExtensionMethods
             {
                 try
                 {
-                    List<string> files = [ .. Directory.EnumerateFiles(currentPath, pattern) ];
+                    List<string> files = [.. Directory.EnumerateFiles(currentPath, pattern)];
                     _ = Parallel.ForEach(files, fileName => filesNames.Add(fileName));
 
-                    List<string> directories = [ .. Directory.EnumerateDirectories(currentPath) ];
+                    List<string> directories = [.. Directory.EnumerateDirectories(currentPath)];
                     _ = Parallel.ForEach(directories, directory => pendingQueue.Add(directory));
                 }
                 catch (UnauthorizedAccessException)
@@ -125,7 +128,10 @@ public static class ExtensionMethods
         return filesNames;
     }
 
-    public static IEnumerable<string> FilterFiles(this string path, params string[] exts) => exts.SelectMany(ext => Directory.EnumerateFiles(path, ext, SearchOption.TopDirectoryOnly));
+    public static IEnumerable<string> FilterFiles(this string path, params string[] exts)
+    {
+        return exts.SelectMany(ext => Directory.EnumerateFiles(path, ext, SearchOption.TopDirectoryOnly));
+    }
 
     public static bool IsEmptyPage(this Bitmap bitmap, double emptythreshold = 25)
     {
@@ -183,7 +189,7 @@ public static class ExtensionMethods
 
         Helpers.SHParseDisplayName(Path.Combine(folderPath, file), IntPtr.Zero, out IntPtr nativeFile, 0, out _);
 
-        IntPtr[] fileArray = nativeFile == IntPtr.Zero ? [] : [ nativeFile ];
+        IntPtr[] fileArray = nativeFile == IntPtr.Zero ? [] : [nativeFile];
         _ = Helpers.SHOpenFolderAndSelectItems(nativeFolder, (uint)fileArray.Length, fileArray, 0);
 
         Marshal.FreeCoTaskMem(nativeFolder);
@@ -206,9 +212,15 @@ public static class ExtensionMethods
                         };
     }
 
-    public static Brush RandomColor() => new SolidColorBrush(System.Windows.Media.Color.FromRgb((byte)_random.Next(0, 256), (byte)_random.Next(0, 256), (byte)_random.Next(0, 256)));
+    public static Brush RandomColor()
+    {
+        return new SolidColorBrush(System.Windows.Media.Color.FromRgb((byte)_random.Next(0, 256), (byte)_random.Next(0, 256), (byte)_random.Next(0, 256)));
+    }
 
-    public static BitmapSource Resize(this BitmapSource bfPhoto, double oran) => bfPhoto is null ? null : (BitmapSource)ConvertTransformedBitmap(bfPhoto, oran);
+    public static BitmapSource Resize(this BitmapSource bfPhoto, double oran)
+    {
+        return bfPhoto is null ? null : (BitmapSource)ConvertTransformedBitmap(bfPhoto, oran);
+    }
 
     public static BitmapSource Resize(this BitmapSource bfPhoto, double nWidth, double nHeight, double? rotate = null, int dpiX = 96, int dpiY = 96)
     {
@@ -233,7 +245,10 @@ public static class ExtensionMethods
         return tb;
     }
 
-    public static async Task<BitmapSource> ResizeAsync(this BitmapSource bfPhoto, double oran) => bfPhoto is null ? null : await Task.Run(() => ConvertTransformedBitmap(bfPhoto, oran));
+    public static async Task<BitmapSource> ResizeAsync(this BitmapSource bfPhoto, double oran)
+    {
+        return bfPhoto is null ? null : await Task.Run(() => ConvertTransformedBitmap(bfPhoto, oran));
+    }
 
     public static string SetUniqueFile(this string path, string file, string extension, string seperator = "_")
     {

@@ -14,17 +14,35 @@ public class AllPdfViewerControl : DependencyObject
         new PropertyMetadata(FitImageOrientation.Width, FitImageOrientationChanged));
     public static readonly DependencyProperty HideAllPdfControlsProperty = DependencyProperty.RegisterAttached("HideAllPdfControls", typeof(Visibility), typeof(AllPdfViewerControl), new PropertyMetadata(Visibility.Visible, HideAllPdfControlsChanged));
 
-    public static int GetAllPageNumber(DependencyObject obj) => (int)obj.GetValue(AllPageNumberProperty);
+    public static int GetAllPageNumber(DependencyObject obj)
+    {
+        return (int)obj.GetValue(AllPageNumberProperty);
+    }
 
-    public static FitImageOrientation GetAllPageOrientation(DependencyObject obj) => (FitImageOrientation)obj.GetValue(AllPageOrientationProperty);
+    public static FitImageOrientation GetAllPageOrientation(DependencyObject obj)
+    {
+        return (FitImageOrientation)obj.GetValue(AllPageOrientationProperty);
+    }
 
-    public static Visibility GetHideAllPdfControls(DependencyObject obj) => (Visibility)obj.GetValue(HideAllPdfControlsProperty);
+    public static Visibility GetHideAllPdfControls(DependencyObject obj)
+    {
+        return (Visibility)obj.GetValue(HideAllPdfControlsProperty);
+    }
 
-    public static void SetAllPageNumber(DependencyObject obj, int value) => obj.SetValue(AllPageNumberProperty, value);
+    public static void SetAllPageNumber(DependencyObject obj, int value)
+    {
+        obj.SetValue(AllPageNumberProperty, value);
+    }
 
-    public static void SetAllPageOrientation(DependencyObject obj, FitImageOrientation value) => obj.SetValue(AllPageOrientationProperty, value);
+    public static void SetAllPageOrientation(DependencyObject obj, FitImageOrientation value)
+    {
+        obj.SetValue(AllPageOrientationProperty, value);
+    }
 
-    public static void SetHideAllPdfControls(DependencyObject obj, Visibility value) => obj.SetValue(HideAllPdfControlsProperty, value);
+    public static void SetHideAllPdfControls(DependencyObject obj, Visibility value)
+    {
+        obj.SetValue(HideAllPdfControlsProperty, value);
+    }
 
     private static void AllPageNumberChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

@@ -6,7 +6,13 @@ namespace Extensions;
 
 public class EnumToIntValueConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value?.GetType().IsEnum != true ? null : (int)value;
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return value?.GetType().IsEnum != true ? null : (int)value;
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

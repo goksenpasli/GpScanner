@@ -13,9 +13,15 @@ namespace TwainControl
 {
     public class J2kFileHandler : ILoadFileHandler
     {
-        public int GetPageCount(string filename) => 1;
+        public int GetPageCount(string filename)
+        {
+            return 1;
+        }
 
-        public IEnumerable<PdfCharacterInformation> GetPdfCharacters() => null;
+        public IEnumerable<PdfCharacterInformation> GetPdfCharacters()
+        {
+            return null;
+        }
 
         public bool IsValidFile(string filename)
         {
@@ -41,12 +47,24 @@ namespace TwainControl
                 });
         }
 
-        public Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber) => throw new NotImplementedException();
+        public Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<IEnumerable<BitmapFrame>> LoadTiffPagesAsync(string filename) => throw new NotImplementedException();
+        public Task<IEnumerable<BitmapFrame>> LoadTiffPagesAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true) => throw new NotImplementedException();
+        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename) => throw new NotImplementedException();
+        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

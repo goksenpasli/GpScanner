@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.ScanProfilesView"
+﻿<UserControl
+    x:Class="TwainControl.ScanProfilesView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -23,7 +24,8 @@
     </UserControl.Resources>
     <StackPanel Background="{DynamicResource BorderBackground}">
         <StackPanel Orientation="Horizontal">
-            <ListBox HorizontalContentAlignment="Stretch"
+            <ListBox
+                HorizontalContentAlignment="Stretch"
                 VerticalContentAlignment="Center"
                 d:ItemsSource="{d:SampleData ItemCount=5}"
                 Background="{x:Null}"
@@ -52,7 +54,8 @@
                         </GroupStyle.Panel>
                         <GroupStyle.HeaderTemplate>
                             <DataTemplate>
-                                <TextBlock HorizontalAlignment="Center"
+                                <TextBlock
+                                    HorizontalAlignment="Center"
                                     FontStyle="Italic"
                                     FontWeight="Bold"
                                     Foreground="Black"
@@ -67,7 +70,8 @@
                             <Grid>
                                 <StackPanel>
                                     <TextBlock VerticalAlignment="Center" FontWeight="Bold"><Run Text="{Binding Item1, Mode=OneTime}" /><LineBreak /><Run Text="{Binding Item3, Mode=OneTime, StringFormat=\{0\} Dpi}" /></TextBlock>
-                                    <CheckBox VerticalAlignment="Center"
+                                    <CheckBox
+                                        VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         Content="MOZJPEG"
                                         FontWeight="Bold"
@@ -79,26 +83,24 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <ListBox d:ItemsSource="{d:SampleData ItemCount=5}"
+            <ListBox
+                d:ItemsSource="{d:SampleData ItemCount=5}"
                 Background="{x:Null}"
                 ItemsSource="{Binding Profile, Source={x:Static properties:Settings.Default}}"
                 SelectedItem="{Binding Scanner.SelectedProfile}">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock VerticalAlignment="Center">
-                            <Hyperlink local:Policy.PolicyName="RemoveProfile"
+                            <Hyperlink
+                                local:Policy.PolicyName="RemoveProfile"
                                 BaselineAlignment="Center"
                                 Command="{Binding DataContext.RemoveProfile, ElementName=UserControl}"
                                 CommandParameter="{Binding Mode=OneWay}"
                                 TextDecorations="None">
                                 <InlineUIContainer BaselineAlignment="Center">
-                                    <Image Width="16"
-                                        Height="16"
-                                        Source="/TwainControl;component/Icons/delete.png" />
+                                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                                 </InlineUIContainer>
-                            </Hyperlink><Run d:Text="Profile"
-                                BaselineAlignment="Center"
-                                Text="{Binding Converter={StaticResource SplitConverter}, Mode=OneWay}" />
+                            </Hyperlink><Run d:Text="Profile" BaselineAlignment="Center" Text="{Binding Converter={StaticResource SplitConverter}, Mode=OneWay}" />
                         </TextBlock>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -106,22 +108,20 @@
         </StackPanel>
         <Separator />
         <UniformGrid Columns="3">
-            <extensions:ButtonedTextBox VerticalContentAlignment="Center"
+            <extensions:ButtonedTextBox
+                VerticalContentAlignment="Center"
                 CopyButtonVisibility="Collapsed"
                 OpenButtonVisibility="Collapsed"
                 ResetButtonVisibility="Collapsed"
                 Text="{Binding Scanner.ProfileName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <Button local:Policy.PolicyName="SaveProfile"
-                AutomationProperties.Name="{local:Loc SAVEPROFILE}"
-                Command="{Binding SaveProfile}">
+            <Button local:Policy.PolicyName="SaveProfile" AutomationProperties.Name="{local:Loc SAVEPROFILE}" Command="{Binding SaveProfile}">
                 <StackPanel Orientation="Horizontal">
-                    <Image Width="16"
-                        Height="16"
-                        Source="/TwainControl;component/Icons/save.png" />
+                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/save.png" />
                     <TextBlock VerticalAlignment="Center" Text="{local:Loc SAVEPROFILE}" />
                 </StackPanel>
             </Button>
-            <CheckBox VerticalAlignment="Center"
+            <CheckBox
+                VerticalAlignment="Center"
                 VerticalContentAlignment="Stretch"
                 AutomationProperties.Name="{local:Loc LOAD}"
                 Content="{local:Loc LOAD}"

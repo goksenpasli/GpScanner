@@ -31,9 +31,15 @@ public static class Ocr
 
     public static string TesseractPath { get; }
 
-    public static int GetImageOrientation(this byte[] image) => GetImageOrientationInternal(image, null);
+    public static int GetImageOrientation(this byte[] image)
+    {
+        return GetImageOrientationInternal(image, null);
+    }
 
-    public static int GetImageOrientation(this string imagePath) => GetImageOrientationInternal(null, imagePath);
+    public static int GetImageOrientation(this string imagePath)
+    {
+        return GetImageOrientationInternal(null, imagePath);
+    }
 
     public static ObservableCollection<OcrData> GetOcrData(this string dosya, string tesseractlanguage)
     {
@@ -103,7 +109,10 @@ public static class Ocr
         return paragraphblock ? await Task.Run(() => dosya.GetOcrData(tesseractlanguage, PageIteratorLevel.Para), ocrcancellationToken.Token) : await Task.Run(() => dosya.GetOcrData(tesseractlanguage, PageIteratorLevel.Word), ocrcancellationToken.Token);
     }
 
-    private static TesseractEngine CreateTesseractEngine(string tesseractLanguage) => new(TesseractPath, tesseractLanguage, EngineMode.LstmOnly);
+    private static TesseractEngine CreateTesseractEngine(string tesseractLanguage)
+    {
+        return new(TesseractPath, tesseractLanguage, EngineMode.LstmOnly);
+    }
 
     private static int GetImageOrientationInternal(byte[] imageBytes, string imagePath)
     {

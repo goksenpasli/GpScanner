@@ -26,7 +26,10 @@ public class Jb2ZipImageViewer : ImageViewer
 
     public override RelayCommand<object> ViewerNext { get; set; }
 
-    public static bool IsJb2ZipFile(string filepath) => string.Equals(Path.GetExtension(filepath), ".jb2zip", StringComparison.InvariantCultureIgnoreCase);
+    public static bool IsJb2ZipFile(string filepath)
+    {
+        return string.Equals(Path.GetExtension(filepath), ".jb2zip", StringComparison.InvariantCultureIgnoreCase);
+    }
 
     protected override async Task LoadImageAsync(string filepath, ImageViewer imageViewer)
     {

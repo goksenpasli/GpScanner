@@ -60,7 +60,10 @@ public readonly struct ItemRange
 
     public int StartIndex { get; }
 
-    public bool Contains(int itemIndex) => itemIndex >= StartIndex && itemIndex <= EndIndex;
+    public bool Contains(int itemIndex)
+    {
+        return itemIndex >= StartIndex && itemIndex <= EndIndex;
+    }
 }
 
 public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
@@ -139,9 +142,9 @@ public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
                 return field;
             }
 
-            MethodInfo getItemsOwnerInternalMethod = typeof(ItemsControl).GetMethod("GetItemsOwnerInternal", BindingFlags.Static | BindingFlags.NonPublic, null, [ typeof(DependencyObject) ], null)!;
+            MethodInfo getItemsOwnerInternalMethod = typeof(ItemsControl).GetMethod("GetItemsOwnerInternal", BindingFlags.Static | BindingFlags.NonPublic, null, [typeof(DependencyObject)], null)!;
 
-            field = (DependencyObject)getItemsOwnerInternalMethod.Invoke(null, [ this ])!;
+            field = (DependencyObject)getItemsOwnerInternalMethod.Invoke(null, [this])!;
 
             return field;
         }
@@ -360,16 +363,28 @@ public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
     }
 
     /// <inheritdoc/>
-    public void LineUp() => ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? -ScrollLineDelta : GetLineUpScrollAmount());
+    public void LineUp()
+    {
+        ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? -ScrollLineDelta : GetLineUpScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void LineDown() => ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? ScrollLineDelta : GetLineDownScrollAmount());
+    public void LineDown()
+    {
+        ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? ScrollLineDelta : GetLineDownScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void LineLeft() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -ScrollLineDelta : GetLineLeftScrollAmount());
+    public void LineLeft()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -ScrollLineDelta : GetLineLeftScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void LineRight() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? ScrollLineDelta : GetLineRightScrollAmount());
+    public void LineRight()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? ScrollLineDelta : GetLineRightScrollAmount());
+    }
 
     /// <inheritdoc/>
     public void MouseWheelUp()
@@ -398,22 +413,40 @@ public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
     }
 
     /// <inheritdoc/>
-    public void MouseWheelLeft() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -MouseWheelDelta : GetMouseWheelLeftScrollAmount());
+    public void MouseWheelLeft()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -MouseWheelDelta : GetMouseWheelLeftScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void MouseWheelRight() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? MouseWheelDelta : GetMouseWheelRightScrollAmount());
+    public void MouseWheelRight()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? MouseWheelDelta : GetMouseWheelRightScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void PageUp() => ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? -ViewportHeight : GetPageUpScrollAmount());
+    public void PageUp()
+    {
+        ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? -ViewportHeight : GetPageUpScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void PageDown() => ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? ViewportHeight : GetPageDownScrollAmount());
+    public void PageDown()
+    {
+        ScrollVertical(ScrollUnit == ScrollUnit.Pixel ? ViewportHeight : GetPageDownScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void PageLeft() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -ViewportHeight : GetPageLeftScrollAmount());
+    public void PageLeft()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? -ViewportHeight : GetPageLeftScrollAmount());
+    }
 
     /// <inheritdoc/>
-    public void PageRight() => ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? ViewportHeight : GetPageRightScrollAmount());
+    public void PageRight()
+    {
+        ScrollHorizontal(ScrollUnit == ScrollUnit.Pixel ? ViewportHeight : GetPageRightScrollAmount());
+    }
     #endregion Public methods
 
     #region Protected methods
@@ -482,7 +515,10 @@ public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
     /// <summary>
     /// Gets the position of children from the generator.
     /// </summary>
-    protected virtual GeneratorPosition GetGeneratorPositionFromChildIndex(int childIndex) => new(childIndex, 0);
+    protected virtual GeneratorPosition GetGeneratorPositionFromChildIndex(int childIndex)
+    {
+        return new(childIndex, 0);
+    }
 
     /// <inheritdoc/>
     protected override Size MeasureOverride(Size availableSize)
@@ -621,13 +657,19 @@ public abstract class VirtualizingPanelBase : VirtualizingPanel, IScrollInfo
     /// Sets vertical scroll offset by given amount.
     /// </summary>
     /// <param name="amount">The value by which the offset is to be increased.</param>
-    protected void ScrollVertical(double amount) => SetVerticalOffset(VerticalOffset + amount);
+    protected void ScrollVertical(double amount)
+    {
+        SetVerticalOffset(VerticalOffset + amount);
+    }
 
     /// <summary>
     /// Sets horizontal scroll offset by given amount.
     /// </summary>
     /// <param name="amount">The value by which the offset is to be increased.</param>
-    protected void ScrollHorizontal(double amount) => SetHorizontalOffset(HorizontalOffset + amount);
+    protected void ScrollHorizontal(double amount)
+    {
+        SetHorizontalOffset(HorizontalOffset + amount);
+    }
     #endregion Protected methods
 
     #region Protected abstract methods
@@ -915,68 +957,122 @@ public class VirtualizingWrapPanel : VirtualizingPanelBase
     /// <summary>
     /// Defines panel coordinates and size.
     /// </summary>
-    protected Rect CreateRect(double x, double y, double width, double height) => Orientation == Orientation.Vertical ? new Rect(x, y, width, height) : new Rect(y, x, width, height);
+    protected Rect CreateRect(double x, double y, double width, double height)
+    {
+        return Orientation == Orientation.Vertical ? new Rect(x, y, width, height) : new Rect(y, x, width, height);
+    }
 
     /// <summary>
     /// Defines panel size.
     /// </summary>
-    protected Size CreateSize(double width, double height) => Orientation == Orientation.Vertical ? new Size(width, height) : new Size(height, width);
+    protected Size CreateSize(double width, double height)
+    {
+        return Orientation == Orientation.Vertical ? new Size(width, height) : new Size(height, width);
+    }
 
     /// <summary>
     /// Gets panel height.
     /// </summary>
-    protected double GetHeight(Size size) => Orientation == Orientation.Vertical ? size.Height : size.Width;
+    protected double GetHeight(Size size)
+    {
+        return Orientation == Orientation.Vertical ? size.Height : size.Width;
+    }
 
     /// <inheritdoc/>
-    protected override double GetLineDownScrollAmount() => Math.Min(ChildSize.Height * ScrollLineDeltaItem, Viewport.Height);
+    protected override double GetLineDownScrollAmount()
+    {
+        return Math.Min(ChildSize.Height * ScrollLineDeltaItem, Viewport.Height);
+    }
 
     /// <inheritdoc/>
-    protected override double GetLineLeftScrollAmount() => -Math.Min(ChildSize.Width * ScrollLineDeltaItem, Viewport.Width);
+    protected override double GetLineLeftScrollAmount()
+    {
+        return -Math.Min(ChildSize.Width * ScrollLineDeltaItem, Viewport.Width);
+    }
 
     /// <inheritdoc/>
-    protected override double GetLineRightScrollAmount() => Math.Min(ChildSize.Width * ScrollLineDeltaItem, Viewport.Width);
+    protected override double GetLineRightScrollAmount()
+    {
+        return Math.Min(ChildSize.Width * ScrollLineDeltaItem, Viewport.Width);
+    }
 
     /// <inheritdoc/>
-    protected override double GetLineUpScrollAmount() => -Math.Min(ChildSize.Height * ScrollLineDeltaItem, Viewport.Height);
+    protected override double GetLineUpScrollAmount()
+    {
+        return -Math.Min(ChildSize.Height * ScrollLineDeltaItem, Viewport.Height);
+    }
 
     /// <inheritdoc/>
-    protected override double GetMouseWheelDownScrollAmount() => Math.Min(ChildSize.Height * MouseWheelDeltaItem, Viewport.Height);
+    protected override double GetMouseWheelDownScrollAmount()
+    {
+        return Math.Min(ChildSize.Height * MouseWheelDeltaItem, Viewport.Height);
+    }
 
     /// <inheritdoc/>
-    protected override double GetMouseWheelLeftScrollAmount() => -Math.Min(ChildSize.Width * MouseWheelDeltaItem, Viewport.Width);
+    protected override double GetMouseWheelLeftScrollAmount()
+    {
+        return -Math.Min(ChildSize.Width * MouseWheelDeltaItem, Viewport.Width);
+    }
 
     /// <inheritdoc/>
-    protected override double GetMouseWheelRightScrollAmount() => Math.Min(ChildSize.Width * MouseWheelDeltaItem, Viewport.Width);
+    protected override double GetMouseWheelRightScrollAmount()
+    {
+        return Math.Min(ChildSize.Width * MouseWheelDeltaItem, Viewport.Width);
+    }
 
     /// <inheritdoc/>
-    protected override double GetMouseWheelUpScrollAmount() => -Math.Min(ChildSize.Height * MouseWheelDeltaItem, Viewport.Height);
+    protected override double GetMouseWheelUpScrollAmount()
+    {
+        return -Math.Min(ChildSize.Height * MouseWheelDeltaItem, Viewport.Height);
+    }
 
     /// <inheritdoc/>
-    protected override double GetPageDownScrollAmount() => Viewport.Height;
+    protected override double GetPageDownScrollAmount()
+    {
+        return Viewport.Height;
+    }
 
     /// <inheritdoc/>
-    protected override double GetPageLeftScrollAmount() => -Viewport.Width;
+    protected override double GetPageLeftScrollAmount()
+    {
+        return -Viewport.Width;
+    }
 
     /// <inheritdoc/>
-    protected override double GetPageRightScrollAmount() => Viewport.Width;
+    protected override double GetPageRightScrollAmount()
+    {
+        return Viewport.Width;
+    }
 
     /// <inheritdoc/>
-    protected override double GetPageUpScrollAmount() => -Viewport.Height;
+    protected override double GetPageUpScrollAmount()
+    {
+        return -Viewport.Height;
+    }
 
     /// <summary>
     /// Gets panel width.
     /// </summary>
-    protected double GetWidth(Size size) => Orientation == Orientation.Vertical ? size.Width : size.Height;
+    protected double GetWidth(Size size)
+    {
+        return Orientation == Orientation.Vertical ? size.Width : size.Height;
+    }
 
     /// <summary>
     /// Gets X panel orientation.
     /// </summary>
-    protected double GetX(Point point) => Orientation == Orientation.Vertical ? point.X : point.Y;
+    protected double GetX(Point point)
+    {
+        return Orientation == Orientation.Vertical ? point.X : point.Y;
+    }
 
     /// <summary>
     /// Gets Y panel orientation.
     /// </summary>
-    protected double GetY(Point point) => Orientation == Orientation.Vertical ? point.Y : point.X;
+    protected double GetY(Point point)
+    {
+        return Orientation == Orientation.Vertical ? point.Y : point.X;
+    }
 
     /// <inheritdoc/>
     protected override Size MeasureOverride(Size availableSize)
@@ -989,7 +1085,10 @@ public class VirtualizingWrapPanel : VirtualizingPanelBase
     /// <summary>
     /// This virtual method is called when <see cref="Orientation"/> is changed.
     /// </summary>
-    protected virtual void OnOrientationChanged() => MouseWheelScrollDirection = Orientation == Orientation.Vertical ? ScrollDirection.Vertical : ScrollDirection.Horizontal;
+    protected virtual void OnOrientationChanged()
+    {
+        MouseWheelScrollDirection = Orientation == Orientation.Vertical ? ScrollDirection.Vertical : ScrollDirection.Horizontal;
+    }
 
     /// <inheritdoc/>
     protected override ItemRange UpdateItemRange()

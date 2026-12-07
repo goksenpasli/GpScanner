@@ -117,7 +117,10 @@ namespace Extensions
             }
         }
 
-        private void AdjustValue(decimal delta) => Value += delta;
+        private void AdjustValue(decimal delta)
+        {
+            Value += delta;
+        }
 
         private void TextBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
@@ -139,7 +142,10 @@ namespace Extensions
             }
         }
 
-        private void TextBox_PreviewMouseUp(object sender, MouseButtonEventArgs e) => (sender as TextBox)?.SelectAll();
+        private void TextBox_PreviewMouseUp(object sender, MouseButtonEventArgs e)
+        {
+            (sender as TextBox)?.SelectAll();
+        }
 
         private void TextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {

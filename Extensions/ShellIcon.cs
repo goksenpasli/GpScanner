@@ -160,9 +160,15 @@ namespace Extensions
             return Win32.SHGetFileInfo(path, FILE_ATTRIBUTE_NORMAL, ref shfi, (uint)Marshal.SizeOf(typeof(SHFILEINFO)), SHGFI_DISPLAYNAME) != IntPtr.Zero ? shfi.szDisplayName : null;
         }
 
-        public static BitmapSource GetExtensionIconBySize(string ext, SizeType sizeType) => GetIconBySize(ext, sizeType, false, false);
+        public static BitmapSource GetExtensionIconBySize(string ext, SizeType sizeType)
+        {
+            return GetIconBySize(ext, sizeType, false, false);
+        }
 
-        public static BitmapSource GetFileIconBySize(string path, SizeType sizeType) => GetIconBySize(path, sizeType, false);
+        public static BitmapSource GetFileIconBySize(string path, SizeType sizeType)
+        {
+            return GetIconBySize(path, sizeType, false);
+        }
 
         public static string GetFileType(string filename, SHFILEINFO shinfo)
         {
@@ -170,7 +176,10 @@ namespace Extensions
             return shinfo.szTypeName;
         }
 
-        public static BitmapSource GetFolderIconBySize(string path, SizeType sizeType) => GetIconBySize(path, sizeType, true);
+        public static BitmapSource GetFolderIconBySize(string path, SizeType sizeType)
+        {
+            return GetIconBySize(path, sizeType, true);
+        }
 
         public static BitmapSource GetIconBySize(string path, SizeType sizeType, bool isFolder, bool useFileAttributes = true)
         {

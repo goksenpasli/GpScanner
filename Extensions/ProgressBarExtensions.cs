@@ -7,9 +7,15 @@ namespace Extensions
     {
         public static readonly DependencyProperty IsCenteredProperty = DependencyProperty.RegisterAttached("IsCentered", typeof(bool), typeof(ProgressBarExtensions), new PropertyMetadata(false, OnIsCenteredChanged));
 
-        public static bool GetIsCentered(this DependencyObject obj) => (bool)obj.GetValue(IsCenteredProperty);
+        public static bool GetIsCentered(this DependencyObject obj)
+        {
+            return (bool)obj.GetValue(IsCenteredProperty);
+        }
 
-        public static void SetIsCentered(this DependencyObject obj, bool value) => obj.SetValue(IsCenteredProperty, value);
+        public static void SetIsCentered(this DependencyObject obj, bool value)
+        {
+            obj.SetValue(IsCenteredProperty, value);
+        }
 
         private static void OnIsCenteredChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {

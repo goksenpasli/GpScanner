@@ -26,7 +26,10 @@ public class CbrImageViewer : ImageViewer
 
     public override RelayCommand<object> ViewerNext { get; set; }
 
-    public static bool IsCbrFile(string filepath) => string.Equals(Path.GetExtension(filepath), ".cbr", StringComparison.InvariantCultureIgnoreCase) || string.Equals(Path.GetExtension(filepath), ".cbz", StringComparison.InvariantCultureIgnoreCase);
+    public static bool IsCbrFile(string filepath)
+    {
+        return string.Equals(Path.GetExtension(filepath), ".cbr", StringComparison.InvariantCultureIgnoreCase) || string.Equals(Path.GetExtension(filepath), ".cbz", StringComparison.InvariantCultureIgnoreCase);
+    }
 
     protected override async Task LoadImageAsync(string filepath, ImageViewer imageViewer)
     {

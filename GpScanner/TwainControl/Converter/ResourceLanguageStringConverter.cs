@@ -8,9 +8,15 @@ namespace TwainControl.Converter;
 
 public sealed class ResourceLanguageStringConverter : IMultiValueConverter
 {
-    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) => !DesignerProperties.GetIsInDesignMode(new DependencyObject()) && values[0] is string langresource
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        return !DesignerProperties.GetIsInDesignMode(new DependencyObject()) && values[0] is string langresource
                                                                                                       ? Translation.GetResStringValue(langresource)
                                                                                                       : string.Empty;
+    }
 
-    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

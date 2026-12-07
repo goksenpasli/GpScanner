@@ -82,7 +82,10 @@ namespace Extensions
             }
         }
 
-        private static Point Snap(Point p) => new(Math.Round(p.X), Math.Round(p.Y));
+        private static Point Snap(Point p)
+        {
+            return new(Math.Round(p.X), Math.Round(p.Y));
+        }
 
         private void OnIndeterminateTick(object sender, EventArgs e)
         {
@@ -121,7 +124,7 @@ namespace Extensions
             double w = ActualWidth;
             double h = ActualHeight;
 
-            Point[] corners = [ Snap(new Point(0, 0)), Snap(new Point(w, 0)), Snap(new Point(w, h)), Snap(new Point(0, h)) ];
+            Point[] corners = [Snap(new Point(0, 0)), Snap(new Point(w, 0)), Snap(new Point(w, h)), Snap(new Point(0, h))];
 
             double perimeter = 2 * (w + h);
             double offset = indeterminate ? perimeter * _indeterminateOffset : 0;

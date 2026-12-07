@@ -10,20 +10,44 @@ namespace TwainControl
 {
     public class PdfFileHandler : ILoadFileHandler
     {
-        public int GetPageCount(string filename) => Viewer.PdfPageCount(filename);
+        public int GetPageCount(string filename)
+        {
+            return Viewer.PdfPageCount(filename);
+        }
 
-        public IEnumerable<PdfCharacterInformation> GetPdfCharacters() => Viewer.CharacterInformations;
+        public IEnumerable<PdfCharacterInformation> GetPdfCharacters()
+        {
+            return Viewer.CharacterInformations;
+        }
 
-        public bool IsValidFile(string filename) => Viewer.IsValidPdfFile(filename);
+        public bool IsValidFile(string filename)
+        {
+            return Viewer.IsValidPdfFile(filename);
+        }
 
-        public Task<BitmapFrame> LoadImageAsync(string filename) => throw new NotImplementedException();
+        public Task<BitmapFrame> LoadImageAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
 
-        public async Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber) => await Viewer.ConvertToImgAsync(filename, pageNumber, Settings.Default.ImgLoadResolution);
+        public async Task<BitmapImage> LoadPdfAsync(string filename, int pageNumber)
+        {
+            return await Viewer.ConvertToImgAsync(filename, pageNumber, Settings.Default.ImgLoadResolution);
+        }
 
-        public Task<IEnumerable<BitmapFrame>> LoadTiffPagesAsync(string filename) => throw new NotImplementedException();
+        public Task<IEnumerable<BitmapFrame>> LoadTiffPagesAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true) => throw new NotImplementedException();
+        public Task<BitmapFrame> LoadWebpImage(int decodeheight, string filename, bool fullresolution = true)
+        {
+            throw new NotImplementedException();
+        }
 
-        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename) => throw new NotImplementedException();
+        public Task<IEnumerable<BitmapFrame>> LoadXpsPagesAsync(string filename)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

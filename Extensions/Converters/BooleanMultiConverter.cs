@@ -16,7 +16,7 @@ public class BooleanMultiConverter : IMultiValueConverter
 
         if (parameter is string p)
         {
-            foreach (string part in p.Split([ ',' ], StringSplitOptions.RemoveEmptyEntries))
+            foreach (string part in p.Split([','], StringSplitOptions.RemoveEmptyEntries))
             {
                 if (part.Equals("OR", StringComparison.OrdinalIgnoreCase))
                 {
@@ -57,6 +57,9 @@ public class BooleanMultiConverter : IMultiValueConverter
         return result;
     }
 
-    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }
 

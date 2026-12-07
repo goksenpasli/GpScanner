@@ -9,9 +9,15 @@ namespace GpScanner.Converter;
 
 public sealed class ContributionOptimalViewportConverter : IMultiValueConverter
 {
-    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) => values[0] is IEnumerable<string> name && values[1] is double size
+    public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+    {
+        return values[0] is IEnumerable<string> name && values[1] is double size
                                                                                                       ? name.Take((int)(Settings.Default.ContributionListBoxSize * Settings.Default.ContributionListBoxSize / size / size)).ToList()
                                                                                                       : null;
+    }
 
-    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

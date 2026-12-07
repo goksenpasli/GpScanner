@@ -1,12 +1,11 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Controls="clr-namespace:Extensions.Controls;assembly=Extensions"
     xmlns:Extensions="clr-namespace:Extensions;assembly=Extensions"
     xmlns:System="clr-namespace:System;assembly=mscorlib"
     xmlns:local="clr-namespace:DvdBurner">
-    <ObjectDataProvider x:Key="DiscSizes"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="DiscSizes" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="local:DiscSizes" />
         </ObjectDataProvider.MethodParameters>
@@ -16,7 +15,8 @@
     <Extensions:FilePathToIconConverter x:Key="FilePathToIconConverter" />
     <Extensions:FilePathToFileNameConverter x:Key="FilePathToFileNameConverter" />
     <DataTemplate x:Key="EmptyViewerTemplate">
-        <TextBlock HorizontalAlignment="Center"
+        <TextBlock
+            HorizontalAlignment="Center"
             VerticalAlignment="Center"
             FontFamily="Webdings"
             FontSize="256"
@@ -30,12 +30,14 @@
         <Controls:MediaViewer AutoPlay="False" MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <DataTemplate x:Key="ImgViewerTemplate">
-        <Extensions:ImageViewer DecodeHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Grid}}"
+        <Extensions:ImageViewer
+            DecodeHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=Grid}}"
             ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             PanoramaButtonVisibility="Collapsed"
             PrintButtonVisibility="Collapsed" />
     </DataTemplate>
-    <local:ViewerTemplateSelector x:Key="DvdBurnerDocumentViewerSelector"
+    <local:ViewerTemplateSelector
+        x:Key="DvdBurnerDocumentViewerSelector"
         Empty="{StaticResource EmptyViewerTemplate}"
         Img="{StaticResource ImgViewerTemplate}"
         Vid="{StaticResource VideoViewerTemplateMini}"
@@ -85,7 +87,8 @@
                                             </MultiBinding>
                                         </Image.Source>
                                     </Image>
-                                    <Image Canvas.Left="16"
+                                    <Image
+                                        Canvas.Left="16"
                                         Canvas.Top="16"
                                         Width="16"
                                         Height="16">
@@ -109,7 +112,8 @@
                                 </Image>
                             </Button>
                         </UniformGrid>
-                        <ComboBox Grid.Row="1"
+                        <ComboBox
+                            Grid.Row="1"
                             ItemsSource="{Binding Drives, RelativeSource={RelativeSource TemplatedParent}}"
                             SelectedValue="{Binding SelectedDrive, RelativeSource={RelativeSource TemplatedParent}}"
                             SelectedValuePath="Value">
@@ -135,7 +139,8 @@
                                 <ColumnDefinition Width="3" />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <ListBox x:Name="Lb"
+                            <ListBox
+                                x:Name="Lb"
                                 Background="{DynamicResource BorderBackground}"
                                 BorderBrush="{x:Null}"
                                 ContextMenuService.IsEnabled="{Binding Path=HasItems, RelativeSource={RelativeSource Mode=Self}}"
@@ -152,7 +157,8 @@
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock VerticalAlignment="Center">
-                                            <Hyperlink BaselineAlignment="Center"
+                                            <Hyperlink
+                                                BaselineAlignment="Center"
                                                 Command="{Binding RemoveFile, RelativeSource={RelativeSource AncestorType=local:Burner}}"
                                                 CommandParameter="{Binding Mode=OneWay}"
                                                 TextDecorations="None">
@@ -167,27 +173,23 @@
                                                     </Image>
                                                 </InlineUIContainer>
                                             </Hyperlink>
-                                            <Image Width="16"
-                                                Height="16"
-                                                Source="{Binding Converter={StaticResource FilePathToIconConverter}, IsAsync=True, Mode=OneWay}" />
+                                            <Image Width="16" Height="16" Source="{Binding Converter={StaticResource FilePathToIconConverter}, IsAsync=True, Mode=OneWay}" />
                                             <Run BaselineAlignment="Center" Text="{Binding Mode=OneWay, Converter={StaticResource FilePathToFileNameConverter}}" />
                                         </TextBlock>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
-                            <GridSplitter Grid.Column="1"
+                            <GridSplitter
+                                Grid.Column="1"
                                 Width="3"
                                 HorizontalAlignment="Stretch"
                                 Background="{DynamicResource GroupBoxBackGround}" />
-                            <ContentControl Grid.Column="2"
-                                Content="{Binding SelectedItem, IsAsync=True, Mode=OneWay, ElementName=Lb}"
-                                ContentTemplateSelector="{StaticResource DvdBurnerDocumentViewerSelector}" />
+                            <ContentControl Grid.Column="2" Content="{Binding SelectedItem, IsAsync=True, Mode=OneWay, ElementName=Lb}" ContentTemplateSelector="{StaticResource DvdBurnerDocumentViewerSelector}" />
                         </Grid>
                         <Grid Grid.Row="3">
-                            <ProgressBar IsIndeterminate="{Binding ProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}}"
-                                Maximum="1"
-                                Value="{Binding ProgressValue, RelativeSource={RelativeSource TemplatedParent}}" />
-                            <TextBlock HorizontalAlignment="Center"
+                            <ProgressBar IsIndeterminate="{Binding ProgressIndeterminate, RelativeSource={RelativeSource TemplatedParent}}" Maximum="1" Value="{Binding ProgressValue, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <TextBlock
+                                HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 FontWeight="Bold"
                                 Foreground="{Binding ActionTextForeground, RelativeSource={RelativeSource TemplatedParent}}"
@@ -196,11 +198,13 @@
                         </Grid>
                         <UniformGrid Grid.Row="4" Columns="2">
                             <Grid>
-                                <ProgressBar Foreground="{Binding ProgressForegroundBrush, RelativeSource={RelativeSource TemplatedParent}}"
+                                <ProgressBar
+                                    Foreground="{Binding ProgressForegroundBrush, RelativeSource={RelativeSource TemplatedParent}}"
                                     Maximum="{Binding DiscMaxSize, RelativeSource={RelativeSource TemplatedParent}}"
                                     Minimum="0"
                                     Value="{Binding TotalFileSize, RelativeSource={RelativeSource TemplatedParent}}" />
-                                <TextBlock HorizontalAlignment="Center"
+                                <TextBlock
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Text="{Binding TotalFileSize, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0} MB}"
                                     TextWrapping="Wrap" />
@@ -216,16 +220,15 @@
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
                         </UniformGrid>
-                        <Extensions:ButtonedTextBox Grid.Row="5"
+                        <Extensions:ButtonedTextBox
+                            Grid.Row="5"
                             CopyButtonVisibility="Visible"
                             Description="ETİKET"
                             OpenButtonVisibility="Collapsed"
                             PasteButtonVisibility="Visible"
                             ResetButtonVisibility="Collapsed"
                             Text="{Binding CdLabel, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource TemplatedParent}}" />
-                        <CheckBox Grid.Row="6"
-                            Content="BİTİNCE CDYİ ÇIKAR"
-                            IsChecked="{Binding Eject, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <CheckBox Grid.Row="6" Content="BİTİNCE CDYİ ÇIKAR" IsChecked="{Binding Eject, RelativeSource={RelativeSource TemplatedParent}}" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

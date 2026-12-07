@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="GpScanner.UnindexedFilesDialogView"
+﻿<UserControl
+    x:Class="GpScanner.UnindexedFilesDialogView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter;assembly=TwainControl"
@@ -19,12 +20,11 @@
     mc:Ignorable="d">
     <UserControl.Resources>
         <CollectionViewSource x:Key="UnindexedFiles" Source="{Binding UnIndexedFiles}" />
-        <Converter:NumberRangeToColorConverter x:Key="NumberRangeToColorConverter"
-            MaxNumber="{Binding Source={x:Static sys:Environment.ProcessorCount}}"
-            MinNumber="1" />
+        <Converter:NumberRangeToColorConverter x:Key="NumberRangeToColorConverter" MaxNumber="{Binding Source={x:Static sys:Environment.ProcessorCount}}" MinNumber="1" />
         <DataTemplate x:Key="ListBoxItemListTemplate">
             <TextBlock VerticalAlignment="Center">
-                <TextBlock d:Text="ERROR"
+                <TextBlock
+                    d:Text="ERROR"
                     d:Visibility="Visible"
                     AutomationProperties.Name="{twainctrl:Loc ERROR}"
                     FontWeight="Bold"
@@ -32,16 +32,15 @@
                     Text="{twainctrl:Loc ERROR}"
                     Visibility="{Binding HasError, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <TextBlock.ToolTip>
-                        <TextBlock MaxWidth="300"
+                        <TextBlock
+                            MaxWidth="300"
                             Foreground="Red"
                             Text="{Binding Error}"
                             TextWrapping="Wrap" />
                     </TextBlock.ToolTip>
                 </TextBlock>
                 <TextBlock d:Visibility="Visible" Visibility="{Binding HasError, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}">
-                    <Hyperlink Command="{Binding DataContext.IgnoreUnindexedFileError, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}"
-                        CommandParameter="{Binding Mode=OneWay}"
-                        TextDecorations="None">
+                    <Hyperlink Command="{Binding DataContext.IgnoreUnindexedFileError, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}" CommandParameter="{Binding Mode=OneWay}" TextDecorations="None">
                         <InlineUIContainer>
                             <Image Width="16" Height="16">
                                 <Image.Source>
@@ -54,37 +53,38 @@
                         </InlineUIContainer>
                     </Hyperlink>
                 </TextBlock>
-                <TextBlock Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}}"><Hyperlink twainctrl:Policy.PolicyName="AddPdfGroupFilesMonthToControlPanel"
-                        Command="{Binding DataContext.AddPdfGroupFilesMonthToControlPanel, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}"
-                        TextDecorations="None">
-                        <Run FontFamily="Wingdings"
+                <TextBlock Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection, RelativeSource={RelativeSource AncestorType=Window}}"><Hyperlink twainctrl:Policy.PolicyName="AddPdfGroupFilesMonthToControlPanel" Command="{Binding DataContext.AddPdfGroupFilesMonthToControlPanel, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}" TextDecorations="None">
+                        <Run
+                            FontFamily="Wingdings"
                             FontSize="16"
                             Foreground="Black"
                             Text="ç" />
                         <Hyperlink.CommandParameter>
                             <MultiBinding Converter="{StaticResource CloneConverter}">
                                 <Binding Mode="OneWay" Path="FileName" />
-                                <Binding Mode="OneWay"
-                                    Path="TwainCtrl"
-                                    RelativeSource="{RelativeSource AncestorType=Window}" />
+                                <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                             </MultiBinding>
                         </Hyperlink.CommandParameter>
                     </Hyperlink></TextBlock>
-                <Hyperlink twainctrl:Policy.PolicyName="OpenOriginalFile"
+                <Hyperlink
+                    twainctrl:Policy.PolicyName="OpenOriginalFile"
                     Command="{Binding DataContext.OpenOriginalFile, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}"
                     CommandParameter="{Binding Mode=OneWay, Path=FileName}"
                     TextDecorations="None">
-                    <Run FontFamily="Wingdings 2"
+                    <Run
+                        FontFamily="Wingdings 2"
                         FontSize="16"
                         FontWeight="Bold"
                         Foreground="Cyan"
                         Text="4" />
                 </Hyperlink><InlineUIContainer BaselineAlignment="Center">
-                    <Image Width="16"
+                    <Image
+                        Width="16"
                         Height="16"
                         d:Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.jpg}"
                         Source="{Binding Converter={StaticResource FilePathToIconConverter}, IsAsync=True, Mode=OneWay, Path=FileName}" />
-                </InlineUIContainer><Hyperlink BaselineAlignment="Center"
+                </InlineUIContainer><Hyperlink
+                    BaselineAlignment="Center"
                     Command="{Binding DataContext.UnindexedFileOcr, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ContentToggleButton}}}"
                     CommandParameter="{Binding Mode=OneWay}"
                     TextDecorations="None">
@@ -111,7 +111,8 @@
             <ColumnDefinition Width="3" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
-        <ListBox x:Name="LbUnindexed"
+        <ListBox
+            x:Name="LbUnindexed"
             Margin="1"
             d:ItemTemplate="{StaticResource ListBoxItemListTemplate}"
             d:ItemsSource="{d:SampleData ItemCount=5}"
@@ -129,7 +130,8 @@
                             <Setter Property="ItemTemplate">
                                 <Setter.Value>
                                     <DataTemplate>
-                                        <ContentControl Width="150"
+                                        <ContentControl
+                                            Width="150"
                                             Height="150"
                                             Content="{Binding IsAsync=True, Mode=OneWay, Path=FileName}"
                                             ContentTemplateSelector="{StaticResource DocumentViewerMiniSelector}" />
@@ -139,9 +141,7 @@
                             <Setter Property="ItemsPanel">
                                 <Setter.Value>
                                     <ItemsPanelTemplate>
-                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False"
-                                            ItemSize="165,165"
-                                            SpacingMode="None" />
+                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False" ItemSize="165,165" SpacingMode="None" />
                                     </ItemsPanelTemplate>
                                 </Setter.Value>
                             </Setter>
@@ -153,11 +153,13 @@
                 </Style>
             </ListBox.Style>
         </ListBox>
-        <GridSplitter Grid.Column="1"
+        <GridSplitter
+            Grid.Column="1"
             Width="3"
             HorizontalAlignment="Stretch"
             Background="{DynamicResource GroupBoxBackGround}" />
-        <ContentControl Grid.Column="2"
+        <ContentControl
+            Grid.Column="2"
             Margin="1"
             Content="{Binding SelectedItem.FileName, IsAsync=True, Mode=OneWay, ElementName=LbUnindexed}"
             ContentTemplateSelector="{StaticResource UnIndexedThumbViewerSelector}" />
@@ -172,7 +174,8 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <ToggleButton HorizontalAlignment="Left"
+            <ToggleButton
+                HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Background="Transparent"
                 BorderBrush="Transparent"
@@ -186,9 +189,7 @@
                     </Image.Source>
                 </Image>
             </ToggleButton>
-            <Image Grid.Column="1"
-                Width="32"
-                Height="32">
+            <Image Grid.Column="1" Width="32" Height="32">
                 <Image.Source>
                     <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                         <Binding Source="Shell32.dll" />
@@ -196,7 +197,8 @@
                     </MultiBinding>
                 </Image.Source>
             </Image>
-            <Extensions:NumericUpDown Grid.Column="2"
+            <Extensions:NumericUpDown
+                Grid.Column="2"
                 Background="{Binding BatchOcrProcessorCount, Converter={StaticResource NumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}, Mode=OneWay}"
                 Interval="1"
                 IsEnabled="{Binding OcrIsBusy, Mode=OneWay, Converter={StaticResource ReverseBooleanConverter}}"
@@ -205,7 +207,8 @@
                 Minimum="1"
                 TextBlock.TextAlignment="Center"
                 Value="{Binding BatchOcrProcessorCount, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <Extensions:NumericUpDown Grid.Column="3"
+            <Extensions:NumericUpDown
+                Grid.Column="3"
                 Interval="1"
                 IsEnabled="{Binding OcrIsBusy, Mode=OneWay, Converter={StaticResource ReverseBooleanConverter}}"
                 IsReadOnly="True"
@@ -214,12 +217,14 @@
                 StringFormat="{} OCR DPI {0}"
                 TextBlock.TextAlignment="Center"
                 Value="{Binding UnIndexedPdfOcrDpi, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-            <Extensions:CheckComboBox Grid.Column="4"
+            <Extensions:CheckComboBox
+                Grid.Column="4"
                 IsEnabled="{Binding OcrIsBusy, Mode=OneWay, Converter={StaticResource ReverseBooleanConverter}}"
                 ItemTemplate="{DynamicResource SimpleArchiveViewerFilterItemTemplate}"
                 Items="{Binding FilterTypes}"
                 Watermark="..." />
-            <Extensions:SplitButton Grid.Column="5"
+            <Extensions:SplitButton
+                Grid.Column="5"
                 HorizontalContentAlignment="Stretch"
                 VerticalContentAlignment="Stretch"
                 Command="{Binding UnindexedAllFilesOcr}"
@@ -229,7 +234,8 @@
                         <RowDefinition />
                         <RowDefinition Height="2" />
                     </Grid.RowDefinitions>
-                    <ProgressBar Background="{x:Null}"
+                    <ProgressBar
+                        Background="{x:Null}"
                         BorderBrush="{x:Null}"
                         Maximum="1"
                         Value="{Binding OcrAllPdfPagesProgress}" />
@@ -247,7 +253,8 @@
                             <Run AutomationProperties.Name="{twainctrl:Loc UNINDEXED}" Text="{twainctrl:Loc UNINDEXED}" />
                         </TextBlock>
                     </StackPanel>
-                    <ProgressBar Grid.Row="1"
+                    <ProgressBar
+                        Grid.Row="1"
                         Background="{x:Null}"
                         BorderBrush="{x:Null}"
                         Foreground="Red"
@@ -255,11 +262,10 @@
                         Value="{Binding IndexedFileCount}" />
                 </Grid>
                 <Extensions:SplitButton.InternalContent>
-                    <Border Background="{StaticResource BorderBackground}"
-                        BorderBrush="{StaticResource GroupBoxBackGround}"
-                        BorderThickness="1">
+                    <Border Background="{StaticResource BorderBackground}" BorderBrush="{StaticResource GroupBoxBackGround}" BorderThickness="1">
                         <StackPanel>
-                            <MenuItem AutomationProperties.Name="{twainctrl:Loc OCRALL}"
+                            <MenuItem
+                                AutomationProperties.Name="{twainctrl:Loc OCRALL}"
                                 IsCheckable="True"
                                 IsChecked="{Binding OcrAllPdfPages}"
                                 ToolTip="{twainctrl:Loc OCRALL}">
@@ -271,18 +277,14 @@
                                     </TextBlock>
                                 </MenuItem.Header>
                                 <MenuItem.Icon>
-                                    <Image Width="16"
-                                        Height="16"
-                                        Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.pdf}" />
+                                    <Image Width="16" Height="16" Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.pdf}" />
                                 </MenuItem.Icon>
                             </MenuItem>
                         </StackPanel>
                     </Border>
                 </Extensions:SplitButton.InternalContent>
             </Extensions:SplitButton>
-            <ToggleButton Grid.Column="6"
-                AutomationProperties.Name="{twainctrl:Loc CLOSECOMP}"
-                IsChecked="{Binding Shutdown}">
+            <ToggleButton Grid.Column="6" AutomationProperties.Name="{twainctrl:Loc CLOSECOMP}" IsChecked="{Binding Shutdown}">
                 <StackPanel Orientation="Horizontal">
                     <Image Width="32" Height="32">
                         <Image.Source>
@@ -295,14 +297,13 @@
                     <TextBlock VerticalAlignment="Center" Text="{twainctrl:Loc CLOSECOMP}" />
                 </StackPanel>
             </ToggleButton>
-            <Button Grid.Column="7"
+            <Button
+                Grid.Column="7"
                 twainctrl:Policy.PolicyName="CancelUnindexedBatchOcr"
                 AutomationProperties.Name="{twainctrl:Loc STOP}"
                 Command="{Binding CancelUnindexedBatchOcr}">
                 <StackPanel Orientation="Horizontal">
-                    <Image Width="32"
-                        Height="32"
-                        Source="/TwainControl;component/Icons/delete.png" />
+                    <Image Width="32" Height="32" Source="/TwainControl;component/Icons/delete.png" />
                     <TextBlock VerticalAlignment="Center" Text="{twainctrl:Loc STOP}" />
                 </StackPanel>
             </Button>

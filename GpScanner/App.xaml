@@ -1,5 +1,6 @@
 ﻿
-<Application x:Class="GpScanner.App"
+<Application
+    x:Class="GpScanner.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Controls="clr-namespace:Extensions.Controls;assembly=Extensions"
@@ -87,16 +88,16 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
-                                <Border Grid.Row="0"
+                                <Border
+                                    Grid.Row="0"
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="1"
                                     CornerRadius="3,3,0,0">
-                                    <ContentPresenter Margin="4"
-                                        ContentSource="Header"
-                                        RecognizesAccessKey="True" />
+                                    <ContentPresenter Margin="4" ContentSource="Header" RecognizesAccessKey="True" />
                                 </Border>
-                                <Border Grid.Row="1"
+                                <Border
+                                    Grid.Row="1"
                                     Background="{StaticResource BorderBackground}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="1,0,1,1"
@@ -110,7 +111,8 @@
             </Style>
             <ControlTemplate x:Key="ValidationErrorTemplate">
                 <Grid Focusable="False">
-                    <Canvas x:Name="Cnv"
+                    <Canvas
+                        x:Name="Cnv"
                         Width="18"
                         Height="18"
                         HorizontalAlignment="Center"
@@ -124,18 +126,15 @@
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource ResourceLanguageStringConverter}">
                                         <Binding Mode="OneWay" Source="STOP" />
-                                        <Binding Mode="OneWay"
-                                            Path="DefaultLang"
-                                            Source="{x:Static properties:Settings.Default}" />
+                                        <Binding Mode="OneWay" Path="DefaultLang" Source="{x:Static properties:Settings.Default}" />
                                     </MultiBinding>
                                 </TextBlock.Text>
                             </TextBlock>
                         </Viewbox>
                         <Canvas.ToolTip>
-                            <ToolTip Background="{x:Null}"
-                                BorderBrush="{x:Null}"
-                                Foreground="{x:Null}">
-                                <Border Padding="4"
+                            <ToolTip Background="{x:Null}" BorderBrush="{x:Null}" Foreground="{x:Null}">
+                                <Border
+                                    Padding="4"
                                     Background="Red"
                                     BorderBrush="White"
                                     BorderThickness="1">
@@ -143,9 +142,7 @@
                                         <TextBlock.Text>
                                             <MultiBinding Converter="{StaticResource ResourceLanguageStringConverter}">
                                                 <Binding Mode="OneWay" Path="DataContext[0].ErrorContent" />
-                                                <Binding Mode="OneWay"
-                                                    Path="DefaultLang"
-                                                    Source="{x:Static properties:Settings.Default}" />
+                                                <Binding Mode="OneWay" Path="DefaultLang" Source="{x:Static properties:Settings.Default}" />
                                             </MultiBinding>
                                         </TextBlock.Text>
                                     </TextBlock>
@@ -166,21 +163,21 @@
                     <UniformGrid Rows="2">
                         <Button Command="{Binding DataContext.AddFileToControlPanel, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=2}}" CommandParameter="{Binding ElementName=PdfVwr, Path=Source}">
                             <Button.Content>
-                                <TextBlock FontFamily="Wingdings"
-                                    FontSize="16"
-                                    Text="ç" />
+                                <TextBlock FontFamily="Wingdings" FontSize="16" Text="ç" />
                             </Button.Content>
                         </Button>
                         <Button Command="{Binding Owner.DataContext.TwainCtrl.PdfViewerFullScreen, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Mode=OneWay}">
                             <Button.Content>
-                                <TextBlock FontFamily="Wingdings 2"
+                                <TextBlock
+                                    FontFamily="Wingdings 2"
                                     FontSize="18"
                                     FontWeight="Bold"
                                     Text="$" />
                             </Button.Content>
                         </Button>
                     </UniformGrid>
-                    <PdfViewer:PdfViewer x:Name="PdfVwr"
+                    <PdfViewer:PdfViewer
+                        x:Name="PdfVwr"
                         Grid.Column="1"
                         ContextMenuVisibility="Visible"
                         Orientation="Height"
@@ -188,16 +185,15 @@
                         PrintButtonVisibility="Visible"
                         SearchTextContentVisibility="Collapsed"
                         SnapTick="True" />
-                    <Expander Grid.Column="2"
-                        ExpandDirection="Right"
-                        IsExpanded="{Binding DocumentViewerPanelIsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
+                    <Expander Grid.Column="2" ExpandDirection="Right" IsExpanded="{Binding DocumentViewerPanelIsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
                         <local:TranslateView MaxWidth="400" ViewModel:ThumbnailTranslateViewModel.AttachedText="{Binding DataContext.PdfFileContent, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=2}}" />
                     </Expander>
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="PdfViewerDocumentViewerTemplateMini">
                 <Grid>
-                    <PdfViewer:PdfShadowedImage Width="150"
+                    <PdfViewer:PdfShadowedImage
+                        Width="150"
                         Height="150"
                         ShowShadow="True"
                         Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
@@ -206,9 +202,7 @@
                                 <MouseBinding.CommandParameter>
                                     <MultiBinding Converter="{StaticResource CloneConverter}">
                                         <Binding Mode="OneWay" />
-                                        <Binding Mode="OneWay"
-                                            Path="TwainCtrl"
-                                            RelativeSource="{RelativeSource AncestorType=Window}" />
+                                        <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                     </MultiBinding>
                                 </MouseBinding.CommandParameter>
                             </MouseBinding>
@@ -224,7 +218,8 @@
                             </MultiBinding>
                         </PdfViewer:PdfShadowedImage.Tag>
                     </PdfViewer:PdfShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="64"
                         Foreground="Red"
@@ -247,17 +242,13 @@
             </DataTemplate>
             <DataTemplate x:Key="PdfViewerDocumentViewerMonthTemplateMini">
                 <Grid>
-                    <PdfViewer:PdfShadowedImage Width="150"
-                        Height="150"
-                        Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
+                    <PdfViewer:PdfShadowedImage Width="150" Height="150" Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
                         <PdfViewer:PdfShadowedImage.InputBindings>
                             <MouseBinding Command="{Binding DataContext.AddPdfGroupFilesMonthToControlPanel, RelativeSource={RelativeSource AncestorType=Extensions:ContentToggleButton}}" Gesture="LeftDoubleClick">
                                 <MouseBinding.CommandParameter>
                                     <MultiBinding Converter="{StaticResource CloneConverter}">
                                         <Binding Mode="OneWay" />
-                                        <Binding Mode="OneWay"
-                                            Path="TwainCtrl"
-                                            RelativeSource="{RelativeSource AncestorType=Window}" />
+                                        <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                     </MultiBinding>
                                 </MouseBinding.CommandParameter>
                             </MouseBinding>
@@ -273,7 +264,8 @@
                             </MultiBinding>
                         </PdfViewer:PdfShadowedImage.Tag>
                     </PdfViewer:PdfShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="64"
                         Foreground="Red"
@@ -303,7 +295,8 @@
                             </MultiBinding>
                         </PdfViewer:PdfShadowedImage.Tag>
                     </PdfViewer:PdfShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -330,38 +323,40 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <WrapPanel ViewModel:AllPdfViewerControl.HideAllPdfControls="{Binding ShowAllPdfControl, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static properties:Settings.Default}}"
+                    <WrapPanel
+                        ViewModel:AllPdfViewerControl.HideAllPdfControls="{Binding ShowAllPdfControl, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static properties:Settings.Default}}"
                         DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type local:MainWindow}}}"
                         IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, ElementName=PdfVwr}"
                         Orientation="Horizontal">
-                        <Extensions:NumericUpDown Interval="1"
+                        <Extensions:NumericUpDown
+                            Interval="1"
                             Maximum="{Binding ElementName=PdfVwr, Path=ToplamSayfa}"
                             Minimum="1"
                             Value="{Binding SayfaBaşlangıç, UpdateSourceTrigger=PropertyChanged}" />
-                        <Extensions:NumericUpDown Interval="1"
+                        <Extensions:NumericUpDown
+                            Interval="1"
                             Maximum="{Binding ElementName=PdfVwr, Path=ToplamSayfa}"
                             Minimum="1"
                             Value="{Binding SayfaBitiş, UpdateSourceTrigger=PropertyChanged}" />
-                        <Button BorderBrush="Cyan"
-                            Command="{Binding AddAllFileToControlPanel}"
-                            CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}">
+                        <Button BorderBrush="Cyan" Command="{Binding AddAllFileToControlPanel}" CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}">
                             <Button.Content>
-                                <TextBlock Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection}"
+                                <TextBlock
+                                    Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection}"
                                     FontFamily="Wingdings"
                                     FontSize="16"
                                     Text="ç" />
                             </Button.Content>
                         </Button>
                         <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-                        <Button BorderBrush="Cyan"
+                        <Button
+                            BorderBrush="Cyan"
                             Command="{Binding RotateSelectedPage}"
                             CommandParameter="{Binding ElementName=PdfVwr}"
                             IsEnabled="{Binding PdfToolBarControlIsEnabled}">
-                            <Image Width="16"
-                                Height="16"
-                                Source="/TwainControl;component/Icons/rotate.png" />
+                            <Image Width="16" Height="16" Source="/TwainControl;component/Icons/rotate.png" />
                         </Button>
-                        <Button BorderBrush="Cyan"
+                        <Button
+                            BorderBrush="Cyan"
                             Command="{Binding DataContext.OcrPdfThumbnailPage, RelativeSource={RelativeSource AncestorType=Window}}"
                             CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}"
                             IsEnabled="{Binding Source={x:Static tesseract:Ocr.TesseractDataExists}}">
@@ -377,14 +372,11 @@
                                 <TextBlock Text="{Binding ElementName=PdfVwr, Path=Dpi, Mode=OneWay, StringFormat={}OCR DPI {0}}" />
                             </StackPanel>
                         </Button>
-                        <Button Command="{Binding DataContext.WordOcrPdfThumbnailPage, RelativeSource={RelativeSource AncestorType=Window}}"
-                            CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}"
-                            IsEnabled="{Binding Source={x:Static tesseract:Ocr.TesseractDataExists}}">
-                            <Image Width="16"
-                                Height="16"
-                                Source="{Binding Source='.docx', IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
+                        <Button Command="{Binding DataContext.WordOcrPdfThumbnailPage, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}" IsEnabled="{Binding Source={x:Static tesseract:Ocr.TesseractDataExists}}">
+                            <Image Width="16" Height="16" Source="{Binding Source='.docx', IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
                         </Button>
-                        <Button BorderBrush="Cyan"
+                        <Button
+                            BorderBrush="Cyan"
                             Command="{Binding MergeSelectedImagesToPdfFile}"
                             CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}"
                             IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -409,7 +401,8 @@
                                 </Image.Source>
                             </Image>
                         </Button>
-                        <Button BorderBrush="Cyan"
+                        <Button
+                            BorderBrush="Cyan"
                             Command="{Binding PasteFileToPdfFile}"
                             CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}"
                             IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -424,21 +417,19 @@
                                 </Image>
                             </Button.Content>
                         </Button>
-                        <Button twain:Policy.PolicyName="RemoveCurrentPdfPage"
+                        <Button
+                            twain:Policy.PolicyName="RemoveCurrentPdfPage"
                             Command="{Binding RemoveCurrentPdfPage}"
                             CommandParameter="{Binding ElementName=PdfVwr, Mode=OneWay}"
                             IsEnabled="{Binding PdfToolBarControlIsEnabled}">
                             <Button.Content>
-                                <Image Width="16"
-                                    Height="16"
-                                    Source="/TwainControl;component/Icons/delete.png" />
+                                <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                             </Button.Content>
                         </Button>
                     </WrapPanel>
-                    <Extensions:Magnifier ContentPanel="{Binding ElementName=PdfVwr}"
-                        IsActive="{Binding ShowMagnifier, Mode=OneWay, Source={x:Static properties:Settings.Default}}"
-                        ZoomFactor="{Binding MagnifyValue, Mode=OneWay, Source={x:Static properties:Settings.Default}}" />
-                    <PdfViewer:PdfViewer x:Name="PdfVwr"
+                    <Extensions:Magnifier ContentPanel="{Binding ElementName=PdfVwr}" IsActive="{Binding ShowMagnifier, Mode=OneWay, Source={x:Static properties:Settings.Default}}" ZoomFactor="{Binding MagnifyValue, Mode=OneWay, Source={x:Static properties:Settings.Default}}" />
+                    <PdfViewer:PdfViewer
+                        x:Name="PdfVwr"
                         Grid.Row="1"
                         ViewModel:AllPdfViewerControl.AllPageNumber="{Binding DataContext.AllPdfPage, RelativeSource={RelativeSource AncestorType=Window}}"
                         ViewModel:AllPdfViewerControl.AllPageOrientation="{Binding DataContext.PdfAllPageOrientation, RelativeSource={RelativeSource AncestorType=Window}}"
@@ -456,7 +447,8 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="UnIndexedPdfViewerTemplateFull">
-                <PdfViewer:PdfViewer AutoFitContent="True"
+                <PdfViewer:PdfViewer
+                    AutoFitContent="True"
                     Dpi="96"
                     OpenButtonVisibility="Collapsed"
                     Orientation="Width"
@@ -466,9 +458,7 @@
                     SnapTick="True" />
             </DataTemplate>
             <DataTemplate x:Key="ZipViewerTemplate">
-                <twain:SimpleArchiveViewer ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                    DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
-                    Template="{StaticResource DefaultArchiveViewerTemplate}" />
+                <twain:SimpleArchiveViewer ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" Template="{StaticResource DefaultArchiveViewerTemplate}" />
             </DataTemplate>
             <DataTemplate x:Key="DocumentViewerMonthPreviewZipViewerTemplate">
                 <Grid Width="150" Height="150">
@@ -477,16 +467,16 @@
                         <RowDefinition />
                     </Grid.RowDefinitions>
                     <TextBlock HorizontalAlignment="Right">
-                        <Hyperlink Command="{Binding DataContext.EditWithControlPanel, RelativeSource={RelativeSource AncestorType=Window}}"
-                            CommandParameter="{Binding Mode=OneWay}"
-                            TextDecorations="None">
-                            <Run FontFamily="Wingdings 2"
+                        <Hyperlink Command="{Binding DataContext.EditWithControlPanel, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding Mode=OneWay}" TextDecorations="None">
+                            <Run
+                                FontFamily="Wingdings 2"
                                 FontSize="18"
                                 FontWeight="Bold"
                                 Text="$" />
                         </Hyperlink>
                     </TextBlock>
-                    <twain:SimpleArchiveViewer Grid.Row="1"
+                    <twain:SimpleArchiveViewer
+                        Grid.Row="1"
                         ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                         DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
                         SimpleStyle="True"
@@ -502,14 +492,16 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition />
                     </Grid.RowDefinitions>
-                    <Slider x:Name="ImgSlider"
+                    <Slider
+                        x:Name="ImgSlider"
                         LargeChange="1"
                         Maximum="{Binding ElementName=ImgVwr, Mode=OneWay, Path=OriginalPixelHeight}"
                         Minimum="{Binding ActualHeight, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid}}"
                         SmallChange="1"
                         Style="{StaticResource Slider}"
                         Value="{Binding ElementName=ImgVwr, Path=DecodeHeight, Delay=100}" />
-                    <Extensions:ImageViewer x:Name="ImgVwr"
+                    <Extensions:ImageViewer
+                        x:Name="ImgVwr"
                         Grid.Row="1"
                         DecodeHeight="{Binding ActualHeight, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid}}"
                         ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
@@ -519,14 +511,16 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="CbrImgViewerTemplate">
-                <twain:CbrImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+                <twain:CbrImageViewer
+                    DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
                     ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                     Orientation="Height"
                     PanoramaButtonVisibility="Collapsed"
                     PrintButtonVisibility="Visible" />
             </DataTemplate>
             <DataTemplate x:Key="Jb2ZipViewerTemplate">
-                <twain:Jb2ZipImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+                <twain:Jb2ZipImageViewer
+                    DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
                     ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                     Orientation="Height"
                     PanoramaButtonVisibility="Collapsed"
@@ -534,11 +528,13 @@
             </DataTemplate>
             <DataTemplate x:Key="CbrMiniImgViewerTemplate">
                 <Grid Width="150" Height="150">
-                    <PdfViewer:PdfShadowedImage IsHitTestVisible="False"
+                    <PdfViewer:PdfShadowedImage
+                        IsHitTestVisible="False"
                         ShowShadow="True"
                         Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}"
                         Tag="{Binding Path=DataContext, Converter={StaticResource CbrCbzFirstpageToBitmapImageConverter}, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -560,7 +556,8 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="Jb2TemplateMini">
-                <PdfViewer:PdfShadowedImage Width="150"
+                <PdfViewer:PdfShadowedImage
+                    Width="150"
                     Height="150"
                     IsHitTestVisible="False"
                     ShowShadow="True"
@@ -568,7 +565,8 @@
                     Tag="{Binding Path=DataContext, Converter={StaticResource Jb2ToBitmapImageConverter}, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="J2kTemplateMini">
-                <PdfViewer:PdfShadowedImage Width="150"
+                <PdfViewer:PdfShadowedImage
+                    Width="150"
                     Height="150"
                     IsHitTestVisible="False"
                     ShowShadow="True"
@@ -577,7 +575,8 @@
             </DataTemplate>
             <DataTemplate x:Key="WebpTemplateMini">
                 <Grid Width="150" Height="150">
-                    <PdfViewer:PdfShadowedImage Width="150"
+                    <PdfViewer:PdfShadowedImage
+                        Width="150"
                         Height="150"
                         ShowShadow="True"
                         Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}">
@@ -586,28 +585,29 @@
                                 <MouseBinding.CommandParameter>
                                     <MultiBinding Converter="{StaticResource CloneConverter}">
                                         <Binding Mode="OneWay" />
-                                        <Binding Mode="OneWay"
-                                            Path="TwainCtrl"
-                                            RelativeSource="{RelativeSource AncestorType=Window}" />
+                                        <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                     </MultiBinding>
                                 </MouseBinding.CommandParameter>
                             </MouseBinding>
                         </PdfViewer:PdfShadowedImage.InputBindings>
                         <PdfViewer:PdfShadowedImage.Tag>
                             <MultiBinding Converter="{StaticResource WebpFileToBitmapImageConverter}">
-                                <Binding IsAsync="True"
+                                <Binding
+                                    IsAsync="True"
                                     Mode="OneWay"
                                     Path="DataContext"
                                     RelativeSource="{RelativeSource Mode=TemplatedParent}"
                                     UpdateSourceTrigger="PropertyChanged" />
-                                <Binding Mode="OneWay"
+                                <Binding
+                                    Mode="OneWay"
                                     Path="Width"
                                     RelativeSource="{RelativeSource Mode=Self}"
                                     UpdateSourceTrigger="PropertyChanged" />
                             </MultiBinding>
                         </PdfViewer:PdfShadowedImage.Tag>
                     </PdfViewer:PdfShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -629,7 +629,8 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="Jb2MonthTemplateMini">
-                <PdfViewer:PdfShadowedImage Width="150"
+                <PdfViewer:PdfShadowedImage
+                    Width="150"
                     Height="150"
                     ShowShadow="True"
                     Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}"
@@ -639,9 +640,7 @@
                             <MouseBinding.CommandParameter>
                                 <MultiBinding Converter="{StaticResource CloneConverter}">
                                     <Binding Mode="OneWay" />
-                                    <Binding Mode="OneWay"
-                                        Path="TwainCtrl"
-                                        RelativeSource="{RelativeSource AncestorType=Window}" />
+                                    <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                 </MultiBinding>
                             </MouseBinding.CommandParameter>
                         </MouseBinding>
@@ -649,32 +648,37 @@
                 </PdfViewer:PdfShadowedImage>
             </DataTemplate>
             <DataTemplate x:Key="Jb2Template">
-                <twain:Jb2ImageViewer ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                <twain:Jb2ImageViewer
+                    ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                     OpenButtonVisibility="Collapsed"
                     Orientation="Height"
                     PanoramaButtonVisibility="Collapsed"
                     PrintButtonVisibility="Visible" />
             </DataTemplate>
             <DataTemplate x:Key="J2kTemplate">
-                <twain:J2kImageViewer ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
+                <twain:J2kImageViewer
+                    ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                     OpenButtonVisibility="Collapsed"
                     Orientation="Height"
                     PanoramaButtonVisibility="Collapsed"
                     PrintButtonVisibility="Visible" />
             </DataTemplate>
             <DataTemplate x:Key="WebpTemplate">
-                <Extensions:ImageViewer OpenButtonVisibility="Collapsed"
+                <Extensions:ImageViewer
+                    OpenButtonVisibility="Collapsed"
                     PanoramaButtonVisibility="Collapsed"
                     PrintButtonVisibility="Visible"
                     Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}">
                     <Extensions:ImageViewer.Tag>
                         <MultiBinding Converter="{StaticResource WebpFileToBitmapImageConverter}">
-                            <Binding IsAsync="True"
+                            <Binding
+                                IsAsync="True"
                                 Mode="OneWay"
                                 Path="DataContext"
                                 RelativeSource="{RelativeSource Mode=TemplatedParent}"
                                 UpdateSourceTrigger="PropertyChanged" />
-                            <Binding Mode="OneWay"
+                            <Binding
+                                Mode="OneWay"
                                 Path="ActualWidth"
                                 RelativeSource="{RelativeSource Mode=TemplatedParent}"
                                 UpdateSourceTrigger="PropertyChanged" />
@@ -683,20 +687,20 @@
                 </Extensions:ImageViewer>
             </DataTemplate>
             <DataTemplate x:Key="WebpTemplateFull">
-                <Extensions:ImageViewer OpenButtonVisibility="Collapsed"
+                <Extensions:ImageViewer
+                    OpenButtonVisibility="Collapsed"
                     PanoramaButtonVisibility="Collapsed"
                     PrintButtonVisibility="Visible"
                     Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}">
                     <Extensions:ImageViewer.Tag>
                         <MultiBinding Converter="{StaticResource WebpFileToBitmapImageConverter}">
-                            <Binding IsAsync="True"
+                            <Binding
+                                IsAsync="True"
                                 Mode="OneWay"
                                 Path="DataContext"
                                 RelativeSource="{RelativeSource Mode=TemplatedParent}"
                                 UpdateSourceTrigger="PropertyChanged" />
-                            <Binding Mode="OneWay"
-                                Source="{StaticResource Zero}"
-                                UpdateSourceTrigger="PropertyChanged" />
+                            <Binding Mode="OneWay" Source="{StaticResource Zero}" UpdateSourceTrigger="PropertyChanged" />
                         </MultiBinding>
                     </Extensions:ImageViewer.Tag>
                 </Extensions:ImageViewer>
@@ -710,9 +714,7 @@
                     </Grid.ColumnDefinitions>
                     <Button Command="{Binding DataContext.AddFileToControlPanel, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=2}}" CommandParameter="{Binding ElementName=ImgVwr, Path=Source}">
                         <Button.Content>
-                            <TextBlock FontFamily="Wingdings"
-                                FontSize="16"
-                                Text="ç" />
+                            <TextBlock FontFamily="Wingdings" FontSize="16" Text="ç" />
                         </Button.Content>
                     </Button>
                     <Grid Grid.Column="1">
@@ -720,31 +722,33 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition />
                         </Grid.RowDefinitions>
-                        <Slider LargeChange="1"
+                        <Slider
+                            LargeChange="1"
                             Maximum="{Binding ElementName=ImgVwr, Path=OriginalPixelHeight}"
                             Minimum="96"
                             SmallChange="1"
                             Style="{StaticResource Slider}"
                             Value="{Binding ElementName=ImgVwr, Path=DecodeHeight, Delay=100}" />
-                        <Extensions:ImageViewer x:Name="ImgVwr"
+                        <Extensions:ImageViewer
+                            x:Name="ImgVwr"
                             Grid.Row="1"
                             DecodeHeight="{Binding ActualHeight, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid}}"
                             ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             PanoramaButtonVisibility="Collapsed"
                             PrintButtonVisibility="Visible" />
                     </Grid>
-                    <Expander Grid.Column="2"
+                    <Expander
+                        Grid.Column="2"
                         d:IsExpanded="True"
                         ExpandDirection="Right"
                         IsExpanded="{Binding DocumentViewerPanelIsExpanded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
-                        <local:TranslateView Grid.Column="2"
-                            MaxWidth="400"
-                            ViewModel:ThumbnailTranslateViewModel.AttachedText="{Binding DataContext.PdfFileContent, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=2}}" />
+                        <local:TranslateView Grid.Column="2" MaxWidth="400" ViewModel:ThumbnailTranslateViewModel.AttachedText="{Binding DataContext.PdfFileContent, Mode=OneWay, RelativeSource={RelativeSource AncestorType=Grid, AncestorLevel=2}}" />
                     </Expander>
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="DvdBurnerEmptyViewerTemplate">
-                <TextBlock HorizontalAlignment="Center"
+                <TextBlock
+                    HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     FontFamily="Webdings"
                     FontSize="256"
@@ -752,29 +756,24 @@
                     Text="N" />
             </DataTemplate>
             <DataTemplate x:Key="EmptyViewerTemplate">
-                <Image Width="128"
-                    Height="128"
-                    Source="{Binding Path=DataContext, Converter={StaticResource FilePathToIconConverterEmptyViewerTemplate}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <Image Width="128" Height="128" Source="{Binding Path=DataContext, Converter={StaticResource FilePathToIconConverterEmptyViewerTemplate}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="ImgViewerDocumentViewerTemplateMini">
                 <Grid Width="150" Height="150">
-                    <PdfViewer:ShadowedImage ShowShadow="True"
-                        Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}"
-                        Tag="{Binding Path=DataContext, Converter={StaticResource JpgPngToBitmapImageConverter}, ConverterParameter=150, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                    <PdfViewer:ShadowedImage ShowShadow="True" Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}" Tag="{Binding Path=DataContext, Converter={StaticResource JpgPngToBitmapImageConverter}, ConverterParameter=150, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}">
                         <PdfViewer:ShadowedImage.InputBindings>
                             <MouseBinding Command="{Binding DataContext.AddPdfGroupFilesMonthToControlPanel, RelativeSource={RelativeSource AncestorType=Extensions:ContentToggleButton}}" Gesture="LeftDoubleClick">
                                 <MouseBinding.CommandParameter>
                                     <MultiBinding Converter="{StaticResource CloneConverter}">
                                         <Binding Mode="OneWay" />
-                                        <Binding Mode="OneWay"
-                                            Path="TwainCtrl"
-                                            RelativeSource="{RelativeSource AncestorType=Window}" />
+                                        <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                     </MultiBinding>
                                 </MouseBinding.CommandParameter>
                             </MouseBinding>
                         </PdfViewer:ShadowedImage.InputBindings>
                     </PdfViewer:ShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -797,11 +796,13 @@
             </DataTemplate>
             <DataTemplate x:Key="ContributionViewerImgTemplateMini">
                 <Grid Width="{Binding DataContext.ContributionPreviewSize, RelativeSource={RelativeSource AncestorType=Extensions:ContentToggleButton}}" Height="{Binding DataContext.ContributionPreviewSize, RelativeSource={RelativeSource AncestorType=Extensions:ContentToggleButton}}">
-                    <PdfViewer:ShadowedImage IsHitTestVisible="False"
+                    <PdfViewer:ShadowedImage
+                        IsHitTestVisible="False"
                         ShowShadow="True"
                         Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}"
                         Tag="{Binding Path=DataContext, Converter={StaticResource JpgPngToBitmapImageConverter}, ConverterParameter=150, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -827,23 +828,20 @@
             </DataTemplate>
             <DataTemplate x:Key="XpsViewerTemplateMini">
                 <Grid Width="150" Height="150">
-                    <PdfViewer:ShadowedImage ShowShadow="True"
-                        Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}"
-                        Tag="{Binding Path=DataContext, Converter={StaticResource XpsFileToBitmapImageConverter}, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}">
+                    <PdfViewer:ShadowedImage ShowShadow="True" Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}" Tag="{Binding Path=DataContext, Converter={StaticResource XpsFileToBitmapImageConverter}, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}">
                         <PdfViewer:ShadowedImage.InputBindings>
                             <MouseBinding Command="{Binding DataContext.AddPdfGroupFilesMonthToControlPanel, RelativeSource={RelativeSource AncestorType=Extensions:ContentToggleButton}}" Gesture="LeftDoubleClick">
                                 <MouseBinding.CommandParameter>
                                     <MultiBinding Converter="{StaticResource CloneConverter}">
                                         <Binding Mode="OneWay" />
-                                        <Binding Mode="OneWay"
-                                            Path="TwainCtrl"
-                                            RelativeSource="{RelativeSource AncestorType=Window}" />
+                                        <Binding Mode="OneWay" Path="TwainCtrl" RelativeSource="{RelativeSource AncestorType=Window}" />
                                     </MultiBinding>
                                 </MouseBinding.CommandParameter>
                             </MouseBinding>
                         </PdfViewer:ShadowedImage.InputBindings>
                     </PdfViewer:ShadowedImage>
-                    <TextBlock HorizontalAlignment="Center"
+                    <TextBlock
+                        HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{Binding Width, Mode=OneWay, Converter={StaticResource DivideConverter}, ConverterParameter=2.54, RelativeSource={RelativeSource AncestorType=Grid}}"
                         Foreground="Red"
@@ -865,14 +863,16 @@
                 </Grid>
             </DataTemplate>
             <DataTemplate x:Key="EypViewerTemplateFull">
-                <twain:EypPdfViewer ViewModel:AllPdfViewerControl.AllPageNumber="{Binding DataContext.AllPdfPage, RelativeSource={RelativeSource AncestorType=Window}}"
+                <twain:EypPdfViewer
+                    ViewModel:AllPdfViewerControl.AllPageNumber="{Binding DataContext.AllPdfPage, RelativeSource={RelativeSource AncestorType=Window}}"
                     ViewModel:AllPdfViewerControl.AllPageOrientation="{Binding DataContext.PdfAllPageOrientation, RelativeSource={RelativeSource AncestorType=Window}}"
                     ViewModel:AllPdfViewerControl.HideAllPdfControls="{Binding ShowAllPdfControl, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}, Source={x:Static properties:Settings.Default}}"
                     AutoFitContent="True"
                     EypFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="MonthPreviewSelectorEypViewerTemplate">
-                <twain:EypPdfViewer Width="150"
+                <twain:EypPdfViewer
+                    Width="150"
                     Height="150"
                     AutoFitContent="True"
                     EypFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
@@ -881,12 +881,11 @@
                     UpDownButtonVisibility="Collapsed" />
             </DataTemplate>
             <DataTemplate x:Key="DocumentViewerMonthPreviewXlsxTemplate">
-                <twain:XlsxViewer Width="150"
-                    Height="150"
-                    XlsxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <twain:XlsxViewer Width="150" Height="150" XlsxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="VideoViewerTemplate">
-                <Controls:MediaViewer Width="300"
+                <Controls:MediaViewer
+                    Width="300"
                     Height="300"
                     AutoPlay="False"
                     ContextMenuEnabled="True"
@@ -894,15 +893,14 @@
                     MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="VideoViewerTemplateMini">
-                <Controls:MediaViewer AutoPlay="False"
+                <Controls:MediaViewer
+                    AutoPlay="False"
                     ContextMenuEnabled="True"
                     ControlVisible="Collapsed"
                     MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="VideoViewerTemplateFull">
-                <Controls:MediaViewer AutoPlay="False"
-                    MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                    OsdTextVisibility="Visible" />
+                <Controls:MediaViewer AutoPlay="False" MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" OsdTextVisibility="Visible" />
             </DataTemplate>
             <DataTemplate x:Key="XmlViewerThumbTemplate">
                 <twain:XmlViewerControl Grid.Row="1" twain:XmlViewerControlModel.XmlContent="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
@@ -911,19 +909,13 @@
                 <twain:DocxViewer DocxDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="DocxViewerInternalThumbTemplate">
-                <Image Width="150"
-                    Height="150"
-                    Source="{Binding Path=DataContext, Mode=OneWay, Converter={StaticResource DocxInternalThumbnailExtractConverter}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <Image Width="150" Height="150" Source="{Binding Path=DataContext, Mode=OneWay, Converter={StaticResource DocxInternalThumbnailExtractConverter}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="XlsxViewerInternalThumbTemplate">
-                <Image Width="150"
-                    Height="150"
-                    Source="{Binding Path=DataContext, Mode=OneWay, Converter={StaticResource XlsxInternalThumbnailExtractConverter}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <Image Width="150" Height="150" Source="{Binding Path=DataContext, Mode=OneWay, Converter={StaticResource XlsxInternalThumbnailExtractConverter}, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="DocumentViewerMonthPreviewDocxViewerTemplate">
-                <twain:DocxViewer Width="150"
-                    Height="150"
-                    DocxDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                <twain:DocxViewer Width="150" Height="150" DocxDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
             </DataTemplate>
             <DataTemplate x:Key="DvdBurnerZipViewerTemplate">
                 <twain:SimpleArchiveViewer ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
@@ -932,9 +924,7 @@
                 <Image Grid.Row="1" Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
                     <Image.Tag>
                         <MultiBinding Converter="{StaticResource PdfPageToThumbImageConverter}">
-                            <Binding Mode="OneWay"
-                                Path="DataContext"
-                                RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                            <Binding Mode="OneWay" Path="DataContext" RelativeSource="{RelativeSource Mode=TemplatedParent}" />
                             <Binding Mode="OneWay">
                                 <Binding.Source>
                                     <System:Int32>1</System:Int32>
@@ -945,22 +935,22 @@
                 </Image>
             </DataTemplate>
             <ItemsPanelTemplate x:Key="ListBoxWrapItemsPanel">
-                <Extensions:VirtualizingWrapPanel CanVerticallyScroll="False"
-                    ItemSize="100,100"
-                    SpacingMode="None" />
+                <Extensions:VirtualizingWrapPanel CanVerticallyScroll="False" ItemSize="100,100" SpacingMode="None" />
             </ItemsPanelTemplate>
             <Style x:Key="ListBoxItemTemplate" TargetType="{x:Type ListBoxItem}">
                 <Setter Property="Margin" Value="1" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate>
-                            <Border Margin="{TemplateBinding Control.Margin}"
+                            <Border
+                                Margin="{TemplateBinding Control.Margin}"
                                 Padding="{TemplateBinding Control.Padding}"
                                 Background="{TemplateBinding Panel.Background}"
                                 BorderBrush="{TemplateBinding Border.BorderBrush}"
                                 BorderThickness="{TemplateBinding Border.BorderThickness}"
                                 SnapsToDevicePixels="True">
-                                <ContentPresenter HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
+                                <ContentPresenter
+                                    HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
                                     Content="{TemplateBinding ContentControl.Content}"
                                     ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}"
@@ -980,7 +970,8 @@
             <DataTemplate x:Key="ContributionTextTemplate">
                 <TextBlock Text="{Binding Converter={StaticResource FileNameExtractConverter}, Mode=OneWay}" TextWrapping="Wrap" />
             </DataTemplate>
-            <twain:ViewerTemplateSelector x:Key="DocumentViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="DocumentViewerSelector"
                 Cbr="{StaticResource CbrImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerThumbTemplate}"
                 Eyp="{StaticResource EypViewerTemplateFull}"
@@ -995,7 +986,8 @@
                 Xml="{StaticResource XmlViewerThumbTemplate}"
                 Xps="{StaticResource XpsViewerTemplate}"
                 Zip="{StaticResource ZipViewerTemplateFull}" />
-            <twain:ViewerTemplateSelector x:Key="ContributionViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="ContributionViewerSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerInternalThumbTemplate}"
                 Eyp="{StaticResource MonthPreviewSelectorEypViewerTemplate}"
@@ -1010,7 +1002,8 @@
                 Xml="{StaticResource EmptyViewerTemplate}"
                 Xps="{StaticResource XpsViewerTemplateMini}"
                 Zip="{StaticResource EmptyViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="DocumentViewerMiniSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="DocumentViewerMiniSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerInternalThumbTemplate}"
                 Eyp="{StaticResource MonthPreviewSelectorEypViewerTemplate}"
@@ -1025,7 +1018,8 @@
                 Xml="{StaticResource EmptyViewerTemplate}"
                 Xps="{StaticResource XpsViewerTemplateMini}"
                 Zip="{StaticResource EmptyViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="DocumentViewerMonthPreviewSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="DocumentViewerMonthPreviewSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerInternalThumbTemplate}"
                 Eyp="{StaticResource MonthPreviewSelectorEypViewerTemplate}"
@@ -1040,7 +1034,8 @@
                 Xml="{StaticResource EmptyViewerTemplate}"
                 Xps="{StaticResource XpsViewerTemplateMini}"
                 Zip="{StaticResource DocumentViewerMonthPreviewZipViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="ThumbViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="ThumbViewerSelector"
                 Cbr="{StaticResource CbrImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerThumbTemplate}"
                 Eyp="{StaticResource EypViewerTemplateFull}"
@@ -1055,7 +1050,8 @@
                 Xml="{StaticResource XmlViewerThumbTemplate}"
                 Xps="{StaticResource XpsViewerTemplate}"
                 Zip="{StaticResource ZipViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="UnIndexedThumbViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="UnIndexedThumbViewerSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerThumbTemplate}"
                 Eyp="{StaticResource EypViewerTemplateFull}"
@@ -1070,7 +1066,8 @@
                 Xml="{StaticResource XmlViewerThumbTemplate}"
                 Xps="{StaticResource XpsViewerTemplate}"
                 Zip="{StaticResource ZipViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="FastPdfThumbViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="FastPdfThumbViewerSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerThumbTemplate}"
                 Eyp="{StaticResource EypViewerTemplateFull}"
@@ -1085,7 +1082,8 @@
                 Xml="{StaticResource XmlViewerThumbTemplate}"
                 Xps="{StaticResource XpsViewerTemplate}"
                 Zip="{StaticResource ZipViewerTemplate}" />
-            <twain:ViewerTemplateSelector x:Key="DvdBurnerDocumentViewerSelector"
+            <twain:ViewerTemplateSelector
+                x:Key="DvdBurnerDocumentViewerSelector"
                 Cbr="{StaticResource CbrMiniImgViewerTemplate}"
                 Docx="{StaticResource DocxViewerThumbTemplate}"
                 Empty="{StaticResource DvdBurnerEmptyViewerTemplate}"

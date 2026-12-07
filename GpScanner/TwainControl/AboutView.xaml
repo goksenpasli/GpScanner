@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.AboutView"
+﻿<UserControl
+    x:Class="TwainControl.AboutView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Controls="clr-namespace:Extensions.Controls;assembly=Extensions"
@@ -35,71 +36,52 @@
             </Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock FontSize="20" TextWrapping="Wrap">
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/goksenpasli?tab=repositories">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/goksenpasli?tab=repositories">
                         <Run Text="{local:Loc OTHERAPPS}" />
                     </Hyperlink>
                 </TextBlock>
                 <Separator />
-                <TextBlock FontWeight="Bold"
-                    Text="{local:Loc APPDESC}"
-                    TextWrapping="Wrap" />
-                <TextBlock Margin="0,10,0,0"
+                <TextBlock FontWeight="Bold" Text="{local:Loc APPDESC}" TextWrapping="Wrap" />
+                <TextBlock
+                    Margin="0,10,0,0"
                     Background="Red"
                     Text="{local:Loc THIRDPARTY}"
                     TextWrapping="Wrap" />
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/charlesw/tesseract">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/charlesw/tesseract">
                         TESSERACT
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="http://www.pdfsharp.net">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="http://www.pdfsharp.net">
                         PDFSHARP
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/micjahn/ZXing.Net">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/micjahn/ZXing.Net">
                         ZXing.Net
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/GMZ">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/GMZ">
                         TWAINWPF
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/JosePineiro/MozJpeg-wrapper">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/JosePineiro/MozJpeg-wrapper">
                         MozJpeg
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://bitbucket.org/jvandezande/wpfcap/src/master/">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://bitbucket.org/jvandezande/wpfcap/src/master/">
                         WPFCap
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/pvginkel/PdfiumViewer">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/pvginkel/PdfiumViewer">
                         PdfiumViewer
                     </Hyperlink>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://www.nuget.org/packages/bblanchon.PDFium.Win32">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://www.nuget.org/packages/bblanchon.PDFium.Win32">
                         NuGet
                     </Hyperlink>
                     <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding ExtractNugetPackage}">
@@ -107,65 +89,47 @@
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/JosePineiro/WebP-wrapper">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/JosePineiro/WebP-wrapper">
                         WebP-Wrapper
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/xceedsoftware/docx">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/xceedsoftware/docx">
                         DocX
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/ExcelDataReader/ExcelDataReader">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/ExcelDataReader/ExcelDataReader">
                         ExcelDataReader
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://www.nuget.org/packages/EntityFramework/6.4.4">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://www.nuget.org/packages/EntityFramework/6.4.4">
                         EntityFramework
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://www.nuget.org/packages/System.Data.SQLite/1.0.118">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://www.nuget.org/packages/System.Data.SQLite/1.0.118">
                         SQLite
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/adoconnection/SevenZipExtractor">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/adoconnection/SevenZipExtractor">
                         SevenZipExtractor
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/adamhathcock/sharpcompress">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/adamhathcock/sharpcompress">
                         SharpCompress
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://github.com/gstolarov/JBIG2-JPX?tab=readme-ov-file">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://github.com/gstolarov/JBIG2-JPX?tab=readme-ov-file">
                         JBIG2/JPX Decoder
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink local:Policy.PolicyName="WebAdreseGit"
-                        Command="{Binding WebAdreseGit}"
-                        CommandParameter="https://soft.rubypdf.com/software/lossless-jbig2-encoder-windows-dynamic-libary">
+                    <Hyperlink local:Policy.PolicyName="WebAdreseGit" Command="{Binding WebAdreseGit}" CommandParameter="https://soft.rubypdf.com/software/lossless-jbig2-encoder-windows-dynamic-libary">
                         JBIG2 Encoder
                     </Hyperlink>
                 </TextBlock>
@@ -174,7 +138,8 @@
                 <Grid.DataContext>
                     <local:AboutViewTranslateViewModel />
                 </Grid.DataContext>
-                <Extensions:ButtonedTextBox x:Name="TbLic"
+                <Extensions:ButtonedTextBox
+                    x:Name="TbLic"
                     Margin="0,8,0,0"
                     HorizontalScrollBarVisibility="Auto"
                     IsReadOnly="True"
@@ -193,7 +158,8 @@
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
                                 <Controls:TranslateView SourceLangIsEnabled="False" />
-                                <Extensions:ButtonedTextBox Grid.Row="1"
+                                <Extensions:ButtonedTextBox
+                                    Grid.Row="1"
                                     HorizontalScrollBarVisibility="Disabled"
                                     IsReadOnly="True"
                                     OpenButtonVisibility="Collapsed"

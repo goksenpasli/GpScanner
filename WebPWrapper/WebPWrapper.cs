@@ -46,7 +46,10 @@ namespace WebPWrapper
         /// <summary>
         /// Free memory
         /// </summary>
-        public void Dispose() => GC.SuppressFinalize(this);
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
+        }
         #endregion | Destruction |
 
         #region | Public Decode Functions |

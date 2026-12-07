@@ -10,7 +10,13 @@ public sealed class StringToQrBitmapImageConverter : IValueConverter
 {
     private readonly QrCode.QrCode qrcode = new();
 
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is string data && !string.IsNullOrWhiteSpace(data) ? qrcode.GenerateQr(data, 200, 200) : null;
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return value is string data && !string.IsNullOrWhiteSpace(data) ? qrcode.GenerateQr(data, 200, 200) : null;
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => value is WriteableBitmap bitmapImage ? qrcode.GetImageBarcodeResult(BitmapFrame.Create(bitmapImage.ToBitmapImage())) : null;
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return value is WriteableBitmap bitmapImage ? qrcode.GetImageBarcodeResult(BitmapFrame.Create(bitmapImage.ToBitmapImage())) : null;
+    }
 }

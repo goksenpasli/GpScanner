@@ -8,9 +8,15 @@ public sealed class DivideConverter : IValueConverter
 {
     public double Divisor { get; set; } = 1.0;
 
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => Calculate(value, targetType, parameter, culture, divideBack: false);
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return Calculate(value, targetType, parameter, culture, divideBack: false);
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Calculate(value, targetType, parameter, culture, divideBack: true);
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return Calculate(value, targetType, parameter, culture, divideBack: true);
+    }
 
     private static bool TryToDouble(object value, CultureInfo culture, out double d)
     {

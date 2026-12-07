@@ -59,13 +59,16 @@ public sealed class NumberRangeToColorConverter : DependencyObject, IValueConver
         return BlackBrush;
     }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 
     private static void ColorReverseCallBack(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         if (d is NumberRangeToColorConverter numberRangeToColorConverter && (bool)e.NewValue)
         {
-            numberRangeToColorConverter.Colors = [ .. numberRangeToColorConverter.Colors.Reverse() ];
+            numberRangeToColorConverter.Colors = [.. numberRangeToColorConverter.Colors.Reverse()];
         }
     }
 }

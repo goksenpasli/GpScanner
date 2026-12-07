@@ -13,6 +13,9 @@ public partial class DrawControl
         {
         }
 
-        protected override bool ReleaseHandle() => Win32.DestroyIcon(handle);
+        protected override bool ReleaseHandle()
+        {
+            return Win32.DestroyIcon(handle);
+        }
     }
 }

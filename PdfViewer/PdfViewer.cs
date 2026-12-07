@@ -210,7 +210,7 @@ public partial class PdfViewer : Control, INotifyPropertyChanged, IDisposable
                     }
                     _cachedPageCount = pdfDocument.PageCount;
                 }
-                PdfAllPagesContent = [ with(_cachedPdfPages) ];
+                PdfAllPagesContent = [with(_cachedPdfPages)];
             },
             parameter => File.Exists(PdfFilePath));
 
@@ -257,7 +257,7 @@ public partial class PdfViewer : Control, INotifyPropertyChanged, IDisposable
             {
                 using PdfDocument pdfDocument = PdfDocument.Load(PdfFilePath);
                 PdfMatches matches = pdfDocument.Search(SearchTextContent, MatchCase, WholeWord);
-                PdfMatches = [ .. matches.Items ];
+                PdfMatches = [.. matches.Items];
             },
             parameter => !string.IsNullOrWhiteSpace(SearchTextContent) && File.Exists(PdfFilePath));
     }
@@ -266,7 +266,7 @@ public partial class PdfViewer : Control, INotifyPropertyChanged, IDisposable
 
     public static IEnumerable<PdfCharacterInformation> CharacterInformations { get; private set; }
 
-    public static int[] DpiList { get; } = [ 12, 24, 36, 48, 72, 96, 120, 150, 200, 300, 400, 500, 600, 1200 ];
+    public static int[] DpiList { get; } = [12, 24, 36, 48, 72, 96, 120, 150, 200, 300, 400, 500, 600, 1200];
 
     public double Angle { get => (double)GetValue(AngleProperty); set => SetValue(AngleProperty, value); }
 

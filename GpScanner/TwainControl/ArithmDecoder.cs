@@ -20,8 +20,15 @@ namespace TwainControl
                 cxTab = new byte[contextSizeA];
                 reset();
             }
-            internal void reset() => Array.Clear(cxTab, 0, cxTab.Length);
-            internal void setEntry(uint cx, int i, int mps) => cxTab[cx] = (byte)((i << 1) + mps);
+            internal void reset()
+            {
+                Array.Clear(cxTab, 0, cxTab.Length);
+            }
+
+            internal void setEntry(uint cx, int i, int mps)
+            {
+                cxTab[cx] = (byte)((i << 1) + mps);
+            }
         };
         private static readonly uint[] qeTab = [
             0x56010000, 0x34010000, 0x18010000, 0x0AC10000, 0x05210000, 0x02210000, 0x56010000, 0x54010000,
@@ -375,8 +382,16 @@ namespace TwainControl
             bitAvl = 0;
             _ = base.Seek(pos, SeekOrigin.Begin);
         }
-        public void skipBits() => bitAvl = 0;
-        public bool EOF(int n = 0) => Position + n >= Length;
+        public void skipBits()
+        {
+            bitAvl = 0;
+        }
+
+        public bool EOF(int n = 0)
+        {
+            return Position + n >= Length;
+        }
+
         public long RealPos => Position + startPos;
     }
     public class XPdfStream
@@ -393,8 +408,15 @@ namespace TwainControl
             x = (sbyte)c;
             return true;
         }
-        internal int GetInt(int nBytes) => bufStr.readInt(nBytes);
-        internal static bool error(string msg, bool fatal = true) => fatal ? throw new Exception(msg) : false;
+        internal int GetInt(int nBytes)
+        {
+            return bufStr.readInt(nBytes);
+        }
+
+        internal static bool error(string msg, bool fatal = true)
+        {
+            return fatal ? throw new Exception(msg) : false;
+        }
     }
     public class XPdfJpx : XPdfStream
     {
@@ -411,14 +433,22 @@ namespace TwainControl
                 set => data[off + i] = value;
             }
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            public static ArrayPtr<T> operator +(ArrayPtr<T> v, int i) => new(v.data, v.off + i);
+            public static ArrayPtr<T> operator +(ArrayPtr<T> v, int i)
+            {
+                return new(v.data, v.off + i);
+            }
+
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public void set(ArrayPtr<T> v, int i = 0)
             {
                 data = v.data; off = v.off + i;
             }
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
-            internal void inc(int i) => off += i;
+            internal void inc(int i)
+            {
+                off += i;
+            }
+
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static ArrayPtr<T> operator ++(ArrayPtr<T> v)
             {
@@ -502,7 +532,11 @@ namespace TwainControl
             internal int[] data = null;             // the decoded image data
             internal int[] buf = null;              // intermediate buffer for the inverse transform
             internal JPXResLevel[] resLevels = null; //----- children the resolution levels (len = nDecompLevels + 1)
-            internal JPXTileComp Clone() => MemberwiseClone() as JPXTileComp;
+            internal JPXTileComp Clone()
+            {
+                return MemberwiseClone() as JPXTileComp;
+            }
+
             internal void Init(JPXTileComp tmpTile)
             {
                 if (tmpTile.nDecompLevels < 1 || tmpTile.nDecompLevels > 31
@@ -656,9 +690,21 @@ namespace TwainControl
         // the right of the decimal point for the fixed point arithmetic used
         // in the IDWT
         private const int fracBits = 24;
-        private int jpxFloorDivPow2(int x, int y) => x <= 0 ? 0 : x >> y;
-        private int jpxCeilDiv(int x, int y) => (x + y - 1) / y;
-        private int jpxCeilDivPow2(int x, int y) => (x + (1 << y) - 1) >> y;
+        private int jpxFloorDivPow2(int x, int y)
+        {
+            return x <= 0 ? 0 : x >> y;
+        }
+
+        private int jpxCeilDiv(int x, int y)
+        {
+            return (x + y - 1) / y;
+        }
+
+        private int jpxCeilDivPow2(int x, int y)
+        {
+            return (x + (1 << y) - 1) >> y;
+        }
+
         public XPdfJpx(byte[] strA)
         {
             bufStr = new ImgStream(strA);
@@ -2562,8 +2608,16 @@ namespace TwainControl
                 int byteIndex = getIdx(x, y), bitOffset = x & 0x07, shift = 7 - bitOffset;
                 bitmap[byteIndex] = (byte)(bitmap[byteIndex] | (pixelValue << shift));
             }
-            internal int getIdx(int x, int y) => (y * stride) + (x >> 3);
-            internal int getInt(int index) => bitmap[index] & 0xff;
+            internal int getIdx(int x, int y)
+            {
+                return (y * stride) + (x >> 3);
+            }
+
+            internal int getInt(int index)
+            {
+                return bitmap[index] & 0xff;
+            }
+
             internal int Length => bitmap.Length;
             internal void fillBitmap(byte fillByte)
             {
@@ -2634,7 +2688,11 @@ namespace TwainControl
                 }
                 return dst;
             }
-            private static byte unpad(int padding, byte value) => (byte)((uint)value >> padding << padding);
+            private static byte unpad(int padding, byte value)
+            {
+                return (byte)((uint)value >> padding << padding);
+            }
+
             internal static byte combineBytes(byte value1, byte value2, ComboOper op)
             {
                 return op switch
@@ -2782,7 +2840,10 @@ namespace TwainControl
                 internal Code(Code oth) :
                     this(oth.prefixLen, oth.rngLen, oth.rngLow, oth.isLowRng)
                 { }
-                internal virtual long decode(ImgStream iis) => long.MaxValue;
+                internal virtual long decode(ImgStream iis)
+                {
+                    return long.MaxValue;
+                }
             }
             internal class InternalNode : Code
             {
@@ -2836,12 +2897,18 @@ namespace TwainControl
 
                     dst ??= n;
                 }
-                internal override long decode(ImgStream iis) => (iis.readBits(1) == 0 ? zero : one).decode(iis);
+                internal override long decode(ImgStream iis)
+                {
+                    return (iis.readBits(1) == 0 ? zero : one).decode(iis);
+                }
             }
             internal class ValueNode : Code
             {
                 internal ValueNode(Code c) : base(c) { }
-                internal override long decode(ImgStream iis) => rngLow + (isLowRng ? -iis.readBits(rngLen) : iis.readBits(rngLen));
+                internal override long decode(ImgStream iis)
+                {
+                    return rngLow + (isLowRng ? -iis.readBits(rngLen) : iis.readBits(rngLen));
+                }
             }
             private static readonly int[][][] TABLES = [	// B1
 				[
@@ -2905,7 +2972,11 @@ namespace TwainControl
                     rootNode.append(c);
                 }
             }
-            internal long decode(ImgStream iis) => rootNode.decode(iis);
+            internal long decode(ImgStream iis)
+            {
+                return rootNode.decode(iis);
+            }
+
             public HuffmanTable(List<Code> codes = null)
             {
                 if (codes != null)
@@ -3128,7 +3199,10 @@ namespace TwainControl
                         bufTop = buffer.Length - 3;
                     }
                 }
-                internal void align() => offset = ((offset + 7) >> 3) << 3;
+                internal void align()
+                {
+                    offset = ((offset + 7) >> 3) << 3;
+                }
             }
             private static MMRCode[] whiteTable = null, blackTable = null, modeTable = null;
             internal RunData data;
@@ -3474,7 +3548,11 @@ namespace TwainControl
                     DataLen = sis.Length - sis.Position;
                 }
             }
-            internal SegmentHeader[] getRtSegments() => rtSegments;
+            internal SegmentHeader[] getRtSegments()
+            {
+                return rtSegments;
+            }
+
             internal SegmentData getSegData()
             {
                 if (segData != null)
@@ -3499,8 +3577,15 @@ namespace TwainControl
                 imgStrm = sis;
                 segHdr = header;
             }
-            internal virtual List<JB2Bmp> getDictionary() => null;
-            public ComboOper getComboOper() => comboOper;
+            internal virtual List<JB2Bmp> getDictionary()
+            {
+                return null;
+            }
+
+            public ComboOper getComboOper()
+            {
+                return comboOper;
+            }
         }
         internal class EndOfStripe : SegmentData
         {
@@ -3533,7 +3618,10 @@ namespace TwainControl
                 isStriped = imgStrm.readBits(1) == 1;             /* Bit 15 */
                 _ = imgStrm.readBits(15);                               /* Bit 0-14 maxStripeSize */
             }
-            public bool isComboOperOverrideAllow() => comboOperOverrideAllow;
+            public bool isComboOperOverrideAllow()
+            {
+                return comboOperOverrideAllow;
+            }
         }
         internal class RegSegInfo : SegmentData
         {
@@ -3850,7 +3938,11 @@ namespace TwainControl
                     imgStrm.skipBits();
                 }
             }   // Make sure that the processed bytes are equal to the value read in step 5 a)
-            private void addSymbol(Region region) => sbSymbols.Add(newSymbols[amtDecodedSymb] = region.getRegBmp());
+            private void addSymbol(Region region)
+            {
+                sbSymbols.Add(newSymbols[amtDecodedSymb] = region.getRegBmp());
+            }
+
             private long decodeDifferenceWidth()
             {
                 if (isHuffman)
@@ -4088,7 +4180,11 @@ namespace TwainControl
         {
             internal RegSegInfo regInfo;    /** Region segment information field, 7.4.1 */
             internal JB2Bmp regBmp;        /** Decoded data as pixel values (use row stride/width to wrap line) */
-            internal virtual JB2Bmp getRegBmp() => regBmp;
+            internal virtual JB2Bmp getRegBmp()
+            {
+                return regBmp;
+            }
+
             internal override void init(SegmentHeader header, ImgStream sis)
             {
                 base.init(header, sis);
@@ -4195,8 +4291,16 @@ namespace TwainControl
                 }
                 return grayVals;
             }
-            private int computeX(int m, int n) => shiftAndFill(hGridX + (m * hRegY) + (n * hRegX));
-            private int computeY(int m, int n) => shiftAndFill(hGridY + (m * hRegX) - (n * hRegY));
+            private int computeX(int m, int n)
+            {
+                return shiftAndFill(hGridX + (m * hRegY) + (n * hRegX));
+            }
+
+            private int computeY(int m, int n)
+            {
+                return shiftAndFill(hGridY + (m * hRegX) - (n * hRegY));
+            }
+
             private int shiftAndFill(int value)
             {
                 value >>= 8;            // shift value by 8 and let the leftmost 8 bits be 0
@@ -4238,11 +4342,17 @@ namespace TwainControl
             internal class Template0
             {
                 internal int cxIdx;
-                internal virtual int form(int c1, int c2, int c3, int c4, int c5) => (c1 << 10) | (c2 << 7) | (c3 << 4) | (c4 << 1) | c5;
+                internal virtual int form(int c1, int c2, int c3, int c4, int c5)
+                {
+                    return (c1 << 10) | (c2 << 7) | (c3 << 4) | (c4 << 1) | c5;
+                }
             }
             internal class Template1 : Template0
             {
-                internal override int form(int c1, int c2, int c3, int c4, int c5) => ((c1 & 0x02) << 8) | (c2 << 6) | ((c3 & 0x03) << 4) | (c4 << 1) | c5;
+                internal override int form(int c1, int c2, int c3, int c4, int c5)
+                {
+                    return ((c1 & 0x02) << 8) | (c2 << 6) | ((c3 & 0x03) << 4) | (c4 << 1) | c5;
+                }
             }
             private static readonly Template0 T0 = new()
             { cxIdx = 0x100 };
@@ -4660,7 +4770,11 @@ namespace TwainControl
 
                 return ctx;
             }
-            private byte getPixel(JB2Bmp b, int x, int y) => x < 0 || x >= b.width ? (byte)0 : y < 0 || y >= b.height ? (byte)0 : b.getPixel(x, y);
+            private byte getPixel(JB2Bmp b, int x, int y)
+            {
+                return x < 0 || x >= b.width ? (byte)0 : y < 0 || y >= b.height ? (byte)0 : b.getPixel(x, y);
+            }
+
             internal override void init(SegmentHeader header, ImgStream sis)
             {
                 base.init(header, sis);
@@ -4816,7 +4930,11 @@ namespace TwainControl
                     ? HuffmanTable.getStdTbl(8 + sbHuffDS).decode(imgStrm)
                     : (dsTable ??= getUserTable((sbHuffFS == 3) ? 1 : 0)).decode(imgStrm);
             }
-            private long decodeCurrentT() => sbStrips == 1 ? 0 : isHuffman ? imgStrm.readBits(logSBStrips) : arithmeticDecoder.decodeInt(cxIAIT);
+            private long decodeCurrentT()
+            {
+                return sbStrips == 1 ? 0 : isHuffman ? imgStrm.readBits(logSBStrips) : arithmeticDecoder.decodeInt(cxIAIT);
+            }
+
             private long decodeID()
             {
                 return !isHuffman
@@ -4824,7 +4942,11 @@ namespace TwainControl
                     : (symbolCodeTable == null) ? imgStrm.readBits(symbolCodeLength)
                                                  : symbolCodeTable.decode(imgStrm);
             }
-            private long decodeRI() => !useRefinement ? 0 : isHuffman ? imgStrm.readBits(1) : arithmeticDecoder.decodeInt(cxIARI);
+            private long decodeRI()
+            {
+                return !useRefinement ? 0 : isHuffman ? imgStrm.readBits(1) : arithmeticDecoder.decodeInt(cxIARI);
+            }
+
             private JB2Bmp decodeIb(long r, long id)
             {
                 JB2Bmp ib;
@@ -5679,7 +5801,11 @@ namespace TwainControl
                     case 3: if (gbAtX[0] != 2 || gbAtY[0] != -1) { setOverrideFlag(0); } break;
                 }
             }
-            private void setOverrideFlag(int index) => gbAtOverride[index] = fOverride = true;
+            private void setOverrideFlag(int index)
+            {
+                gbAtOverride[index] = fOverride = true;
+            }
+
             private int overrideAtTemplate0a(int ctx, int x, int y, int res, int minX, int toShift)
             {
                 if (gbAtOverride[0])
@@ -5821,7 +5947,11 @@ namespace TwainControl
                     ? (ctx | (((res >> (7 - (minX + gbAtX[0]))) & 0x1) << 4))
                     : (ctx | (getPixel(x + gbAtX[0], y + gbAtY[0]) << 4));
             }
-            private byte getPixel(int x, int y) => x < 0 || x >= regBmp.width ? (byte)0 : y < 0 || y >= regBmp.height ? (byte)0 : regBmp.getPixel(x, y);
+            private byte getPixel(int x, int y)
+            {
+                return x < 0 || x >= regBmp.width ? (byte)0 : y < 0 || y >= regBmp.height ? (byte)0 : regBmp.getPixel(x, y);
+            }
+
             internal void setParameters(long dataOffset, long dataLength, int gbh, int gbw)
             {
                 this.isMMR = true;
@@ -5890,7 +6020,11 @@ namespace TwainControl
                 this.document = document;
                 this.pageNumber = pageNumber;
             }
-            internal SegmentHeader getSegment(int number) => segments.ContainsKey(number) ? segments[number] : (document?.getGlobalSegment(number));
+            internal SegmentHeader getSegment(int number)
+            {
+                return segments.ContainsKey(number) ? segments[number] : (document?.getGlobalSegment(number));
+            }
+
             internal JB2Bmp getBitmap()
             {
                 HashSet<int> regTypes = [6, 7, 22, 23, 38, 39, 42, 43];
@@ -5950,12 +6084,23 @@ namespace TwainControl
                 segments = null;                // allow GC
                 return pgBmp;
             }
-            private ComboOper getComboOper(PageInformation pi, ComboOper newOperator) => pi.isComboOperOverrideAllow() ? newOperator : pi.getComboOper();
+            private ComboOper getComboOper(PageInformation pi, ComboOper newOperator)
+            {
+                return pi.isComboOperOverrideAllow() ? newOperator : pi.getComboOper();
+            }
         }
         internal Dictionary<int, JBIG2Page> pages = [];
         internal Dictionary<int, SegmentHeader> globalSegments = [];
-        internal SegmentHeader getGlobalSegment(int segmentNr) => globalSegments?[segmentNr];
-        internal JBIG2Page getPage(int pageNumber) => pages.ContainsKey(pageNumber) ? pages[pageNumber] : null;
+        internal SegmentHeader getGlobalSegment(int segmentNr)
+        {
+            return globalSegments?[segmentNr];
+        }
+
+        internal JBIG2Page getPage(int pageNumber)
+        {
+            return pages.ContainsKey(pageNumber) ? pages[pageNumber] : null;
+        }
+
         private void mapStream()
         {
             List<SegmentHeader> segments = [];

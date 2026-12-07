@@ -6,5 +6,8 @@ namespace GpScanner;
 
 public class FileService : IFileService
 {
-    public List<string> GetFileNames() => MainWindow.cvs?.View?.OfType<Scanner>()?.Select(z => z.FileName)?.ToList();
+    public List<string> GetFileNames()
+    {
+        return MainWindow.cvs?.View?.OfType<Scanner>()?.Select(z => z.FileName)?.ToList();
+    }
 }

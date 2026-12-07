@@ -145,5 +145,8 @@ public partial class XpsViewer : UserControl, INotifyPropertyChanged
         }
     }
 
-    private void ScrollChangedEvent(object sender, ScrollChangedEventArgs e) => SetValue(PageNumberProperty, Viewer?.MasterPageNumber);
+    private void ScrollChangedEvent(object sender, ScrollChangedEventArgs e)
+    {
+        SetValue(PageNumberProperty, Viewer?.MasterPageNumber);
+    }
 }

@@ -135,7 +135,7 @@ public static class PdfGeneration
     public static MemoryStream CreateMultipagePdfWithJbig2Images(this List<ScannedImage> pages, IProgress<double> progress = null)
     {
         MemoryStream output = new();
-        List<long> offsets = [ 0 ];
+        List<long> offsets = [0];
         int objNum = 1;
 
         Write(output, "%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n");
@@ -580,21 +580,27 @@ public static class PdfGeneration
         return pdfdocument;
     }
 
-    public static PageSize GetPaperSize(this Paper paper) => paper is null || !paperSizes.TryGetValue(paper.PaperType, out PageSize pageSize) ? PageSize.A4 : pageSize;
+    public static PageSize GetPaperSize(this Paper paper)
+    {
+        return paper is null || !paperSizes.TryGetValue(paper.PaperType, out PageSize pageSize) ? PageSize.A4 : pageSize;
+    }
 
-    public static string GetPdfScanPath() => GetSaveFolder().SetUniqueFile(Scanner.SaveFileName, "pdf");
+    public static string GetPdfScanPath()
+    {
+        return GetSaveFolder().SetUniqueFile(Scanner.SaveFileName, "pdf");
+    }
 
     public static double[] GetPdfTextLayout(PdfPage page, double x = 30)
     {
         return Scanner.Layout switch
         {
-            PdfPageLayout.Left => [ 30, 30 ],
-            PdfPageLayout.Middle => [ (page.Width / 2) - (x / 2), 30 ],
-            PdfPageLayout.Right => [ page.Width - x - 30, 30 ],
-            PdfPageLayout.LeftBottom => [ 30, page.Height - 30 ],
-            PdfPageLayout.MiddleBottom => [ (page.Width / 2) - (x / 2), page.Height - 30 ],
-            PdfPageLayout.RightBottom => [ page.Width - x - 30, page.Height - 30 ],
-            _ => [ 0, 0 ]
+            PdfPageLayout.Left => [30, 30],
+            PdfPageLayout.Middle => [(page.Width / 2) - (x / 2), 30],
+            PdfPageLayout.Right => [page.Width - x - 30, 30],
+            PdfPageLayout.LeftBottom => [30, page.Height - 30],
+            PdfPageLayout.MiddleBottom => [(page.Width / 2) - (x / 2), page.Height - 30],
+            PdfPageLayout.RightBottom => [page.Width - x - 30, page.Height - 30],
+            _ => [0, 0]
         };
     }
 
@@ -696,10 +702,13 @@ public static class PdfGeneration
                     progresscallback?.Invoke((i + 1) / (double)pdfDoc.PageCount);
                 }
             });
-        return[ .. jpgfiles ];
+        return [.. jpgfiles];
     }
 
-    private static XRect AdjustBounds(this Rect rect, double hAdjust, double vAdjust) => new(rect.X * hAdjust, rect.Y * vAdjust, rect.Width * hAdjust, rect.Height * vAdjust);
+    private static XRect AdjustBounds(this Rect rect, double hAdjust, double vAdjust)
+    {
+        return new(rect.X * hAdjust, rect.Y * vAdjust, rect.Width * hAdjust, rect.Height * vAdjust);
+    }
 
     private static void DrawImageOnPage(XGraphics gfx, XImage xImage, PdfPage page, XSize size)
     {
@@ -731,11 +740,20 @@ public static class PdfGeneration
         return mozJpeg.Encode(bitmap, quality, false, TJFlags.ACCURATEDCT | TJFlags.DC_SCAN_OPT2 | TJFlags.TUNE_MS_SSIM);
     }
 
-    private static XSize GetPageSize(Paper paper, ScannedImage scannedimage, PdfPage page) => GetPageSize(paper, scannedimage, page, img => img.Resim.PixelWidth, img => img.Resim.PixelHeight);
+    private static XSize GetPageSize(Paper paper, ScannedImage scannedimage, PdfPage page)
+    {
+        return GetPageSize(paper, scannedimage, page, img => img.Resim.PixelWidth, img => img.Resim.PixelHeight);
+    }
 
-    private static XSize GetPageSize(Paper paper, BitmapSource bitmapframe, PdfPage page) => GetPageSize(paper, bitmapframe, page, img => img.PixelWidth, img => img.PixelHeight);
+    private static XSize GetPageSize(Paper paper, BitmapSource bitmapframe, PdfPage page)
+    {
+        return GetPageSize(paper, bitmapframe, page, img => img.PixelWidth, img => img.PixelHeight);
+    }
 
-    private static XSize GetPageSize(Paper paper, XImage ximage, PdfPage page) => GetPageSize(paper, ximage, page, img => img.PixelWidth, img => img.PixelHeight);
+    private static XSize GetPageSize(Paper paper, XImage ximage, PdfPage page)
+    {
+        return GetPageSize(paper, ximage, page, img => img.PixelWidth, img => img.PixelHeight);
+    }
 
     private static XSize GetPageSize<T>(Paper paper, T image, PdfPage page, Func<T, int> getWidth, Func<T, int> getHeight)
     {

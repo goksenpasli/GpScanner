@@ -40,11 +40,20 @@ public class ContentToggleButton : ToggleButton
 
     public bool TopMost { get => (bool)GetValue(TopMostProperty); set => SetValue(TopMostProperty, value); }
 
-    public static bool GetAlwaysOnTop(DependencyObject obj) => (bool)obj.GetValue(AlwaysOnTopProperty);
+    public static bool GetAlwaysOnTop(DependencyObject obj)
+    {
+        return (bool)obj.GetValue(AlwaysOnTopProperty);
+    }
 
-    public static void SetAlwaysOnTop(DependencyObject obj, bool value) => obj.SetValue(AlwaysOnTopProperty, value);
+    public static void SetAlwaysOnTop(DependencyObject obj, bool value)
+    {
+        obj.SetValue(AlwaysOnTopProperty, value);
+    }
 
-    public override string ToString() => Content?.ToString();
+    public override string ToString()
+    {
+        return Content?.ToString();
+    }
 
     private static void OnTopChanged(DependencyObject d, DependencyPropertyChangedEventArgs f)
     {

@@ -57,9 +57,15 @@ namespace Extensions
             }
         }
 
-        private void ContentPanel_MouseEnter(object sender, MouseEventArgs e) => MagnifierCircle.Visibility = !IsActive ? Visibility.Collapsed : Visibility.Visible;
+        private void ContentPanel_MouseEnter(object sender, MouseEventArgs e)
+        {
+            MagnifierCircle.Visibility = !IsActive ? Visibility.Collapsed : Visibility.Visible;
+        }
 
-        private void ContentPanel_MouseLeave(object sender, MouseEventArgs e) => MagnifierCircle.Visibility = Visibility.Collapsed;
+        private void ContentPanel_MouseLeave(object sender, MouseEventArgs e)
+        {
+            MagnifierCircle.Visibility = Visibility.Collapsed;
+        }
 
         private void ContentPanelOnMouseMove(object sender, MouseEventArgs e)
         {
@@ -71,6 +77,9 @@ namespace Extensions
             MagnifierCircle?.SetValue(TopProperty, center.Y - (MagnifierCircle.ActualHeight / 2));
         }
 
-        private void SetViewBox(Rect value) => MagnifierBrush.Viewbox = value;
+        private void SetViewBox(Rect value)
+        {
+            MagnifierBrush.Viewbox = value;
+        }
     }
 }

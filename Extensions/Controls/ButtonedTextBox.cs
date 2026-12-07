@@ -337,7 +337,10 @@ public class ButtonedTextBox : TextBox, INotifyPropertyChanged
         }
     }
 
-    private void LowerCaseCommand(object sender, ExecutedRoutedEventArgs e) => Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, SelectedText.ToLower());
+    private void LowerCaseCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, SelectedText.ToLower());
+    }
 
     private void OnPreviewMouseDownOutside(object sender, MouseButtonEventArgs e)
     {
@@ -385,7 +388,10 @@ public class ButtonedTextBox : TextBox, INotifyPropertyChanged
         }
     }
 
-    private void PasteCommand(object sender, ExecutedRoutedEventArgs e) => Text = Clipboard.GetText();
+    private void PasteCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        Text = Clipboard.GetText();
+    }
 
     private void PrintCommand(object sender, ExecutedRoutedEventArgs e)
     {
@@ -436,11 +442,23 @@ public class ButtonedTextBox : TextBox, INotifyPropertyChanged
         Text = string.Empty;
     }
 
-    private void TitleCaseCommand(object sender, ExecutedRoutedEventArgs e) => Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, CultureInfo.CurrentUICulture.TextInfo.ToTitleCase(SelectedText.ToLower()));
+    private void TitleCaseCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, CultureInfo.CurrentUICulture.TextInfo.ToTitleCase(SelectedText.ToLower()));
+    }
 
-    private string ToggleTextCase(string text) => new([ .. text.Select(z => char.IsLower(z) ? char.ToUpper(z) : char.IsUpper(z) ? char.ToLower(z) : z) ]);
+    private string ToggleTextCase(string text)
+    {
+        return new([.. text.Select(z => char.IsLower(z) ? char.ToUpper(z) : char.IsUpper(z) ? char.ToLower(z) : z)]);
+    }
 
-    private void UpperCaseCommand(object sender, ExecutedRoutedEventArgs e) => Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, SelectedText.ToUpper());
+    private void UpperCaseCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, SelectedText.ToUpper());
+    }
 
-    private void UpperLowerCaseCaseCommand(object sender, ExecutedRoutedEventArgs e) => Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, ToggleTextCase(SelectedText));
+    private void UpperLowerCaseCaseCommand(object sender, ExecutedRoutedEventArgs e)
+    {
+        Text = Text.Remove(SelectionStart, SelectionLength).Insert(SelectionStart, ToggleTextCase(SelectedText));
+    }
 }

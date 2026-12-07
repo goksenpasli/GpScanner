@@ -20,7 +20,10 @@ namespace GpScanner
 
         public MiniDocumentView() { InitializeComponent(); }
 
-        private async void ListBox_DropAsync(object sender, DragEventArgs e) => await viewModel.TwainCtrl.ListBoxDropFileAsync(e);
+        private async void ListBox_DropAsync(object sender, DragEventArgs e)
+        {
+            await viewModel.TwainCtrl.ListBoxDropFileAsync(e);
+        }
 
         private void MiniDocumentRun_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
@@ -44,7 +47,10 @@ namespace GpScanner
             }
         }
 
-        private void StackPanel_Drop(object sender, DragEventArgs e) => viewModel.TwainCtrl.DropFile(sender, e);
+        private void StackPanel_Drop(object sender, DragEventArgs e)
+        {
+            viewModel.TwainCtrl.DropFile(sender, e);
+        }
 
         private void StackPanel_GiveFeedback(object sender, GiveFeedbackEventArgs e)
         {
@@ -63,6 +69,9 @@ namespace GpScanner
             e.Handled = true;
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e) => viewModel = DataContext as GpScannerViewModel;
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            viewModel = DataContext as GpScannerViewModel;
+        }
     }
 }

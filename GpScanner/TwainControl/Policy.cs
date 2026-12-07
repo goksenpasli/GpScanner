@@ -63,13 +63,25 @@ public class Policy : DependencyObject
         return true;
     }
 
-    public static string GetPolicyName(DependencyObject obj) => (string)obj.GetValue(PolicyNameProperty);
+    public static string GetPolicyName(DependencyObject obj)
+    {
+        return (string)obj.GetValue(PolicyNameProperty);
+    }
 
-    public static string GetPolicyVisibilityName(DependencyObject obj) => (string)obj.GetValue(PolicyVisibilityNameProperty);
+    public static string GetPolicyVisibilityName(DependencyObject obj)
+    {
+        return (string)obj.GetValue(PolicyVisibilityNameProperty);
+    }
 
-    public static void SetPolicyName(DependencyObject obj, string value) => obj.SetValue(PolicyNameProperty, value);
+    public static void SetPolicyName(DependencyObject obj, string value)
+    {
+        obj.SetValue(PolicyNameProperty, value);
+    }
 
-    public static void SetPolicyVisibilityName(DependencyObject obj, string value) => obj.SetValue(PolicyVisibilityNameProperty, value);
+    public static void SetPolicyVisibilityName(DependencyObject obj, string value)
+    {
+        obj.SetValue(PolicyVisibilityNameProperty, value);
+    }
 
     private static void Changed(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

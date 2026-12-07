@@ -24,10 +24,13 @@ public sealed class FileExtensionConverter : IValueConverter
             return false;
         }
 
-        IEnumerable<string> allowedExtensions = parameter.ToString().Split([ ';' ], StringSplitOptions.RemoveEmptyEntries).Select(e => e.Trim().ToLowerInvariant());
+        IEnumerable<string> allowedExtensions = parameter.ToString().Split([';'], StringSplitOptions.RemoveEmptyEntries).Select(e => e.Trim().ToLowerInvariant());
 
         return allowedExtensions.Contains(extension.ToLowerInvariant());
     }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 }

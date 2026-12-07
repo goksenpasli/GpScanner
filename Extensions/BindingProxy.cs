@@ -8,6 +8,9 @@ namespace Extensions
 
         public object Data { get => GetValue(DataProperty); set => SetValue(DataProperty, value); }
 
-        protected override Freezable CreateInstanceCore() => new BindingProxy();
+        protected override Freezable CreateInstanceCore()
+        {
+            return new BindingProxy();
+        }
     }
 }

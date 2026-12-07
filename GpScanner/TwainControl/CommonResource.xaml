@@ -1,4 +1,5 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Controls="clr-namespace:Extensions.Controls;assembly=Extensions"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -28,7 +29,8 @@
     <Converter:WebpFileToBitmapImageConverter x:Key="WebpFileToBitmapImageConverter" />
     <Converter:Jb2ToBitmapImageConverter x:Key="Jb2ToBitmapImageConverter" />
     <Extensions:BindingProxy x:Key="Proxy" Data="{Binding}" />
-    <Converter:NumberRangeToColorConverter x:Key="NumericUpDownQualityNumberRangeToColorConverter"
+    <Converter:NumberRangeToColorConverter
+        x:Key="NumericUpDownQualityNumberRangeToColorConverter"
         MaxNumber="100"
         MinNumber="0"
         ReverseColors="True" />
@@ -40,21 +42,11 @@
         <GradientStop ice:Freeze="True" Offset="0" Color="{Binding Path=GroupBoxBackGround1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}" />
         <GradientStop ice:Freeze="True" Offset="1" Color="{Binding Path=GroupBoxBackGround2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="ScrollBarDisabledBackground"
-        ice:Freeze="True"
-        Color="#FFE8E8EC" />
-    <SolidColorBrush x:Key="ScrollBarSolidBackground"
-        ice:Freeze="True"
-        Color="#FFE8E8EC" />
-    <SolidColorBrush x:Key="ThumbBarSolidBackground"
-        ice:Freeze="True"
-        Color="#FF4DB2F7" />
-    <SolidColorBrush x:Key="ThumbBarSolidBackground_MouseMove"
-        ice:Freeze="True"
-        Color="#FF0B97F5" />
-    <SolidColorBrush x:Key="ThumbBarSolidBackground_Draging"
-        ice:Freeze="True"
-        Color="#FF007ACC" />
+    <SolidColorBrush x:Key="ScrollBarDisabledBackground" ice:Freeze="True" Color="#FFE8E8EC" />
+    <SolidColorBrush x:Key="ScrollBarSolidBackground" ice:Freeze="True" Color="#FFE8E8EC" />
+    <SolidColorBrush x:Key="ThumbBarSolidBackground" ice:Freeze="True" Color="#FF4DB2F7" />
+    <SolidColorBrush x:Key="ThumbBarSolidBackground_MouseMove" ice:Freeze="True" Color="#FF0B97F5" />
+    <SolidColorBrush x:Key="ThumbBarSolidBackground_Draging" ice:Freeze="True" Color="#FF007ACC" />
     <Style x:Key="RandomDiceStyle" TargetType="Ellipse">
         <Setter Property="Fill" Value="Orange" />
         <Setter Property="Height" Value="4" />
@@ -84,40 +76,42 @@
     </Style>
     <DataTemplate x:Key="VerticalLines">
         <Canvas Width="16" Height="16">
-            <Path Data="M3,1 H11 L15,5 V15 H3 Z"
+            <Path
+                Data="M3,1 H11 L15,5 V15 H3 Z"
                 Fill="White"
                 SnapsToDevicePixels="True"
                 Stroke="Black"
                 StrokeLineJoin="Round"
                 StrokeThickness="1" />
-            <Path Data="M11,1 L11,5 L15,5"
+            <Path
+                Data="M11,1 L11,5 L15,5"
                 Fill="Transparent"
                 SnapsToDevicePixels="True"
                 Stroke="Black"
                 StrokeLineJoin="Round"
                 StrokeThickness="1" />
-            <Path Data="M5,6 V13"
+            <Path
+                Data="M5,6 V13"
                 Opacity="0.5"
                 Stroke="Black"
                 StrokeThickness="1" />
-            <Path Data="M7,6 V13"
-                Stroke="Black"
-                StrokeThickness="1" />
-            <Path Data="M9,6 V13"
+            <Path Data="M7,6 V13" Stroke="Black" StrokeThickness="1" />
+            <Path
+                Data="M9,6 V13"
                 Opacity="0.3"
                 Stroke="Black"
                 StrokeThickness="1" />
-            <Path Data="M11,6 V13"
+            <Path
+                Data="M11,6 V13"
                 Opacity="0.85"
                 Stroke="Black"
                 StrokeThickness="1" />
-            <Path Data="M13,6 V13"
-                Stroke="Black"
-                StrokeThickness="1" />
+            <Path Data="M13,6 V13" Stroke="Black" StrokeThickness="1" />
         </Canvas>
     </DataTemplate>
     <ControlTemplate x:Key="SimpleArchiveViewerTemplate" TargetType="{x:Type local:SimpleArchiveViewer}">
-        <ListBox Background="{TemplateBinding Background}"
+        <ListBox
+            Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
             Foreground="{TemplateBinding Foreground}"
@@ -133,9 +127,7 @@
                 <DataTemplate>
                     <TextBlock>
                         <InlineUIContainer BaselineAlignment="Center">
-                            <Image Width="16"
-                                Height="16"
-                                Source="{Binding DosyaAdı, IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
+                            <Image Width="16" Height="16" Source="{Binding DosyaAdı, IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
                         </InlineUIContainer>
                         <Run Text="{Binding DosyaAdı, Mode=OneWay}" />
                     </TextBlock>
@@ -146,9 +138,7 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                <Border Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                                     <Border.InputBindings>
                                         <MouseBinding Command="{Binding ArşivTekDosyaÇıkar, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ArchiveViewer}}}" MouseAction="LeftDoubleClick" />
                                     </Border.InputBindings>
@@ -189,7 +179,8 @@
                 <ColumnDefinition Width="3" />
                 <ColumnDefinition Width="2*" MaxWidth="{Binding PreviewPanelWidth, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ArchiveViewer}}}" />
             </Grid.ColumnDefinitions>
-            <ListView x:Name="Lv"
+            <ListView
+                x:Name="Lv"
                 Extensions:GridViewSort.AutoSort="True"
                 AlternationCount="2"
                 Background="{TemplateBinding Background}"
@@ -218,21 +209,18 @@
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="{x:Type ListViewItem}">
-                                    <Border Background="{TemplateBinding Background}"
-                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}">
+                                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                                         <Border.InputBindings>
                                             <MouseBinding Command="{Binding ArşivTekDosyaÇıkar, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ArchiveViewer}}}" MouseAction="LeftDoubleClick" />
                                         </Border.InputBindings>
                                         <StackPanel>
-                                            <GridViewRowPresenter Margin="0"
+                                            <GridViewRowPresenter
+                                                Margin="0"
                                                 HorizontalAlignment="Stretch"
                                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                                 Content="{TemplateBinding Content}"
                                                 IsEnabled="{Binding IsIndeterminate, Mode=OneWay, Converter={StaticResource ReverseBooleanConverter}}" />
-                                            <ProgressBar Height="2"
-                                                IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}"
-                                                Maximum="1" />
+                                            <ProgressBar Height="2" IsIndeterminate="{Binding IsIndeterminate, Mode=OneWay}" Maximum="1" />
                                         </StackPanel>
                                     </Border>
                                     <ControlTemplate.Triggers>
@@ -258,9 +246,7 @@
                                 <DataTemplate>
                                     <CheckBox IsChecked="{Binding IsChecked}">
                                         <StackPanel Orientation="Horizontal">
-                                            <Image Width="16"
-                                                Height="16"
-                                                Source="{Binding DosyaAdı, IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
+                                            <Image Width="16" Height="16" Source="{Binding DosyaAdı, IsAsync=True, Converter={StaticResource FilePathToIconConverter}}" />
                                             <Image Width="16" Height="16">
                                                 <Image.Source>
                                                     <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -285,12 +271,11 @@
                             </GridViewColumn.CellTemplate>
                             <CheckBox Command="{Binding TümünüSeç, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
                         </GridViewColumn>
-                        <GridViewColumn Width="110"
-                            Extensions:GridViewSort.PropertyName="DosyaAdı"
-                            DisplayMemberBinding="{Binding DosyaAdı, Mode=OneWay}">
+                        <GridViewColumn Width="110" Extensions:GridViewSort.PropertyName="DosyaAdı" DisplayMemberBinding="{Binding DosyaAdı, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="DOSYA&#xA;ADI" />
-                                <Extensions:ButtonedTextBox Width="60"
+                                <Extensions:ButtonedTextBox
+                                    Width="60"
                                     VerticalContentAlignment="Center"
                                     Background="{x:Null}"
                                     BorderBrush="{x:Null}"
@@ -300,51 +285,56 @@
                                     Text="{Binding Search, Mode=TwoWay, RelativeSource={RelativeSource AncestorType={x:Type Extensions:ArchiveViewer}}, UpdateSourceTrigger=PropertyChanged}" />
                             </StackPanel>
                         </GridViewColumn>
-                        <GridViewColumn Width="80"
+                        <GridViewColumn
+                            Width="80"
                             Extensions:GridViewSort.PropertyName="Boyut"
                             DisplayMemberBinding="{Binding Boyut, Mode=OneWay}"
                             Header="BOYUT" />
-                        <GridViewColumn Width="80"
+                        <GridViewColumn
+                            Width="80"
                             Extensions:GridViewSort.PropertyName="SıkıştırılmışBoyut"
                             DisplayMemberBinding="{Binding SıkıştırılmışBoyut, Mode=OneWay}"
                             Header="SIKIŞTIRILMIŞ&#xA;BOYUT" />
-                        <GridViewColumn Width="70"
-                            Extensions:GridViewSort.PropertyName="DosyaTipi"
-                            DisplayMemberBinding="{Binding DosyaTipi, Mode=OneWay}">
+                        <GridViewColumn Width="70" Extensions:GridViewSort.PropertyName="DosyaTipi" DisplayMemberBinding="{Binding DosyaTipi, Mode=OneWay}">
                             <GridViewColumn.Header>
-                                <Extensions:CheckComboBox Width="32"
+                                <Extensions:CheckComboBox
+                                    Width="32"
                                     ItemTemplate="{DynamicResource SimpleArchiveViewerFilterItemTemplate}"
                                     Items="{Binding ArchiveFileTypes, RelativeSource={RelativeSource AncestorType=Extensions:ArchiveViewer}}"
                                     Watermark="TİP" />
                             </GridViewColumn.Header>
                         </GridViewColumn>
-                        <GridViewColumn Width="70"
+                        <GridViewColumn
+                            Width="70"
                             Extensions:GridViewSort.PropertyName="Crc"
                             DisplayMemberBinding="{Binding Crc}"
                             Header="CRC32" />
-                        <GridViewColumn Width="70"
+                        <GridViewColumn
+                            Width="70"
                             Extensions:GridViewSort.PropertyName="HostOs"
                             DisplayMemberBinding="{Binding HostOs}"
                             Header="İŞLETİM&#x0a;SİSTEMİ" />
-                        <GridViewColumn Width="70"
+                        <GridViewColumn
+                            Width="70"
                             Extensions:GridViewSort.PropertyName="Method"
                             DisplayMemberBinding="{Binding Method}"
                             Header="YÖNTEM" />
-                        <GridViewColumn Width="70"
+                        <GridViewColumn
+                            Width="70"
                             Extensions:GridViewSort.PropertyName="Attributes"
                             DisplayMemberBinding="{Binding Attributes}"
                             Header="ÖZNİTELİK" />
                     </GridView>
                 </ListView.View>
             </ListView>
-            <GridSplitter Grid.Column="1"
+            <GridSplitter
+                Grid.Column="1"
                 Width="3"
                 HorizontalAlignment="Stretch"
                 Background="{StaticResource GroupBoxBackGround}" />
-            <ContentControl Grid.Column="2"
-                Content="{Binding RelativeSource={RelativeSource AncestorType=Extensions:ArchiveViewer}, Path=ThumbFile, Mode=OneWay}"
-                ContentTemplateSelector="{DynamicResource SimpleArchiveViewerSelector}" />
-            <ProgressBar Grid.Row="1"
+            <ContentControl Grid.Column="2" Content="{Binding RelativeSource={RelativeSource AncestorType=Extensions:ArchiveViewer}, Path=ThumbFile, Mode=OneWay}" ContentTemplateSelector="{DynamicResource SimpleArchiveViewerSelector}" />
+            <ProgressBar
+                Grid.Row="1"
                 Grid.ColumnSpan="3"
                 Height="3"
                 Maximum="1"
@@ -369,11 +359,13 @@
                 </StatusBarItem>
                 <StatusBarItem Grid.Column="1" HorizontalContentAlignment="Stretch">
                     <Grid>
-                        <ProgressBar Foreground="{DynamicResource ProgressBarPinkForeground}"
+                        <ProgressBar
+                            Foreground="{DynamicResource ProgressBarPinkForeground}"
                             IsIndeterminate="{Binding IsBusy, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             Maximum="100"
                             Value="{Binding ToplamOran, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
-                        <TextBlock HorizontalAlignment="Center"
+                        <TextBlock
+                            HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             FontSize="11"
                             FontWeight="Bold"
@@ -408,26 +400,19 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
-    <DrawingBrush x:Key="Dur"
-        ice:Freeze="True"
-        Stretch="Uniform">
+    <DrawingBrush x:Key="Dur" ice:Freeze="True" Stretch="Uniform">
         <DrawingBrush.Drawing>
             <DrawingGroup>
-                <GeometryDrawing ice:Freeze="True"
-                    Brush="Black"
-                    Geometry="F1 M 5.27184,18L 0,12.7282L 0,5.27184L 5.27184,1.90735e-006L 12.7282,1.90735e-006L 18,5.27184L 18,12.7282L 12.7282,18L 5.27184,18 Z " />
-                <GeometryDrawing ice:Freeze="True"
-                    Brush="White"
-                    Geometry="F1 M 5.38416,17.7293L 0.26928,12.6158L 0.26928,5.38416L 5.38416,0.269283L 12.6158,0.270723L 17.7293,5.38416L 17.7293,12.6158L 12.6158,17.7293L 5.38416,17.7293 Z " />
-                <GeometryDrawing ice:Freeze="True"
-                    Brush="Red"
-                    Geometry="F1 M 0.684,12.4445L 0.684,5.55552L 5.55552,0.684002L 12.4445,0.684002L 17.316,5.55552L 17.316,12.4445L 12.4445,17.316L 5.55552,17.316L 0.684,12.4445 Z " />
+                <GeometryDrawing ice:Freeze="True" Brush="Black" Geometry="F1 M 5.27184,18L 0,12.7282L 0,5.27184L 5.27184,1.90735e-006L 12.7282,1.90735e-006L 18,5.27184L 18,12.7282L 12.7282,18L 5.27184,18 Z " />
+                <GeometryDrawing ice:Freeze="True" Brush="White" Geometry="F1 M 5.38416,17.7293L 0.26928,12.6158L 0.26928,5.38416L 5.38416,0.269283L 12.6158,0.270723L 17.7293,5.38416L 17.7293,12.6158L 12.6158,17.7293L 5.38416,17.7293 Z " />
+                <GeometryDrawing ice:Freeze="True" Brush="Red" Geometry="F1 M 0.684,12.4445L 0.684,5.55552L 5.55552,0.684002L 12.4445,0.684002L 17.316,5.55552L 17.316,12.4445L 12.4445,17.316L 5.55552,17.316L 0.684,12.4445 Z " />
             </DrawingGroup>
         </DrawingBrush.Drawing>
     </DrawingBrush>
     <ControlTemplate x:Key="ValidationErrorTemplate">
         <Grid Focusable="False">
-            <Canvas x:Name="Cnv"
+            <Canvas
+                x:Name="Cnv"
                 Width="18"
                 Height="18"
                 HorizontalAlignment="Center"
@@ -447,10 +432,9 @@
                     </TextBlock>
                 </Viewbox>
                 <Canvas.ToolTip>
-                    <ToolTip Background="{x:Null}"
-                        BorderBrush="{x:Null}"
-                        Foreground="{x:Null}">
-                        <Border Padding="4"
+                    <ToolTip Background="{x:Null}" BorderBrush="{x:Null}" Foreground="{x:Null}">
+                        <Border
+                            Padding="4"
                             Background="Red"
                             BorderBrush="White"
                             BorderThickness="1">
@@ -473,23 +457,17 @@
         <DrawingBrush.Drawing>
             <DrawingGroup>
                 <DrawingGroup.Children>
-                    <GeometryDrawing ice:Freeze="True"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 0.5,0.500001L 16.5,0.500001L 16.5,16.5L 0.5,16.5L 0.5,0.500001 Z ">
+                    <GeometryDrawing ice:Freeze="True" Brush="#FFFFFFFF" Geometry="F1 M 0.5,0.500001L 16.5,0.500001L 16.5,16.5L 0.5,16.5L 0.5,0.500001 Z ">
                         <GeometryDrawing.Pen>
                             <Pen Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="True"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 8.5,0.947958L 8.5,16.6043">
+                    <GeometryDrawing ice:Freeze="True" Brush="#FFFFFFFF" Geometry="F1 M 8.5,0.947958L 8.5,16.6043">
                         <GeometryDrawing.Pen>
                             <Pen Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="True"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 0.979165,8.5L 16.9805,8.5">
+                    <GeometryDrawing ice:Freeze="True" Brush="#FFFFFFFF" Geometry="F1 M 0.979165,8.5L 16.9805,8.5">
                         <GeometryDrawing.Pen>
                             <Pen Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
@@ -507,256 +485,148 @@
         <GradientStop Offset="0.83" Color="Indigo" />
         <GradientStop Offset="1.0" Color="Violet" />
     </LinearGradientBrush>
-    <ObjectDataProvider x:Key="PdfLayout"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="PdfLayout" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="local:PdfPageLayout" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="PdfDashLayout"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="PdfDashLayout" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="pdfsharpdrawing:XDashStyle" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="PdfPenLineLayout"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="PdfPenLineLayout" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="pdfsharpdrawing:XLineCap" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="PdfPenLineJoinLayout"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="PdfPenLineJoinLayout" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="pdfsharpdrawing:XLineJoin" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="PdfColor"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="PdfColor" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="pdfsharpdrawing:XKnownColor" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="InkCanvasEditingMode"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="InkCanvasEditingMode" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="InkCanvasEditingMode" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="StylusTip"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="StylusTip" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="StylusTip" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <ObjectDataProvider x:Key="LinearFillMode"
-        MethodName="GetValues"
-        ObjectType="{x:Type System:Enum}">
+    <ObjectDataProvider x:Key="LinearFillMode" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
         <ObjectDataProvider.MethodParameters>
             <x:Type TypeName="pdfsharpdrawing:XLinearGradientMode" />
         </ObjectDataProvider.MethodParameters>
     </ObjectDataProvider>
-    <DrawingBrush x:Key="Despeckle"
-        ice:Freeze="true"
-        Stretch="Fill">
+    <DrawingBrush x:Key="Despeckle" ice:Freeze="true" Stretch="Fill">
         <DrawingBrush.Drawing>
             <DrawingGroup>
                 <DrawingGroup.Children>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 1.61458,0.75C 2.23015,0.75 2.72917,1.24902 2.72917,1.86458C 2.72917,2.48015 2.23015,2.97917 1.61458,2.97917C 0.999016,2.97917 0.5,2.48015 0.5,1.86458C 0.5,1.24902 0.999017,0.75 1.61458,0.75 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 1.61458,0.75C 2.23015,0.75 2.72917,1.24902 2.72917,1.86458C 2.72917,2.48015 2.23015,2.97917 1.61458,2.97917C 0.999016,2.97917 0.5,2.48015 0.5,1.86458C 0.5,1.24902 0.999017,0.75 1.61458,0.75 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 2.42708,4.70833C 2.99663,4.70833 3.45833,5.17004 3.45833,5.73958C 3.45833,6.30913 2.99663,6.77083 2.42708,6.77083C 1.85754,6.77083 1.39583,6.30913 1.39583,5.73958C 1.39583,5.17004 1.85754,4.70833 2.42708,4.70833 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 2.42708,4.70833C 2.99663,4.70833 3.45833,5.17004 3.45833,5.73958C 3.45833,6.30913 2.99663,6.77083 2.42708,6.77083C 1.85754,6.77083 1.39583,6.30913 1.39583,5.73958C 1.39583,5.17004 1.85754,4.70833 2.42708,4.70833 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 7.375,2.625C 7.9503,2.625 8.41667,3.09137 8.41667,3.66667C 8.41667,4.24196 7.9503,4.70833 7.375,4.70833C 6.7997,4.70833 6.33333,4.24196 6.33333,3.66667C 6.33333,3.09137 6.7997,2.625 7.375,2.625 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 7.375,2.625C 7.9503,2.625 8.41667,3.09137 8.41667,3.66667C 8.41667,4.24196 7.9503,4.70833 7.375,4.70833C 6.7997,4.70833 6.33333,4.24196 6.33333,3.66667C 6.33333,3.09137 6.7997,2.625 7.375,2.625 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 11.8333,2.04167C 11.9714,2.04167 12.0833,2.15359 12.0833,2.29167C 12.0833,2.42974 11.9714,2.54167 11.8333,2.54167C 11.6953,2.54167 11.5833,2.42974 11.5833,2.29167C 11.5833,2.15359 11.6953,2.04167 11.8333,2.04167 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 11.8333,2.04167C 11.9714,2.04167 12.0833,2.15359 12.0833,2.29167C 12.0833,2.42974 11.9714,2.54167 11.8333,2.54167C 11.6953,2.54167 11.5833,2.42974 11.5833,2.29167C 11.5833,2.15359 11.6953,2.04167 11.8333,2.04167 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 7.11458,10.2083C 8.22491,10.2083 9.125,11.1084 9.125,12.2187C 9.125,13.3291 8.22491,14.2292 7.11458,14.2292C 6.00426,14.2292 5.10417,13.3291 5.10417,12.2187C 5.10417,11.1084 6.00426,10.2083 7.11458,10.2083 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 7.11458,10.2083C 8.22491,10.2083 9.125,11.1084 9.125,12.2187C 9.125,13.3291 8.22491,14.2292 7.11458,14.2292C 6.00426,14.2292 5.10417,13.3291 5.10417,12.2187C 5.10417,11.1084 6.00426,10.2083 7.11458,10.2083 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 2.89583,9.8125C 3.14896,9.8125 3.35417,10.0177 3.35417,10.2708C 3.35417,10.524 3.14896,10.7292 2.89583,10.7292C 2.6427,10.7292 2.4375,10.524 2.4375,10.2708C 2.4375,10.0177 2.6427,9.8125 2.89583,9.8125 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 2.89583,9.8125C 3.14896,9.8125 3.35417,10.0177 3.35417,10.2708C 3.35417,10.524 3.14896,10.7292 2.89583,10.7292C 2.6427,10.7292 2.4375,10.524 2.4375,10.2708C 2.4375,10.0177 2.6427,9.8125 2.89583,9.8125 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 13.4896,11.7292C 14.1742,11.7292 14.7292,12.2841 14.7292,12.9687C 14.7292,13.6534 14.1742,14.2083 13.4896,14.2083C 12.805,14.2083 12.25,13.6534 12.25,12.9687C 12.25,12.2841 12.805,11.7292 13.4896,11.7292 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 13.4896,11.7292C 14.1742,11.7292 14.7292,12.2841 14.7292,12.9687C 14.7292,13.6534 14.1742,14.2083 13.4896,14.2083C 12.805,14.2083 12.25,13.6534 12.25,12.9687C 12.25,12.2841 12.805,11.7292 13.4896,11.7292 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 8.6875,0.5C 8.80256,0.5 8.89583,0.593276 8.89583,0.708334C 8.89583,0.823393 8.80256,0.916667 8.6875,0.916667C 8.57244,0.916667 8.47917,0.823393 8.47917,0.708334C 8.47917,0.593276 8.57244,0.5 8.6875,0.5 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 8.6875,0.5C 8.80256,0.5 8.89583,0.593276 8.89583,0.708334C 8.89583,0.823393 8.80256,0.916667 8.6875,0.916667C 8.57244,0.916667 8.47917,0.823393 8.47917,0.708334C 8.47917,0.593276 8.57244,0.5 8.6875,0.5 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 13.9375,0.791667C 13.995,0.791667 14.0417,0.838304 14.0417,0.895834C 14.0417,0.953363 13.995,1 13.9375,1C 13.88,1 13.8333,0.953363 13.8333,0.895834C 13.8333,0.838304 13.88,0.791667 13.9375,0.791667 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 13.9375,0.791667C 13.995,0.791667 14.0417,0.838304 14.0417,0.895834C 14.0417,0.953363 13.995,1 13.9375,1C 13.88,1 13.8333,0.953363 13.8333,0.895834C 13.8333,0.838304 13.88,0.791667 13.9375,0.791667 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 10.3542,3.83333C 10.5152,3.83333 10.6458,3.96392 10.6458,4.125C 10.6458,4.28608 10.5152,4.41667 10.3542,4.41667C 10.1931,4.41667 10.0625,4.28608 10.0625,4.125C 10.0625,3.96392 10.1931,3.83333 10.3542,3.83333 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 10.3542,3.83333C 10.5152,3.83333 10.6458,3.96392 10.6458,4.125C 10.6458,4.28608 10.5152,4.41667 10.3542,4.41667C 10.1931,4.41667 10.0625,4.28608 10.0625,4.125C 10.0625,3.96392 10.1931,3.83333 10.3542,3.83333 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
-                    <GeometryDrawing ice:Freeze="true"
-                        Brush="#FFFFFFFF"
-                        Geometry="F1 M 2,12.4375C 2.51777,12.4375 2.9375,12.8572 2.9375,13.375C 2.9375,13.8928 2.51777,14.3125 2,14.3125C 1.48223,14.3125 1.0625,13.8928 1.0625,13.375C 1.0625,12.8572 1.48223,12.4375 2,12.4375 Z ">
+                    <GeometryDrawing ice:Freeze="true" Brush="#FFFFFFFF" Geometry="F1 M 2,12.4375C 2.51777,12.4375 2.9375,12.8572 2.9375,13.375C 2.9375,13.8928 2.51777,14.3125 2,14.3125C 1.48223,14.3125 1.0625,13.8928 1.0625,13.375C 1.0625,12.8572 1.48223,12.4375 2,12.4375 Z ">
                         <GeometryDrawing.Pen>
-                            <Pen ice:Freeze="true"
-                                Brush="#FF000000"
-                                LineJoin="Round" />
+                            <Pen ice:Freeze="true" Brush="#FF000000" LineJoin="Round" />
                         </GeometryDrawing.Pen>
                     </GeometryDrawing>
                 </DrawingGroup.Children>
             </DrawingGroup>
         </DrawingBrush.Drawing>
     </DrawingBrush>
-    <SolidColorBrush x:Key="ComboBox.Static.Border"
-        ice:Freeze="true"
-        Color="#FFACACAC" />
-    <SolidColorBrush x:Key="ComboBox.Static.Glyph"
-        ice:Freeze="true"
-        Color="#FF606060" />
-    <SolidColorBrush x:Key="ComboBox.Static.Editable.Background"
-        ice:Freeze="true"
-        Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ComboBox.Static.Editable.Border"
-        ice:Freeze="true"
-        Color="#FFABADB3" />
-    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Background"
-        ice:Freeze="true"
-        Color="Transparent" />
-    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Border"
-        ice:Freeze="true"
-        Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBox.Static.Border" ice:Freeze="true" Color="#FFACACAC" />
+    <SolidColorBrush x:Key="ComboBox.Static.Glyph" ice:Freeze="true" Color="#FF606060" />
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Background" ice:Freeze="true" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Border" ice:Freeze="true" Color="#FFABADB3" />
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Background" ice:Freeze="true" Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBox.Static.Editable.Button.Border" ice:Freeze="true" Color="Transparent" />
     <LinearGradientBrush x:Key="ComboBox.MouseOver.Background" ice:Freeze="true" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.0" Color="#FFECF4FC" />
         <GradientStop Offset="1.0" Color="#FFDCECFC" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="ComboBox.MouseOver.Border"
-        ice:Freeze="true"
-        Color="#FF7EB4EA" />
-    <SolidColorBrush x:Key="ComboBox.MouseOver.Glyph"
-        ice:Freeze="true"
-        Color="#FF000000" />
-    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Background"
-        ice:Freeze="true"
-        Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Border"
-        ice:Freeze="true"
-        Color="#FF7EB4EA" />
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Border" ice:Freeze="true" Color="#FF7EB4EA" />
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Glyph" ice:Freeze="true" Color="#FF000000" />
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Background" ice:Freeze="true" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Border" ice:Freeze="true" Color="#FF7EB4EA" />
     <LinearGradientBrush x:Key="ComboBox.MouseOver.Editable.Button.Background" ice:Freeze="true" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.0" Color="#FFEBF4FC" />
         <GradientStop Offset="1.0" Color="#FFDCECFC" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Button.Border"
-        ice:Freeze="true"
-        Color="#FF7EB4EA" />
+    <SolidColorBrush x:Key="ComboBox.MouseOver.Editable.Button.Border" ice:Freeze="true" Color="#FF7EB4EA" />
     <LinearGradientBrush x:Key="ComboBox.Pressed.Background" ice:Freeze="true" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.0" Color="#FFDAECFC" />
         <GradientStop Offset="1.0" Color="#FFC4E0FC" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="ComboBox.Pressed.Border"
-        ice:Freeze="true"
-        Color="#FF569DE5" />
-    <SolidColorBrush x:Key="ComboBox.Pressed.Glyph"
-        ice:Freeze="true"
-        Color="#FF000000" />
-    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Background"
-        ice:Freeze="true"
-        Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Border"
-        ice:Freeze="true"
-        Color="#FF569DE5" />
+    <SolidColorBrush x:Key="ComboBox.Pressed.Border" ice:Freeze="true" Color="#FF569DE5" />
+    <SolidColorBrush x:Key="ComboBox.Pressed.Glyph" ice:Freeze="true" Color="#FF000000" />
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Background" ice:Freeze="true" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Border" ice:Freeze="true" Color="#FF569DE5" />
     <LinearGradientBrush x:Key="ComboBox.Pressed.Editable.Button.Background" ice:Freeze="true" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0.0" Color="#FFDAEBFC" />
         <GradientStop Offset="1.0" Color="#FFC4E0FC" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Button.Border"
-        ice:Freeze="true"
-        Color="#FF569DE5" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Background"
-        ice:Freeze="true"
-        Color="#FFF0F0F0" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Border"
-        ice:Freeze="true"
-        Color="#FFD9D9D9" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Glyph"
-        ice:Freeze="true"
-        Color="#FFBFBFBF" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Background"
-        ice:Freeze="true"
-        Color="#FFFFFFFF" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Border"
-        ice:Freeze="true"
-        Color="#FFBFBFBF" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Background"
-        ice:Freeze="true"
-        Color="Transparent" />
-    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Border"
-        ice:Freeze="true"
-        Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBox.Pressed.Editable.Button.Border" ice:Freeze="true" Color="#FF569DE5" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Background" ice:Freeze="true" Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Border" ice:Freeze="true" Color="#FFD9D9D9" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Glyph" ice:Freeze="true" Color="#FFBFBFBF" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Background" ice:Freeze="true" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Border" ice:Freeze="true" Color="#FFBFBFBF" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Background" ice:Freeze="true" Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBox.Disabled.Editable.Button.Border" ice:Freeze="true" Color="Transparent" />
     <Style TargetType="{x:Type ToggleButton}">
         <Style.BasedOn>
             <Style TargetType="{x:Type ButtonBase}">
@@ -767,12 +637,14 @@
                 <Setter Property="Control.Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ButtonBase}">
-                            <Border Name="border"
+                            <Border
+                                Name="border"
                                 Background="{DynamicResource BorderBackground}"
                                 BorderBrush="{TemplateBinding Border.BorderBrush}"
                                 BorderThickness="{TemplateBinding Border.BorderThickness}"
                                 SnapsToDevicePixels="True">
-                                <ContentPresenter Name="contentPresenter"
+                                <ContentPresenter
+                                    Name="contentPresenter"
                                     Margin="{TemplateBinding Control.Padding}"
                                     HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}"
@@ -822,7 +694,8 @@
                             <Setter Property="Control.Template">
                                 <Setter.Value>
                                     <ControlTemplate>
-                                        <Rectangle Margin="2"
+                                        <Rectangle
+                                            Margin="2"
                                             SnapsToDevicePixels="True"
                                             Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
                                             StrokeDashArray="1 2"
@@ -846,19 +719,22 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ToggleButton}">
-                    <Border x:Name="templateRoot"
+                    <Border
+                        x:Name="templateRoot"
                         Background="{StaticResource BorderBackground}"
                         BorderBrush="{StaticResource ComboBox.Static.Border}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         SnapsToDevicePixels="true">
-                        <Border x:Name="splitBorder"
+                        <Border
+                            x:Name="splitBorder"
                             Width="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}"
                             Margin="0"
                             HorizontalAlignment="Right"
                             BorderBrush="Transparent"
                             BorderThickness="1"
                             SnapsToDevicePixels="true">
-                            <Path x:Name="arrow"
+                            <Path
+                                x:Name="arrow"
                                 Margin="0"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -953,49 +829,54 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="0" MinWidth="{DynamicResource {x:Static SystemParameters.VerticalScrollBarWidthKey}}" />
             </Grid.ColumnDefinitions>
-            <Popup x:Name="PART_Popup"
+            <Popup
+                x:Name="PART_Popup"
                 Grid.ColumnSpan="2"
                 Margin="1"
                 AllowsTransparency="true"
                 IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                 Placement="Bottom"
                 PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
-                <theme:SystemDropShadowChrome x:Name="shadow"
+                <theme:SystemDropShadowChrome
+                    x:Name="shadow"
                     MinWidth="{Binding ActualWidth, ElementName=templateRoot}"
                     MaxHeight="{TemplateBinding MaxDropDownHeight}"
                     Color="Transparent">
-                    <Border x:Name="dropDownBorder"
+                    <Border
+                        x:Name="dropDownBorder"
                         Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
                         BorderBrush="{DynamicResource {x:Static SystemColors.WindowFrameBrushKey}}"
                         BorderThickness="1">
                         <ScrollViewer x:Name="DropDownScrollViewer">
                             <Grid x:Name="grid" RenderOptions.ClearTypeHint="Enabled">
-                                <Canvas x:Name="canvas"
+                                <Canvas
+                                    x:Name="canvas"
                                     Width="0"
                                     Height="0"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Top">
-                                    <Rectangle x:Name="opaqueRect"
+                                    <Rectangle
+                                        x:Name="opaqueRect"
                                         Width="{Binding ActualWidth, ElementName=dropDownBorder}"
                                         Height="{Binding ActualHeight, ElementName=dropDownBorder}"
                                         Fill="{Binding Background, ElementName=dropDownBorder}" />
                                 </Canvas>
-                                <ItemsPresenter x:Name="ItemsPresenter"
-                                    KeyboardNavigation.DirectionalNavigation="Contained"
-                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Grid>
                         </ScrollViewer>
                     </Border>
                 </theme:SystemDropShadowChrome>
             </Popup>
-            <ToggleButton x:Name="toggleButton"
+            <ToggleButton
+                x:Name="toggleButton"
                 Grid.ColumnSpan="2"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                 Style="{StaticResource ComboBoxToggleButton}" />
-            <ContentPresenter x:Name="contentPresenter"
+            <ContentPresenter
+                x:Name="contentPresenter"
                 Margin="{TemplateBinding Padding}"
                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
@@ -1028,11 +909,10 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerFilterItemTemplate">
-        <CheckBox VerticalAlignment="Center"
-            VerticalContentAlignment="Center"
-            IsChecked="{Binding IsChecked, Mode=TwoWay}">
+        <CheckBox VerticalAlignment="Center" VerticalContentAlignment="Center" IsChecked="{Binding IsChecked, Mode=TwoWay}">
             <StackPanel Orientation="Horizontal">
-                <Image Width="16"
+                <Image
+                    Width="16"
                     Height="16"
                     VerticalAlignment="Center"
                     Source="{Binding Content, Mode=OneWay, Converter={StaticResource FilePathToIconConverter}}" />
@@ -1042,63 +922,56 @@
     </DataTemplate>
     <DataTemplate x:Key="EmptyTemplate">
         <StackPanel>
-            <TextBlock Width="210"
+            <TextBlock
+                Width="210"
                 HorizontalAlignment="Right"
                 Text="{Binding Mode=OneWay, Converter={StaticResource FilePathToFileNameConverter}, ConverterParameter='fileext'}"
                 TextWrapping="Wrap">
-                <Hyperlink BaselineAlignment="Center"
+                <Hyperlink
+                    BaselineAlignment="Center"
                     Command="{Binding Path=DataContext.MergePdfListRemoveFile, RelativeSource={RelativeSource AncestorType=ListBox}}"
                     CommandParameter="{Binding Mode=OneWay}"
                     TextDecorations="None">
-                    <Image Width="16"
-                        Height="16"
-                        Source="/TwainControl;component/Icons/delete.png" />
+                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Hyperlink BaselineAlignment="Center"
+                <Hyperlink
+                    BaselineAlignment="Center"
                     Command="{Binding Path=DataContext.WebAdreseGit, RelativeSource={RelativeSource AncestorType=ListBox}}"
                     CommandParameter="{Binding Mode=OneWay}"
                     TextDecorations="None">
-                    <Image Width="256"
-                        Height="256"
-                        Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
+                    <Image Width="256" Height="256" Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
                 </Hyperlink>
             </TextBlock>
         </StackPanel>
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerEmptyTemplate">
-        <Image Width="256"
-            Height="256"
-            Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
+        <Image Width="256" Height="256" Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerDocxTemplate">
         <local:DocxViewer DocxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <DataTemplate x:Key="EmptyEypListBoxTemplate">
-        <Image Width="256"
-            Height="256"
-            Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
+        <Image Width="256" Height="256" Source="{Binding Converter={StaticResource FilePathToIconLargeConverter}, Mode=OneWay}" />
     </DataTemplate>
     <DataTemplate x:Key="WebpTemplate">
-        <Extensions:ImageViewer OpenButtonVisibility="Collapsed"
+        <Extensions:ImageViewer
+            OpenButtonVisibility="Collapsed"
             PanoramaButtonVisibility="Collapsed"
             PrintButtonVisibility="Visible"
             Source="{Binding Path=Tag.Result, Mode=OneWay, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}">
             <Extensions:ImageViewer.Tag>
                 <MultiBinding Converter="{StaticResource WebpFileToBitmapImageConverter}">
-                    <Binding Mode="OneWay"
-                        Path="DataContext"
-                        RelativeSource="{RelativeSource Mode=TemplatedParent}" />
-                    <Binding Mode="OneWay"
-                        Path="ActualWidth"
-                        RelativeSource="{RelativeSource AncestorType=Grid}" />
+                    <Binding Mode="OneWay" Path="DataContext" RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                    <Binding Mode="OneWay" Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}" />
                 </MultiBinding>
             </Extensions:ImageViewer.Tag>
         </Extensions:ImageViewer>
     </DataTemplate>
     <DataTemplate x:Key="Jb2Template">
-        <local:Jb2ImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+        <local:Jb2ImageViewer
+            DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
             ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             OpenButtonVisibility="Collapsed"
             Orientation="Height"
@@ -1106,7 +979,8 @@
             PrintButtonVisibility="Visible" />
     </DataTemplate>
     <DataTemplate x:Key="J2kTemplate">
-        <local:J2kImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+        <local:J2kImageViewer
+            DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
             ImageFilePath="{Binding Path=DataContext, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             OpenButtonVisibility="Collapsed"
             Orientation="Height"
@@ -1115,28 +989,27 @@
     </DataTemplate>
     <DataTemplate x:Key="EypSimpleXlsxTemplate">
         <StackPanel>
-            <TextBlock Width="210"
+            <TextBlock
+                Width="210"
                 HorizontalAlignment="Right"
                 Text="{Binding Mode=OneWay, Converter={StaticResource FilePathToFileNameConverter}, ConverterParameter='fileext'}"
                 TextWrapping="Wrap">
-                <Hyperlink BaselineAlignment="Center"
+                <Hyperlink
+                    BaselineAlignment="Center"
                     Command="{Binding Path=DataContext.MergePdfListRemoveFile, RelativeSource={RelativeSource AncestorType=ListBox}}"
                     CommandParameter="{Binding Mode=OneWay}"
                     TextDecorations="None">
-                    <Image Width="16"
-                        Height="16"
-                        Source="/TwainControl;component/Icons/delete.png" />
+                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                 </Hyperlink>
             </TextBlock>
             <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
-                <Hyperlink BaselineAlignment="Center"
+                <Hyperlink
+                    BaselineAlignment="Center"
                     Command="{Binding Path=DataContext.WebAdreseGit, RelativeSource={RelativeSource AncestorType=ListBox}}"
                     CommandParameter="{Binding Mode=OneWay}"
                     TextDecorations="None">
                     <InlineUIContainer BaselineAlignment="Center">
-                        <local:XlsxViewer Width="210"
-                            Height="280"
-                            XlsxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
+                        <local:XlsxViewer Width="210" Height="280" XlsxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
                     </InlineUIContainer>
                 </Hyperlink>
             </TextBlock>
@@ -1146,12 +1019,14 @@
         <local:XlsxViewer XlsxDataFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <StackPanel x:Key="EypPrintSplitButtonInternalContent" Orientation="Horizontal">
-        <ListBox FontFamily="Segoe UI"
+        <ListBox
+            FontFamily="Segoe UI"
             FontSize="12"
             FontWeight="Regular"
             ItemsSource="{x:Static Printing:PrinterSettings.InstalledPrinters}"
             SelectedItem="{Binding SelectedPrinter}" />
-        <ListBox FontFamily="Segoe UI"
+        <ListBox
+            FontFamily="Segoe UI"
             FontSize="12"
             FontWeight="Regular"
             ItemStringFormat="{}{0} Dpi"
@@ -1164,31 +1039,28 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
-            <StackPanel HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                 <TextBlock>
-                    <Hyperlink Command="{Binding DataContext.ImageViewerFullScreen, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                        CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                        TextDecorations="None">
-                        <Run FontFamily="Wingdings 2"
+                    <Hyperlink Command="{Binding DataContext.ImageViewerFullScreen, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" TextDecorations="None">
+                        <Run
+                            FontFamily="Wingdings 2"
                             FontSize="18"
                             FontWeight="Bold"
                             Text="4" />
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink BaselineAlignment="Center"
+                    <Hyperlink
+                        BaselineAlignment="Center"
                         Command="{Binding Path=DataContext.MergePdfListRemoveFile, RelativeSource={RelativeSource AncestorType=ListBox}}"
                         CommandParameter="{Binding Mode=OneWay}"
                         TextDecorations="None">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/delete.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                     </Hyperlink>
                 </TextBlock>
             </StackPanel>
-            <Extensions:ImageViewer Grid.Row="1"
+            <Extensions:ImageViewer
+                Grid.Row="1"
                 Width="210"
                 Height="297"
                 AngleButtonVisibility="Collapsed"
@@ -1201,7 +1073,8 @@
         </Grid>
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerImgViewerTemplate">
-        <Extensions:ImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+        <Extensions:ImageViewer
+            DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
             ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             OpenButtonVisibility="Collapsed"
             Orientation="Height"
@@ -1214,10 +1087,9 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
-            <StackPanel HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
-                <Extensions:SplitButton Background="{x:Null}"
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Extensions:SplitButton
+                    Background="{x:Null}"
                     BorderBrush="{x:Null}"
                     Command="{Binding PrintEypPackageSelectedDocuments}"
                     CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
@@ -1228,27 +1100,26 @@
                     Foreground="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}"
                     InternalContent="{StaticResource EypPrintSplitButtonInternalContent}" />
                 <TextBlock>
-                    <Hyperlink Command="{Binding PdfViewerFullScreen}"
-                        CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                        TextDecorations="None">
-                        <Run FontFamily="Wingdings 2"
+                    <Hyperlink Command="{Binding PdfViewerFullScreen}" CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" TextDecorations="None">
+                        <Run
+                            FontFamily="Wingdings 2"
                             FontSize="24"
                             FontWeight="Bold"
                             Text="4" />
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink BaselineAlignment="Center"
+                    <Hyperlink
+                        BaselineAlignment="Center"
                         Command="{Binding MergePdfListRemoveFile}"
                         CommandParameter="{Binding DataContext, Mode=OneWay, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
                         TextDecorations="None">
-                        <Image Width="24"
-                            Height="24"
-                            Source="/TwainControl;component/Icons/delete.png" />
+                        <Image Width="24" Height="24" Source="/TwainControl;component/Icons/delete.png" />
                     </Hyperlink>
                 </TextBlock>
             </StackPanel>
-            <PdfViewer:PdfShadowedImage Grid.Row="1"
+            <PdfViewer:PdfShadowedImage
+                Grid.Row="1"
                 Width="210"
                 Height="297"
                 Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
@@ -1257,9 +1128,7 @@
                 </PdfViewer:PdfShadowedImage.Resources>
                 <PdfViewer:PdfShadowedImage.Tag>
                     <MultiBinding Converter="{StaticResource PdfPageToThumbImageConverter}">
-                        <Binding Mode="OneWay"
-                            Path="DataContext"
-                            RelativeSource="{RelativeSource Mode=TemplatedParent}" />
+                        <Binding Mode="OneWay" Path="DataContext" RelativeSource="{RelativeSource Mode=TemplatedParent}" />
                         <Binding Mode="OneWay">
                             <Binding.Source>
                                 <System:Int32>1</System:Int32>
@@ -1269,7 +1138,8 @@
                     </MultiBinding>
                 </PdfViewer:PdfShadowedImage.Tag>
             </PdfViewer:PdfShadowedImage>
-            <TextBlock Grid.Row="1"
+            <TextBlock
+                Grid.Row="1"
                 Grid.RowSpan="2"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
@@ -1297,10 +1167,9 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
-            <StackPanel HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
-                <Extensions:SplitButton Background="{x:Null}"
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                <Extensions:SplitButton
+                    Background="{x:Null}"
                     BorderBrush="{x:Null}"
                     Command="{Binding PrintEypPackageSelectedDocuments}"
                     CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
@@ -1311,27 +1180,26 @@
                     Foreground="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}"
                     InternalContent="{StaticResource EypPrintSplitButtonInternalContent}" />
                 <TextBlock>
-                    <Hyperlink Command="{Binding PdfViewerFullScreen}"
-                        CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                        TextDecorations="None">
-                        <Run FontFamily="Wingdings 2"
+                    <Hyperlink Command="{Binding PdfViewerFullScreen}" CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" TextDecorations="None">
+                        <Run
+                            FontFamily="Wingdings 2"
                             FontSize="24"
                             FontWeight="Bold"
                             Text="4" />
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink BaselineAlignment="Center"
+                    <Hyperlink
+                        BaselineAlignment="Center"
                         Command="{Binding MergePdfListRemoveFile}"
                         CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                         TextDecorations="None">
-                        <Image Width="24"
-                            Height="24"
-                            Source="/TwainControl;component/Icons/delete.png" />
+                        <Image Width="24" Height="24" Source="/TwainControl;component/Icons/delete.png" />
                     </Hyperlink>
                 </TextBlock>
             </StackPanel>
-            <local:EypPdfViewer Grid.Row="1"
+            <local:EypPdfViewer
+                Grid.Row="1"
                 Width="210"
                 Height="297"
                 AutoFitContent="True"
@@ -1345,31 +1213,28 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition />
             </Grid.RowDefinitions>
-            <StackPanel HorizontalAlignment="Right"
-                VerticalAlignment="Center"
-                Orientation="Horizontal">
+            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
                 <TextBlock>
-                    <Hyperlink Command="{Binding DataContext.XmlViewerFullScreen, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                        CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                        TextDecorations="None">
-                        <Run FontFamily="Wingdings 2"
+                    <Hyperlink Command="{Binding DataContext.XmlViewerFullScreen, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" TextDecorations="None">
+                        <Run
+                            FontFamily="Wingdings 2"
                             FontSize="18"
                             FontWeight="Bold"
                             Text="4" />
                     </Hyperlink>
                 </TextBlock>
                 <TextBlock>
-                    <Hyperlink BaselineAlignment="Center"
+                    <Hyperlink
+                        BaselineAlignment="Center"
                         Command="{Binding Path=DataContext.MergePdfListRemoveFile, RelativeSource={RelativeSource AncestorType=ListBox}}"
                         CommandParameter="{Binding Mode=OneWay}"
                         TextDecorations="None">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/delete.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                     </Hyperlink>
                 </TextBlock>
             </StackPanel>
-            <local:XmlViewerControl Grid.Row="1"
+            <local:XmlViewerControl
+                Grid.Row="1"
                 Width="210"
                 Height="297"
                 local:XmlViewerControlModel.XmlContent="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
@@ -1379,7 +1244,8 @@
         <local:XmlViewerControl local:XmlViewerControlModel.XmlContent="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <DataTemplate x:Key="VideoViewerTemplateMini">
-        <Controls:MediaViewer Width="315"
+        <Controls:MediaViewer
+            Width="315"
             Height="315"
             AutoPlay="False"
             ContextMenuEnabled="True"
@@ -1390,24 +1256,25 @@
         <Controls:MediaViewer AutoPlay="False" MediaDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <DataTemplate x:Key="ZipViewerTemplate">
-        <local:SimpleArchiveViewer Width="210"
+        <local:SimpleArchiveViewer
+            Width="210"
             Height="297"
             ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" />
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerZipViewerTemplate">
-        <local:SimpleArchiveViewer ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-            DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}"
-            Template="{DynamicResource DefaultArchiveViewerTemplate}" />
+        <local:SimpleArchiveViewer ArchivePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" DataContext="{Binding TwainCtrl, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type Window}}}" Template="{DynamicResource DefaultArchiveViewerTemplate}" />
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerEypViewerTemplate">
-        <local:EypPdfViewer AutoFitContent="True"
+        <local:EypPdfViewer
+            AutoFitContent="True"
             Dpi="96"
             EypFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             Orientation="Height" />
     </DataTemplate>
     <DataTemplate x:Key="SimpleArchiveViewerPdfViewerTemplate">
-        <local:EypPdfViewer AutoFitContent="True"
+        <local:EypPdfViewer
+            AutoFitContent="True"
             Dpi="96"
             Orientation="Height"
             PdfFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
@@ -1416,12 +1283,14 @@
         <Controls:XpsViewer FitToHeight="True" XpsDataFilePath="{Binding Path=DataContext, RelativeSource={RelativeSource Mode=TemplatedParent}}" />
     </DataTemplate>
     <DataTemplate x:Key="CbrImgViewerTemplate">
-        <local:CbrImageViewer DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
+        <local:CbrImageViewer
+            DecodeHeight="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=Grid}}"
             ImageFilePath="{Binding Path=DataContext, IsAsync=True, Mode=OneWay, RelativeSource={RelativeSource Mode=TemplatedParent}}"
             PanoramaButtonVisibility="Collapsed"
             PrintButtonVisibility="Visible" />
     </DataTemplate>
-    <local:ViewerTemplateSelector x:Key="PdfEypViewerSelector"
+    <local:ViewerTemplateSelector
+        x:Key="PdfEypViewerSelector"
         Cbr="{StaticResource CbrImgViewerTemplate}"
         Docx="{StaticResource SimpleArchiveViewerDocxTemplate}"
         Empty="{StaticResource EmptyTemplate}"
@@ -1434,7 +1303,8 @@
         Xlsx="{StaticResource EypSimpleXlsxTemplate}"
         Xml="{StaticResource XmlViewerTemplate}"
         Zip="{StaticResource ZipViewerTemplate}" />
-    <local:ViewerTemplateSelector x:Key="SimpleArchiveViewerSelector"
+    <local:ViewerTemplateSelector
+        x:Key="SimpleArchiveViewerSelector"
         Cbr="{StaticResource CbrImgViewerTemplate}"
         Docx="{StaticResource SimpleArchiveViewerDocxTemplate}"
         Empty="{StaticResource SimpleArchiveViewerEmptyTemplate}"
@@ -1449,7 +1319,8 @@
         Xml="{StaticResource SimpleArchiveViewerXmlViewerTemplate}"
         Xps="{StaticResource SimpleArchiveViewerXpsViewerTemplate}"
         Zip="{StaticResource SimpleArchiveViewerZipViewerTemplate}" />
-    <local:ViewerTemplateSelector x:Key="PdfEypListBoxViewerSelector"
+    <local:ViewerTemplateSelector
+        x:Key="PdfEypListBoxViewerSelector"
         Cbr="{StaticResource CbrImgViewerTemplate}"
         Docx="{StaticResource SimpleArchiveViewerDocxTemplate}"
         Eyp="{StaticResource EypViewerTemplate}"
@@ -1466,7 +1337,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
                     <Border Name="Panel">
-                        <ContentPresenter Margin="10,2"
+                        <ContentPresenter
+                            Margin="10,2"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             ContentSource="Header" />
@@ -1501,18 +1373,18 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <RepeatButton x:Name="PART_UpButton"
+                        <RepeatButton
+                            x:Name="PART_UpButton"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             Command="{Binding NumberIncrease, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             FontFamily="Wingdings 3"
                             FontSize="12"
                             FontWeight="Bold">
-                            <Image Width="16"
-                                Height="16"
-                                Source="/TwainControl;component/Icons/rotate.png" />
+                            <Image Width="16" Height="16" Source="/TwainControl;component/Icons/rotate.png" />
                         </RepeatButton>
-                        <TextBox x:Name="PART_TextBox"
+                        <TextBox
+                            x:Name="PART_TextBox"
                             HorizontalContentAlignment="Center"
                             VerticalContentAlignment="Center"
                             Background="{TemplateBinding Background}"
@@ -1522,16 +1394,15 @@
                             IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             Text="{Binding ContentText, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             Visibility="{Binding NumericUpdownTextBoxVisibility, RelativeSource={RelativeSource TemplatedParent}}" />
-                        <RepeatButton x:Name="PART_DownButton"
+                        <RepeatButton
+                            x:Name="PART_DownButton"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             Command="{Binding NumberDecrease, RelativeSource={RelativeSource Mode=TemplatedParent}}"
                             FontFamily="Wingdings 3"
                             FontSize="12"
                             FontWeight="Bold">
-                            <Image Width="16"
-                                Height="16"
-                                Source="/TwainControl;component/Icons/left.png" />
+                            <Image Width="16" Height="16" Source="/TwainControl;component/Icons/left.png" />
                         </RepeatButton>
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -1568,7 +1439,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RepeatButton}">
                     <Border Name="ScrollButtonBorder" Background="Transparent">
-                        <Path Name="ScrollButtonPath"
+                        <Path
+                            Name="ScrollButtonPath"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
                             Data="{Binding Path=Content, RelativeSource={RelativeSource TemplatedParent}}"
@@ -1594,9 +1466,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RepeatButton}">
-                    <Rectangle Width="{TemplateBinding Width}"
-                        Height="{TemplateBinding Height}"
-                        Fill="{TemplateBinding Background}" />
+                    <Rectangle Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Fill="{TemplateBinding Background}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -1607,7 +1477,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
-                    <Border Name="ThumbBorder"
+                    <Border
+                        Name="ThumbBorder"
                         Width="11"
                         Background="{StaticResource ThumbBarSolidBackground}"
                         BorderBrush="#FF077EC4"
@@ -1633,9 +1504,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type RepeatButton}">
-                    <Rectangle Width="{TemplateBinding Width}"
-                        Height="{TemplateBinding Height}"
-                        Fill="{TemplateBinding Background}" />
+                    <Rectangle Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" Fill="{TemplateBinding Background}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -1646,7 +1515,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Thumb}">
-                    <Border Name="ThumbBorder"
+                    <Border
+                        Name="ThumbBorder"
                         Height="11"
                         Background="{StaticResource ThumbBarSolidBackground}"
                         BorderBrush="#FF077EC4"
@@ -1672,7 +1542,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type ScrollBar}">
-                    <Grid x:Name="Bg"
+                    <Grid
+                        x:Name="Bg"
                         Width="{TemplateBinding Width}"
                         Background="{TemplateBinding Background}"
                         SnapsToDevicePixels="true">
@@ -1681,11 +1552,13 @@
                             <RowDefinition Height="0.00001*" />
                             <RowDefinition MaxHeight="{DynamicResource {x:Static SystemParameters.VerticalScrollBarButtonHeightKey}}" />
                         </Grid.RowDefinitions>
-                        <RepeatButton Command="{x:Static ScrollBar.LineUpCommand}"
+                        <RepeatButton
+                            Command="{x:Static ScrollBar.LineUpCommand}"
                             Content="M 0 4 L 8 4 L 4 0 Z"
                             IsEnabled="{TemplateBinding IsMouseOver}"
                             Style="{StaticResource ScrollBarButton}" />
-                        <Track x:Name="PART_Track"
+                        <Track
+                            x:Name="PART_Track"
                             Grid.Row="1"
                             IsDirectionReversed="true"
                             IsEnabled="{TemplateBinding IsMouseOver}">
@@ -1699,7 +1572,8 @@
                                 <Thumb Style="{StaticResource VerticalScrollBarThumb}" />
                             </Track.Thumb>
                         </Track>
-                        <RepeatButton Grid.Row="2"
+                        <RepeatButton
+                            Grid.Row="2"
                             Command="{x:Static ScrollBar.LineDownCommand}"
                             Content="M 0 0 L 4 4 L 8 0 Z"
                             IsEnabled="{TemplateBinding IsMouseOver}"
@@ -1724,7 +1598,8 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type ScrollBar}">
-                            <Grid x:Name="Bg"
+                            <Grid
+                                x:Name="Bg"
                                 Height="{TemplateBinding Height}"
                                 Background="{TemplateBinding Background}"
                                 SnapsToDevicePixels="true">
@@ -1733,13 +1608,12 @@
                                     <ColumnDefinition Width="0.00001*" />
                                     <ColumnDefinition MaxWidth="{DynamicResource {x:Static SystemParameters.HorizontalScrollBarButtonWidthKey}}" />
                                 </Grid.ColumnDefinitions>
-                                <RepeatButton Command="{x:Static ScrollBar.LineLeftCommand}"
+                                <RepeatButton
+                                    Command="{x:Static ScrollBar.LineLeftCommand}"
                                     Content="M 4 0 L 4 8 L 0 4 Z"
                                     IsEnabled="{TemplateBinding IsMouseOver}"
                                     Style="{StaticResource ScrollBarButton}" />
-                                <Track x:Name="PART_Track"
-                                    Grid.Column="1"
-                                    IsEnabled="{TemplateBinding IsMouseOver}">
+                                <Track x:Name="PART_Track" Grid.Column="1" IsEnabled="{TemplateBinding IsMouseOver}">
                                     <Track.DecreaseRepeatButton>
                                         <RepeatButton Command="{x:Static ScrollBar.PageLeftCommand}" Style="{StaticResource HorizontalScrollBarPageButton}" />
                                     </Track.DecreaseRepeatButton>
@@ -1750,7 +1624,8 @@
                                         <Thumb Style="{StaticResource HorizontalScrollBarThumb}" />
                                     </Track.Thumb>
                                 </Track>
-                                <RepeatButton Grid.Column="2"
+                                <RepeatButton
+                                    Grid.Column="2"
                                     Command="{x:Static ScrollBar.LineRightCommand}"
                                     Content="M 0 0 L 4 4 L 0 8 Z"
                                     IsEnabled="{TemplateBinding IsMouseOver}"
@@ -1792,7 +1667,8 @@
                 <MenuItem.Header>
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.pdf', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -1813,16 +1689,15 @@
                             <Run Text="{local:Loc BW}" />
                         </TextBlock>
                         <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-                            <Extensions:NumericUpDown VerticalAlignment="Center"
+                            <Extensions:NumericUpDown
+                                VerticalAlignment="Center"
                                 Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                                 Interval="1"
                                 IsReadOnly="True"
                                 Maximum="95"
                                 Minimum="10"
                                 Value="{Binding Path=JpegQuality, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}" />
-                            <CheckBox VerticalAlignment="Center"
-                                Content="{Binding Source='.jb2', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}"
-                                IsChecked="{Binding EncodeAsJb2}" />
+                            <CheckBox VerticalAlignment="Center" Content="{Binding Source='.jb2', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}" IsChecked="{Binding EncodeAsJb2}" />
                         </StackPanel>
                     </StackPanel>
                 </MenuItem.Header>
@@ -1834,7 +1709,8 @@
                 <MenuItem.Header>
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.jpg', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -1849,7 +1725,8 @@
                                 </MultiBinding>
                             </Image.Source>
                         </Image>
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Interval="1"
                             IsReadOnly="True"
                             Maximum="{Binding Source={x:Static System:Environment.ProcessorCount}}"
@@ -1875,12 +1752,8 @@
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.zip', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
                         <StackPanel>
-                            <CheckBox VerticalAlignment="Center"
-                                Content="{Binding Source='.webp', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}"
-                                IsChecked="{Binding EncodeAsWebp}" />
-                            <CheckBox VerticalAlignment="Center"
-                                Content="{Binding Source='.jb2', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}"
-                                IsChecked="{Binding EncodeAsJb2}" />
+                            <CheckBox VerticalAlignment="Center" Content="{Binding Source='.webp', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}" IsChecked="{Binding EncodeAsWebp}" />
+                            <CheckBox VerticalAlignment="Center" Content="{Binding Source='.jb2', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}" IsChecked="{Binding EncodeAsJb2}" />
                         </StackPanel>
                     </StackPanel>
                 </MenuItem.Header>
@@ -1892,7 +1765,8 @@
                 <MenuItem.Header>
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.webp', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=WebpQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -1907,7 +1781,8 @@
                                 </MultiBinding>
                             </Image.Source>
                         </Image>
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Interval="1"
                             IsReadOnly="True"
                             Maximum="{Binding Source={x:Static System:Environment.ProcessorCount}}"
@@ -1955,7 +1830,8 @@
                 <MenuItem.Header>
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.pdf', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -1975,14 +1851,16 @@
                             <Run Text="{Binding Source='.pdf', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}" />
                             <Run Text="{local:Loc BW}" />
                         </TextBlock>
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
                             Maximum="95"
                             Minimum="10"
                             Value="{Binding Path=JpegQuality, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}" />
-                        <CheckBox VerticalAlignment="Center"
+                        <CheckBox
+                            VerticalAlignment="Center"
                             VerticalContentAlignment="Center"
                             Content="{Binding Source='.jb2', Mode=OneWay, Converter={StaticResource FilePathToFileDescriptionConverter}}"
                             IsChecked="{Binding Data.EncodeAsJb2, Source={StaticResource Proxy}}" />
@@ -1996,7 +1874,8 @@
                 <MenuItem.Header>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.jpg', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=JpegQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -2040,7 +1919,8 @@
                 <MenuItem.Header>
                     <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
                         <TextBlock VerticalAlignment="Center" Text="{Binding Source='.webp', Converter={StaticResource FilePathToFileDescriptionConverter}}" />
-                        <Extensions:NumericUpDown VerticalAlignment="Center"
+                        <Extensions:NumericUpDown
+                            VerticalAlignment="Center"
                             Foreground="{Binding Path=WebpQuality, Mode=OneWay, Converter={StaticResource NumericUpDownQualityNumberRangeToColorConverter}, Source={x:Static properties:Settings.Default}}"
                             Interval="1"
                             IsReadOnly="True"
@@ -2065,29 +1945,29 @@
             <Expander AutomationProperties.Name="{local:Loc DESKEW}" Header="{local:Loc DESKEW}">
                 <UniformGrid Columns="3">
                     <UniformGrid Columns="2">
-                        <Button local:Policy.PolicyName="ResimSilGeriAl"
-                            Command="{Binding Data.UndoInvertImage, Source={StaticResource Proxy}}"
-                            CommandParameter="{Binding Mode=OneWay}">
-                            <Image Width="24"
-                                Height="24"
-                                Source="/TwainControl;component/Icons/undo.png" />
+                        <Button local:Policy.PolicyName="ResimSilGeriAl" Command="{Binding Data.UndoInvertImage, Source={StaticResource Proxy}}" CommandParameter="{Binding Mode=OneWay}">
+                            <Image Width="24" Height="24" Source="/TwainControl;component/Icons/undo.png" />
                         </Button>
-                        <Button local:Policy.PolicyName="InvertImage"
+                        <Button
+                            local:Policy.PolicyName="InvertImage"
                             BorderBrush="Cyan"
                             Command="{Binding Data.InvertImage, Source={StaticResource Proxy}}"
                             CommandParameter="{Binding Mode=OneWay}">
-                            <TextBlock FontFamily="Wingdings"
+                            <TextBlock
+                                FontFamily="Wingdings"
                                 FontSize="26"
                                 Foreground="Black"
                                 Text="[" />
                         </Button>
                     </UniformGrid>
-                    <Extensions:NumericUpDown Width="60"
+                    <Extensions:NumericUpDown
+                        Width="60"
                         IsReadOnly="True"
                         Maximum="3"
                         Minimum="-3"
                         Value="{Binding Data.CustomDeskewAngle, Source={StaticResource Proxy}, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
-                    <Button local:Policy.PolicyName="ManualDeskewImage"
+                    <Button
+                        local:Policy.PolicyName="ManualDeskewImage"
                         AutomationProperties.Name="{local:Loc DESKEW}"
                         Command="{Binding Data.ManualDeskewImage, Source={StaticResource Proxy}}"
                         CommandParameter="{Binding Mode=OneWay}"

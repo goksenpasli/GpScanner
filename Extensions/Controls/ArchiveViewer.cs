@@ -287,7 +287,7 @@ namespace Extensions
                 throw new ArgumentException("Ayıklanacak Klasörün Yolu Hatalı Veya Klasör Yok");
             }
             using ZipArchive archive = ZipFile.Open(archivepath, ZipArchiveMode.Read) ?? throw new ArgumentException("Arşiv Açılamadı");
-            ArchiveData[] archivedata = [ .. files ];
+            ArchiveData[] archivedata = [.. files];
             for (int i = 0; i < archivedata.Length; i++)
             {
                 ArchiveData item = archivedata[i];
@@ -506,8 +506,14 @@ namespace Extensions
             }
         }
 
-        private int GetArchiveFileCount(ZipArchive archive) => archive.Entries?.Count(z => z.Length > 0) ?? 0;
+        private int GetArchiveFileCount(ZipArchive archive)
+        {
+            return archive.Entries?.Count(z => z.Length > 0) ?? 0;
+        }
 
-        private double GetCompressedRatio() => (double)Arşivİçerik.Sum(z => z.SıkıştırılmışBoyut) / Arşivİçerik.Sum(z => z.Boyut) * 100;
+        private double GetCompressedRatio()
+        {
+            return (double)Arşivİçerik.Sum(z => z.SıkıştırılmışBoyut) / Arşivİçerik.Sum(z => z.Boyut) * 100;
+        }
     }
 }

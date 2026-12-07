@@ -77,10 +77,10 @@ public partial class MainWindow : Window
                 pdfdocument.Save(temporarypdf);
                 string[] mergedFiles = Keyboard.Modifiers switch
                 {
-                    ModifierKeys.Alt | ModifierKeys.Shift => [ temporarypdf, pdfFilePath ],
-                    ModifierKeys.Shift => [ temporarypdf, pdfFilePath ],
-                    ModifierKeys.Alt => [ pdfFilePath, temporarypdf ],
-                    _ => [ temporarypdf, pdfFilePath ]
+                    ModifierKeys.Alt | ModifierKeys.Shift => [temporarypdf, pdfFilePath],
+                    ModifierKeys.Shift => [temporarypdf, pdfFilePath],
+                    ModifierKeys.Alt => [pdfFilePath, temporarypdf],
+                    _ => [temporarypdf, pdfFilePath]
                 };
 
                 if ((Keyboard.Modifiers & (ModifierKeys.Alt | ModifierKeys.Shift)) == (ModifierKeys.Alt | ModifierKeys.Shift))
@@ -92,7 +92,7 @@ public partial class MainWindow : Window
             }
             if (e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
             {
-                List<string> DroppedPdfFiles = [ .. files.Where(PdfViewer.PdfViewer.IsValidPdfFile) ];
+                List<string> DroppedPdfFiles = [.. files.Where(PdfViewer.PdfViewer.IsValidPdfFile)];
                 if (DroppedPdfFiles?.Any() == true)
                 {
                     DroppedPdfFiles.Add(pdfFilePath);
@@ -307,7 +307,7 @@ public partial class MainWindow : Window
 
             if (e.PropertyName is "DataBaseTextDataCompleted" && TwainCtrl?.DataBaseTextDataCompleted == true && TwainCtrl?.DataBaseTextData is not null)
             {
-                ViewModel.ScannedText = [ with(TwainCtrl.DataBaseTextData.SelectMany(z => z)) ];
+                ViewModel.ScannedText = [with(TwainCtrl.DataBaseTextData.SelectMany(z => z))];
                 using (AppDbContext context = new())
                 {
                     _ = context.Data.Add(new Data { FileName = TwainCtrl?.Scanner?.PdfFilePath, FileContent = string.Join(" ", ViewModel.ScannedText?.Select(z => z.Text)), QrData = TwainCtrl?.Scanner?.BarcodeContent });

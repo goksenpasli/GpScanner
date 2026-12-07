@@ -203,12 +203,17 @@ public class GraphControl : FrameworkElement
         }
     }
 
-    private FormattedText GenerateFormattedText(Chart item, Pen pen) => new(item.Description, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), FontSize, TextColor, VisualTreeHelper.GetDpi(this).PixelsPerDip)
+    private FormattedText GenerateFormattedText(Chart item, Pen pen)
     {
-        MaxTextWidth = pen.Thickness
-    };
+        return new(item.Description, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Segoe UI"), FontSize, TextColor, VisualTreeHelper.GetDpi(this).PixelsPerDip)
+        {
+            MaxTextWidth = pen.Thickness
+        };
+    }
 
-    private FormattedText GenerateFormattedValueText(Chart item, Pen pen) => new(
+    private FormattedText GenerateFormattedValueText(Chart item, Pen pen)
+    {
+        return new(
         item.ChartValue.ToString(),
         CultureInfo.CurrentCulture,
         FlowDirection.LeftToRight,
@@ -216,9 +221,10 @@ public class GraphControl : FrameworkElement
         FontSize,
         ValueColor,
         VisualTreeHelper.GetDpi(this).PixelsPerDip)
-    {
-        MaxTextWidth = pen.Thickness
-    };
+        {
+            MaxTextWidth = pen.Thickness
+        };
+    }
 
     private RenderTargetBitmap RenderVisual(FrameworkElement frameworkElement)
     {

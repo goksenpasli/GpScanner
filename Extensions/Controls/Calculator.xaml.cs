@@ -21,7 +21,10 @@ namespace Extensions.Controls
             InputTextBox.Text = displayTextBuilder.ToString();
         }
 
-        private void Clear_Click(object sender, RoutedEventArgs e) => ClearDisplay();
+        private void Clear_Click(object sender, RoutedEventArgs e)
+        {
+            ClearDisplay();
+        }
 
         private void ClearDisplay()
         {
@@ -29,7 +32,10 @@ namespace Extensions.Controls
             InputTextBox.Text = string.Empty;
         }
 
-        private void ClearEntry_Click(object sender, RoutedEventArgs e) => displayTextBuilder.Clear();
+        private void ClearEntry_Click(object sender, RoutedEventArgs e)
+        {
+            _ = displayTextBuilder.Clear();
+        }
 
         private void DisplayError(string message)
         {
@@ -64,13 +70,25 @@ namespace Extensions.Controls
             }
         }
 
-        private void MemoryAdd_Click(object sender, RoutedEventArgs e) => UpdateMemoryOperation(currentValue => memory += currentValue);
+        private void MemoryAdd_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateMemoryOperation(currentValue => memory += currentValue);
+        }
 
-        private void MemoryClear_Click(object sender, RoutedEventArgs e) => memory = 0;
+        private void MemoryClear_Click(object sender, RoutedEventArgs e)
+        {
+            memory = 0;
+        }
 
-        private void MemoryRecall_Click(object sender, RoutedEventArgs e) => DisplayResult(memory);
+        private void MemoryRecall_Click(object sender, RoutedEventArgs e)
+        {
+            DisplayResult(memory);
+        }
 
-        private void MemorySubtract_Click(object sender, RoutedEventArgs e) => UpdateMemoryOperation(currentValue => memory -= currentValue);
+        private void MemorySubtract_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateMemoryOperation(currentValue => memory -= currentValue);
+        }
 
         private void Negate_Click(object sender, RoutedEventArgs e)
         {
@@ -126,9 +144,15 @@ namespace Extensions.Controls
             }
         }
 
-        private void Square_Click(object sender, RoutedEventArgs e) => PerformUnaryOperation(currentValue => currentValue * currentValue);
+        private void Square_Click(object sender, RoutedEventArgs e)
+        {
+            PerformUnaryOperation(currentValue => currentValue * currentValue);
+        }
 
-        private void SquareRoot_Click(object sender, RoutedEventArgs e) => PerformUnaryOperation(Math.Sqrt);
+        private void SquareRoot_Click(object sender, RoutedEventArgs e)
+        {
+            PerformUnaryOperation(Math.Sqrt);
+        }
 
         private void TrigonometricFunction_Click(object sender, RoutedEventArgs e)
         {

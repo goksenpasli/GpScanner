@@ -8,8 +8,14 @@ namespace GpScanner.Converter
 {
     public sealed class CustomSizeToSizeConverter : IMultiValueConverter
     {
-        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture) => values[0] is double width && values[1] is double height ? new Size(width, height) : Settings.Default.PreviewIndex;
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            return values[0] is double width && values[1] is double height ? new Size(width, height) : Settings.Default.PreviewIndex;
+        }
 
-        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotImplementedException();
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

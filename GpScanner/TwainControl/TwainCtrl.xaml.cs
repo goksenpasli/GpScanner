@@ -81,9 +81,9 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
     private readonly object _lockObject = new();
     private readonly SolidColorBrush bluesaveprogresscolor = Brushes.DeepSkyBlue;
     private readonly Brush defaultsaveprogressforegroundcolor = (Brush)new BrushConverter().ConvertFromString("#FF06B025");
-    private readonly string[] imagefileextensions = [ ".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp" ];
+    private readonly string[] imagefileextensions = [".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp"];
     private readonly Stack<DeletedImageEntry> invertundoStack = new();
-    private readonly Rectangle selectionbox = new() { Stroke = new SolidColorBrush(Color.FromArgb(80, 255, 0, 0)), Fill = new SolidColorBrush(Color.FromArgb(80, 0, 255, 0)), StrokeThickness = 2, StrokeDashArray = [ with([ 1 ]) ] };
+    private readonly Rectangle selectionbox = new() { Stroke = new SolidColorBrush(Color.FromArgb(80, 255, 0, 0)), Fill = new SolidColorBrush(Color.FromArgb(80, 0, 255, 0)), StrokeThickness = 2, StrokeDashArray = [with([1])] };
     private readonly Stack<DeletedImageEntry> undoStack = new();
     private int cropAllMaximumWidth;
     private bool disposedValue;
@@ -397,7 +397,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     return;
                 }
 
-                List<ScannedImage> selected = [ .. GetSelectedImages() ];
+                List<ScannedImage> selected = [.. GetSelectedImages()];
                 int threshold = Scanner.ToolBarBwThreshold;
                 await Task.Run(
                     () =>
@@ -426,7 +426,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                 SaveFileDialog saveFileDialog = new() { Filter = "Pdf Dosyası (*.pdf)|*.pdf", FileName = Scanner.SaveFileName, };
                 if (saveFileDialog.ShowDialog() == true && parameter is ScannedImage scannedImage)
                 {
-                    await SavePdfImageAsync([ scannedImage ], saveFileDialog.FileName, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, false, Settings.Default.ImgLoadResolution);
+                    await SavePdfImageAsync([scannedImage], saveFileDialog.FileName, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, false, Settings.Default.ImgLoadResolution);
                     Scanner.SaveFileFullPath = saveFileDialog.FileName;
                     OnPropertyChanged(nameof(Scanner.SaveFileFullPath));
                 }
@@ -441,7 +441,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                 {
                     if (EncodeAsJb2)
                     {
-                        List<ScannedImage> image = [ scannedImage ];
+                        List<ScannedImage> image = [scannedImage];
                         if (Scanner.ApplyPdfSaveOcr && !string.IsNullOrWhiteSpace(Scanner.SelectedTtsLanguage))
                         {
                             using MemoryStream memoryStream = image.CreateMultipagePdfWithJbig2Images();
@@ -457,7 +457,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     }
                     else
                     {
-                        await SavePdfImageAsync([ scannedImage ], saveFileDialog.FileName, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, true, Settings.Default.ImgLoadResolution);
+                        await SavePdfImageAsync([scannedImage], saveFileDialog.FileName, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, true, Settings.Default.ImgLoadResolution);
                     }
                     Scanner.SaveFileFullPath = saveFileDialog.FileName;
                     Scanner.SaveProgressBarForegroundBrush = defaultsaveprogressforegroundcolor;
@@ -1219,7 +1219,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     StringCollection clipboardFiles = Clipboard.GetFileDropList();
                     if (clipboardFiles?.Count > 0)
                     {
-                        await AddFiles([ .. clipboardFiles.Cast<string>() ], DecodeHeight);
+                        await AddFiles([.. clipboardFiles.Cast<string>()], DecodeHeight);
                     }
                 }
                 Clipboard.Clear();
@@ -1285,7 +1285,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     }
                     else if (tiffFileHandler.IsValidFile(filename))
                     {
-                        List<BitmapFrame> list = [ .. await tiffFileHandler.LoadTiffPagesAsync(filename) ];
+                        List<BitmapFrame> list = [.. await tiffFileHandler.LoadTiffPagesAsync(filename)];
                         for (int i = list.Count - 1; i >= 0; i--)
                         {
                             BitmapFrame bitmapFrame = list[i];
@@ -1357,7 +1357,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     {
                         Scanner.MergePdfFiles.Insert(0, data);
                     }
-                    ObservableCollection<ExtendedPdfData> files = [ .. Scanner.MergePdfFiles.Where(z => string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)) ];
+                    ObservableCollection<ExtendedPdfData> files = [.. Scanner.MergePdfFiles.Where(z => string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase))];
                     using PdfDocument document = files.Select(z => z.FileName).ToArray().MergePdf();
                     document.Save(currentfile);
                     Scanner?.MergePdfFiles?.Clear();
@@ -1376,7 +1376,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             {
                 try
                 {
-                    ObservableCollection<ExtendedPdfData> files = [ .. Scanner.MergePdfFiles.Where(z => string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)) ];
+                    ObservableCollection<ExtendedPdfData> files = [.. Scanner.MergePdfFiles.Where(z => string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase))];
                     SaveFileDialog saveFileDialog = new() { Filter = "Pdf Dosyası(*.pdf)|*.pdf", FileName = $"{Translation.GetResStringValue("MERGE")}" };
                     if (saveFileDialog.ShowDialog() == true)
                     {
@@ -1510,7 +1510,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     PdfToolBarControlIsEnabled = false;
                     string pdfFilePath = pdfviewer.PdfFilePath;
                     string temporarypdf = $"{Path.GetTempPath()}{Guid.NewGuid()}.pdf";
-                    string[] processedfiles = Keyboard.Modifiers == ModifierKeys.Alt ? [ pdfFilePath, temporarypdf ] : [ temporarypdf, pdfFilePath ];
+                    string[] processedfiles = Keyboard.Modifiers == ModifierKeys.Alt ? [pdfFilePath, temporarypdf] : [temporarypdf, pdfFilePath];
                     await Task.Run(
                         async () =>
                         {
@@ -1547,7 +1547,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     }
                     string pdfFilePath = pdfviewer.PdfFilePath;
                     string temporaryPdf = $"{Path.GetTempPath()}{Guid.NewGuid()}.pdf";
-                    string[] processedFiles = Keyboard.Modifiers == ModifierKeys.Alt ? [ pdfFilePath, temporaryPdf ] : [ temporaryPdf, pdfFilePath ];
+                    string[] processedFiles = Keyboard.Modifiers == ModifierKeys.Alt ? [pdfFilePath, temporaryPdf] : [temporaryPdf, pdfFilePath];
                     PdfToolBarControlIsEnabled = false;
                     if (Clipboard.ContainsFileDropList())
                     {
@@ -1628,7 +1628,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
 
                 if (Keyboard.Modifiers == ModifierKeys.Alt)
                 {
-                    await AddFiles([ pdfviewer.PdfFilePath ], DecodeHeight);
+                    await AddFiles([pdfviewer.PdfFilePath], DecodeHeight);
                     return;
                 }
 
@@ -1638,7 +1638,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     {
                         string savefilename = $"{Path.GetTempPath()}{Guid.NewGuid()}.pdf";
                         await PdfPageRangeSaveFileAsync(pdfviewer.PdfFilePath, savefilename, SayfaBaşlangıç, SayfaBitiş);
-                        await AddFiles([ savefilename ], DecodeHeight);
+                        await AddFiles([savefilename], DecodeHeight);
                     }
 
                     return;
@@ -1823,16 +1823,16 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         ReverseData = new RelayCommand<object>(
             parameter =>
             {
-                List<ScannedImage> scannedImages = [ .. Scanner.Resimler.Reverse() ];
-                Scanner.Resimler = [ .. scannedImages ];
+                List<ScannedImage> scannedImages = [.. Scanner.Resimler.Reverse()];
+                Scanner.Resimler = [.. scannedImages];
             },
             parameter => Scanner?.Resimler?.Count > 1);
 
         FirstLastGroup = new RelayCommand<object>(
             parameter =>
             {
-                List<ScannedImage> scannedImages = [ .. Scanner.Resimler ];
-                Scanner.Resimler = [ .. GroupByFirstLastList(scannedImages, GroupSplitCount) ];
+                List<ScannedImage> scannedImages = [.. Scanner.Resimler];
+                Scanner.Resimler = [.. GroupByFirstLastList(scannedImages, GroupSplitCount)];
             },
             parameter => Scanner?.Resimler?.Count > 1);
 
@@ -1864,7 +1864,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             {
                 if (Keyboard.Modifiers == ModifierKeys.Alt)
                 {
-                    Scanner.Resimler = FirstLastReverseSequence([ .. Scanner.Resimler ], item => item.Index);
+                    Scanner.Resimler = FirstLastReverseSequence([.. Scanner.Resimler], item => item.Index);
                     return;
                 }
                 Scanner.Resimler = FirstLastSequence(Scanner.Resimler);
@@ -1878,9 +1878,9 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                 int end = Scanner.Resimler.IndexOf(Scanner?.Resimler.LastOrDefault(z => z.Seçili));
                 if (GetSelectedImagesCount() == end - start + 1)
                 {
-                    List<ScannedImage> scannedImages = [ .. Scanner.Resimler ];
+                    List<ScannedImage> scannedImages = [.. Scanner.Resimler];
                     scannedImages.Reverse(start, end - start + 1);
-                    Scanner.Resimler = [ .. scannedImages ];
+                    Scanner.Resimler = [.. scannedImages];
                 }
             },
             parameter =>
@@ -2431,12 +2431,12 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             {
                 if (Keyboard.Modifiers == ModifierKeys.Alt && ImagesSplitLists.Count > 0)
                 {
-                    SplittedIndexImages = SplitArray(Scanner.Resimler.ToArray(), [ .. ImagesSplitLists ]);
+                    SplittedIndexImages = SplitArray(Scanner.Resimler.ToArray(), [.. ImagesSplitLists]);
                     return;
                 }
                 if (!string.IsNullOrWhiteSpace(TextSplitList))
                 {
-                    SplittedIndexImages = SplitArray(Scanner.Resimler.ToArray(), [ .. TextSplitList.Split(',').Select(z => int.TryParse(z, out int result) ? result : 0) ]);
+                    SplittedIndexImages = SplitArray(Scanner.Resimler.ToArray(), [.. TextSplitList.Split(',').Select(z => int.TryParse(z, out int result) ? result : 0)]);
                 }
             },
             parameter => Scanner?.Resimler?.Count > 1);
@@ -2737,7 +2737,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                     printdialog = new() { PageRangeSelection = PageRangeSelection.AllPages, UserPageRangeEnabled = false, MaxPage = 1, MinPage = 1, PrintQueue = localPrintServer.GetPrintQueue(SelectedPrinter) };
                     BitmapFrame bitmapframe = BitmapFrame.Create(new Uri(filepath));
                     bitmapframe?.Freeze();
-                    FixedDocument fixedDocument = ImageViewer.PrintMultipleFixedDocumentPages(printdialog, 0, 0, [ bitmapframe ], PrintDpi);
+                    FixedDocument fixedDocument = ImageViewer.PrintMultipleFixedDocumentPages(printdialog, 0, 0, [bitmapframe], PrintDpi);
                     XpsDocumentWriter xpsWriter = PrintQueue.CreateXpsDocumentWriter(printdialog.PrintQueue);
                     xpsWriter.WriteAsync(fixedDocument, printdialog.PrintTicket);
                     fixedDocument = null;
@@ -4209,7 +4209,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             });
     }
 
-    public static List<List<T>> ChunkBy<T>(IEnumerable<T> source, int chunkSize) => [ .. source.Select((x, i) => new { Index = i, Value = x }).GroupBy(x => x.Index / chunkSize).Select(x => x.Select(v => v.Value).ToList()) ];
+    public static List<List<T>> ChunkBy<T>(IEnumerable<T> source, int chunkSize)
+    {
+        return [.. source.Select((x, i) => new { Index = i, Value = x }).GroupBy(x => x.Index / chunkSize).Select(x => x.Select(v => v.Value).ToList())];
+    }
 
     public static ObservableCollection<OcrData> ConvertPdfCharacterToOcrData(int imageheight, int imagewidth, IEnumerable<PdfiumViewer.PdfCharacterInformation> pdfCharacterInformations = null, int imageLoadResolution = 200, bool docxformat = false)
     {
@@ -4293,7 +4296,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         return null;
     }
 
-    public static bool FileNameValid(string filename) => !string.IsNullOrWhiteSpace(filename) && filename.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+    public static bool FileNameValid(string filename)
+    {
+        return !string.IsNullOrWhiteSpace(filename) && filename.IndexOfAny(Path.GetInvalidFileNameChars()) < 0;
+    }
 
     [DllImport("winspool.drv", CharSet = CharSet.Unicode, SetLastError = true)]
     public static extern bool GetDefaultPrinter(StringBuilder pszBuffer, ref int pcchBuffer);
@@ -4421,7 +4427,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
                                 break;
 
                             case ".eyp":
-                                await AddFiles([ .. EypFileExtract(filename) ], decodeheight);
+                                await AddFiles([.. EypFileExtract(filename)], decodeheight);
                                 break;
 
                             case ".txt":
@@ -4601,8 +4607,8 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         if (AnyScannerExist())
         {
             string[] profiles = new string[6];
-            string[] dpiValues = [ "96", "200", "300" ];
-            string[] colorModes = [ "BW", "COLOR" ];
+            string[] dpiValues = ["96", "200", "300"];
+            string[] colorModes = ["BW", "COLOR"];
             for (int i = 0; i < 2; i++)
             {
                 for (int j = 0; j < dpiValues.Length; j++)
@@ -4618,7 +4624,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         }
     }
 
-    public void Dispose() => Dispose(true);
+    public void Dispose()
+    {
+        Dispose(true);
+    }
 
     public void DropFile(object sender, DragEventArgs e)
     {
@@ -4641,7 +4650,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         fileloadcancellationToken = new CancellationTokenSource();
         if (e.Data.GetData(typeof(Scanner)) is Scanner droppedData)
         {
-            await Task.Run(() => AddFiles([ droppedData.FileName ], DecodeHeight));
+            await Task.Run(() => AddFiles([droppedData.FileName], DecodeHeight));
             return;
         }
 
@@ -4901,9 +4910,15 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         }
     }
 
-    private bool AnyImageExist() => Scanner?.Resimler?.Count > 0;
+    private bool AnyImageExist()
+    {
+        return Scanner?.Resimler?.Count > 0;
+    }
 
-    private bool AnyScannerExist() => Scanner?.Tarayıcılar?.Count > 0;
+    private bool AnyScannerExist()
+    {
+        return Scanner?.Tarayıcılar?.Count > 0;
+    }
 
     private async Task AutoRotateBasedTextOrientation(ObservableCollection<ScannedImage> scannedImages, int parallelcount)
     {
@@ -4942,7 +4957,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             });
     }
 
-    private void ButtonedTextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e) => Scanner.CaretPosition = (sender as ButtonedTextBox)?.CaretIndex ?? 0;
+    private void ButtonedTextBox_GotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        Scanner.CaretPosition = (sender as ButtonedTextBox)?.CaretIndex ?? 0;
+    }
 
     private void CameraUserControl_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
@@ -5202,7 +5220,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
     {
         items.Sort((a, b) => indexSelector(a) % 2 != indexSelector(b) % 2 ? indexSelector(a) % 2 == 1 ? -1 : 1 : indexSelector(a) % 2 == 0 ? indexSelector(b).CompareTo(indexSelector(a)) : indexSelector(a).CompareTo(indexSelector(b)));
 
-        return[ .. items ];
+        return [.. items];
     }
 
     private IndexedObservableCollection<T> FirstLastSequence<T>(ObservableCollection<T> images) where T : IIndexable
@@ -5251,11 +5269,20 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         }
     }
 
-    private string GetPdfBatchNumberString(int i) => Scanner.PdfBatchNumberIsFirst ? $"{i + 1} {Scanner.PdfBatchNumberText}" : $"{Scanner.PdfBatchNumberText} {i + 1}";
+    private string GetPdfBatchNumberString(int i)
+    {
+        return Scanner.PdfBatchNumberIsFirst ? $"{i + 1} {Scanner.PdfBatchNumberText}" : $"{Scanner.PdfBatchNumberText} {i + 1}";
+    }
 
-    private List<ScannedImage> GetSelectedImages() => Scanner?.Resimler?.Where(z => z.Seçili).ToList();
+    private List<ScannedImage> GetSelectedImages()
+    {
+        return Scanner?.Resimler?.Where(z => z.Seçili).ToList();
+    }
 
-    private int? GetSelectedImagesCount() => Scanner?.Resimler?.Count(z => z.Seçili);
+    private int? GetSelectedImagesCount()
+    {
+        return Scanner?.Resimler?.Count(z => z.Seçili);
+    }
 
     private List<T> GroupByFirstLastList<T>(List<T> scannedImages, int splitCount = 2)
     {
@@ -5263,15 +5290,15 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         List<List<T>> splitLists = [];
         for (int i = 0; i < splitCount; i++)
         {
-            splitLists.Add([ .. scannedImages.Skip(i * splitIndex).Take(splitIndex) ]);
+            splitLists.Add([.. scannedImages.Skip(i * splitIndex).Take(splitIndex)]);
         }
-        return MixLists([ .. splitLists ]);
+        return MixLists([.. splitLists]);
     }
 
     private async Task HandleTifXpsFileAsync(Func<string, Task<IEnumerable<BitmapFrame>>> loadPagesAsync, string filename, int totalPageCount)
     {
         IEnumerable<BitmapFrame> frames = await loadPagesAsync(filename);
-        List<BitmapFrame> list = [ .. frames ];
+        List<BitmapFrame> list = [.. frames];
         for (int i = 0; i < list.Count; i++)
         {
             BitmapFrame frame = list[i];
@@ -5442,7 +5469,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         }
     }
 
-    private bool IsBlackAndWhiteMode() => Settings.Default.BackMode == (int)ColourSetting.BlackAndWhite && Settings.Default.Mode == (int)ColourSetting.BlackAndWhite;
+    private bool IsBlackAndWhiteMode()
+    {
+        return Settings.Default.BackMode == (int)ColourSetting.BlackAndWhite && Settings.Default.Mode == (int)ColourSetting.BlackAndWhite;
+    }
 
     private void Language_PropertyChanged(object sender, PropertyChangedEventArgs e)
     {
@@ -5456,7 +5486,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         }
     }
 
-    private async void ListBox_DropAsync(object sender, DragEventArgs e) => await ListBoxDropFileAsync(e);
+    private async void ListBox_DropAsync(object sender, DragEventArgs e)
+    {
+        await ListBoxDropFileAsync(e);
+    }
 
     private void ListBox_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
     {
@@ -5475,7 +5508,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             return;
         }
 
-        string[] paths = [ .. File.ReadAllLines(RecoveryFile).Select(x => x.Split('|')[1]).Distinct() ];
+        string[] paths = [.. File.ReadAllLines(RecoveryFile).Select(x => x.Split('|')[1]).Distinct()];
         await AddFiles(paths, DecodeHeight, fileloadcancellationToken);
     }
 
@@ -5566,8 +5599,8 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
     private async Task ProcessDropFileList(string pdfFilePath, string temporaryPdf, string[] processedFiles)
     {
         StringCollection clipboardFiles = Clipboard.GetFileDropList();
-        List<string> clipboardPdfFiles = [ .. clipboardFiles.Cast<string>().Where(z => string.Equals(Path.GetExtension(z), ".pdf", StringComparison.OrdinalIgnoreCase)) ];
-        List<string> clipboardImageFiles = [ .. clipboardFiles.Cast<string>().Where(z => imagefileextensions.Contains(Path.GetExtension(z).ToLowerInvariant())) ];
+        List<string> clipboardPdfFiles = [.. clipboardFiles.Cast<string>().Where(z => string.Equals(Path.GetExtension(z), ".pdf", StringComparison.OrdinalIgnoreCase))];
+        List<string> clipboardImageFiles = [.. clipboardFiles.Cast<string>().Where(z => imagefileextensions.Contains(Path.GetExtension(z).ToLowerInvariant()))];
         if (clipboardPdfFiles.Any() || clipboardImageFiles.Any())
         {
             await Task.Run(
@@ -6037,7 +6070,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
 
                     if (Settings.Default.AutoRotateBasedText && TesseractOrientationFileExists)
                     {
-                        await AutoRotateBasedTextOrientation([ scannedImage ], 1);
+                        await AutoRotateBasedTextOrientation([scannedImage], 1);
                     }
 
                     if (qrcode is not null)
@@ -6048,7 +6081,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
 
                     DataBaseTextData.Clear();
                     DataBaseTextData.Add(await GetImageOcrData(scannedImage));
-                    await SavePdfImageAsync([ scannedImage ], Scanner.PdfFilePath, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, false, Settings.Default.ImgLoadResolution, DataBaseTextData);
+                    await SavePdfImageAsync([scannedImage], Scanner.PdfFilePath, Scanner, SelectedPaper, Scanner.ApplyPdfSaveOcr, false, Settings.Default.ImgLoadResolution, DataBaseTextData);
                     Scanner.PdfSaveProgressValue = (i + 1) / (double)Scanner.Resimler.Count;
                     DataBaseTextDataCompleted = true;
                     OnPropertyChanged(nameof(Scanner.Resimler));
@@ -6140,7 +6173,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             int j = random.Next(0, i + 1);
             (collection[j], collection[i]) = (collection[i], collection[j]);
         }
-        return[ .. collection ];
+        return [.. collection];
     }
 
     private List<T[]> SplitArray<T>(T[] array, params int[] indices)
@@ -6150,18 +6183,21 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
             throw new ArgumentException("At least one split index is required.");
         }
         Array.Sort(indices);
-        List<T[]> parts = [ with(indices.Length + 1) ];
+        List<T[]> parts = [with(indices.Length + 1)];
         for (int i = 0; i < indices.Length; i++)
         {
             int startIndex = i == 0 ? 0 : indices[i - 1];
             int length = i == 0 ? indices[i] : indices[i] - indices[i - 1];
-            parts.Add([ .. array.Skip(startIndex).Take(length) ]);
+            parts.Add([.. array.Skip(startIndex).Take(length)]);
         }
-        parts.Add([ .. array.Skip(indices[indices.Length - 1]) ]);
+        parts.Add([.. array.Skip(indices[indices.Length - 1])]);
         return parts;
     }
 
-    private void StackPanel_Drop(object sender, DragEventArgs e) => DropFile(sender, e);
+    private void StackPanel_Drop(object sender, DragEventArgs e)
+    {
+        DropFile(sender, e);
+    }
 
     private void StackPanel_GiveFeedback(object sender, GiveFeedbackEventArgs e)
     {
@@ -6180,7 +6216,10 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         e.Handled = true;
     }
 
-    private void Twain_ScanningComplete(object sender, ScanningCompleteEventArgs e) => Scanner.ArayüzEtkin = true;
+    private void Twain_ScanningComplete(object sender, ScanningCompleteEventArgs e)
+    {
+        Scanner.ArayüzEtkin = true;
+    }
 
     private async void Twain_TransferImage(object sender, TransferImageEventArgs e)
     {
@@ -6234,7 +6273,7 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
         item.DeskewAngle = Deskew.GetDeskewAngle(item.Resim) + 90;
         if (Settings.Default.AutoRotateBasedText && TesseractOrientationFileExists)
         {
-            _ = AutoRotateBasedTextOrientation([ item ], 1).ConfigureAwait(true).GetAwaiter();
+            _ = AutoRotateBasedTextOrientation([item], 1).ConfigureAwait(true).GetAwaiter();
         }
         Scanner?.Resimler?.Add(item);
     }
@@ -6344,6 +6383,22 @@ public partial class TwainCtrl : UserControl, INotifyPropertyChanged, IDisposabl
     {
         using ZipArchive archive = ZipFile.OpenRead(zipfileName);
         archive.Entries?.FirstOrDefault(z => z.FullName == zipcontentfilename)?.ExtractToFile(destinationfilename, true);
+    }
+
+    private void Lb_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+    {
+        if (sender is not ListBox listBox)
+        {
+            return;
+        }
+        DependencyObject source = e.OriginalSource as DependencyObject;
+
+        DependencyObject container = ItemsControl.ContainerFromElement(listBox, source);
+
+        if (container is ListBoxItem)
+        {
+            e.Handled = true;
+        }
     }
 
     private record DeletedImageEntry

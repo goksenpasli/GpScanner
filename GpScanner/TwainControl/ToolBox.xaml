@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.ToolBox"
+﻿<UserControl
+    x:Class="TwainControl.ToolBox"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -30,9 +31,7 @@
             <Converter:FontSizeConverter x:Key="FontSizeConverter" />
             <Style BasedOn="{StaticResource Slider}" TargetType="Slider" />
             <Style BasedOn="{StaticResource NumericUpDownStyle}" TargetType="Extensions:NumericUpDown" />
-            <ObjectDataProvider x:Key="PageRotations"
-                MethodName="GetValues"
-                ObjectType="{x:Type System:Enum}">
+            <ObjectDataProvider x:Key="PageRotations" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
                 <ObjectDataProvider.MethodParameters>
                     <x:Type TypeName="local:PageRotation" />
                 </ObjectDataProvider.MethodParameters>
@@ -44,7 +43,8 @@
     </UserControl.Resources>
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto">
-            <Border Background="{StaticResource BorderBackground}"
+            <Border
+                Background="{StaticResource BorderBackground}"
                 BorderBrush="{StaticResource GroupBoxBackGround}"
                 BorderThickness="1"
                 CornerRadius="1">
@@ -58,33 +58,32 @@
                                 <Setter Property="SmallChange" Value="1" />
                             </Style>
                         </DockPanel.Resources>
-                        <Slider Margin="20.8,0,20.8,0"
+                        <Slider
+                            Margin="20.8,0,20.8,0"
                             DockPanel.Dock="Top"
                             Maximum="{Binding SeçiliResim.Resim.PixelHeight}"
                             Value="{Binding Scanner.CropTop, Delay=100}" />
-                        <Slider Margin="20.8,0,20.8,0"
+                        <Slider
+                            Margin="20.8,0,20.8,0"
                             DockPanel.Dock="Bottom"
                             Maximum="{Binding SeçiliResim.Resim.PixelHeight}"
                             Value="{Binding Scanner.CropBottom, Delay=100}" />
-                        <Slider DockPanel.Dock="Left"
+                        <Slider
+                            DockPanel.Dock="Left"
                             Maximum="{Binding SeçiliResim.Resim.PixelWidth}"
                             Orientation="Vertical"
                             Value="{Binding Scanner.CropLeft, Delay=100}" />
-                        <Slider DockPanel.Dock="Right"
+                        <Slider
+                            DockPanel.Dock="Right"
                             Maximum="{Binding SeçiliResim.Resim.PixelWidth}"
                             Orientation="Vertical"
                             Value="{Binding Scanner.CropRight, Delay=100}" />
-                        <Border Background="{StaticResource BorderBackground}"
-                            BorderBrush="{StaticResource GroupBoxBackGround}"
-                            BorderThickness="1">
-                            <Grid x:Name="Grid"
-                                Width="200"
-                                Height="200">
-                                <ProgressBar Background="{x:Null}"
-                                    Maximum="1"
-                                    Value="{Binding ToolBoxPdfMergeProgressValue, RelativeSource={RelativeSource AncestorType=local:ToolBox}}" />
+                        <Border Background="{StaticResource BorderBackground}" BorderBrush="{StaticResource GroupBoxBackGround}" BorderThickness="1">
+                            <Grid x:Name="Grid" Width="200" Height="200">
+                                <ProgressBar Background="{x:Null}" Maximum="1" Value="{Binding ToolBoxPdfMergeProgressValue, RelativeSource={RelativeSource AncestorType=local:ToolBox}}" />
                                 <Image x:Name="Img" Source="{Binding Scanner.CroppedImageThumb}" />
-                                <TextBlock HorizontalAlignment="Center"
+                                <TextBlock
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     d:FontSize="25"
                                     d:Text="Watermark"
@@ -109,11 +108,13 @@
                                         </TransformGroup>
                                     </TextBlock.RenderTransform>
                                 </TextBlock>
-                                <Grid x:Name="LineGrid"
+                                <Grid
+                                    x:Name="LineGrid"
                                     Width="{Binding ElementName=Img, Path=ActualWidth}"
                                     Height="{Binding ElementName=Img, Path=ActualHeight}"
                                     ShowGridLines="True" />
-                                <TextBlock HorizontalAlignment="Right"
+                                <TextBlock
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Bottom"
                                     FontFamily="Webdings"
                                     FontSize="20"
@@ -124,7 +125,8 @@
                                     </TextBlock.ToolTip>
                                 </TextBlock>
                                 <TextBlock HorizontalAlignment="Right" VerticalAlignment="Top">
-                                    <Hyperlink local:Policy.PolicyName="PrintCroppedImage"
+                                    <Hyperlink
+                                        local:Policy.PolicyName="PrintCroppedImage"
                                         Command="{Binding PrintCroppedImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                         CommandParameter="{Binding Scanner.CroppedImage}"
                                         TextDecorations="None">
@@ -139,16 +141,16 @@
                                     </Hyperlink>
                                 </TextBlock>
                                 <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top">
-                                    <Hyperlink local:Policy.PolicyName="TransferImage"
-                                        Command="{Binding TransferImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
-                                        TextDecorations="None">
-                                        <Run FontFamily="Wingdings"
+                                    <Hyperlink local:Policy.PolicyName="TransferImage" Command="{Binding TransferImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}" TextDecorations="None">
+                                        <Run
+                                            FontFamily="Wingdings"
                                             FontSize="16"
                                             Foreground="Cyan"
                                             Text="ç" />
                                     </Hyperlink>
                                 </TextBlock>
-                                <Slider Width="64"
+                                <Slider
+                                    Width="64"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Bottom"
                                     IsSnapToTickEnabled="True"
@@ -167,14 +169,16 @@
                             <UniformGrid Columns="2" IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}">
                                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc DESPECKLE}" />
-                                    <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc DESPECKLE}"
+                                    <Extensions:NumericUpDown
+                                        AutomationProperties.Name="{local:Loc DESPECKLE}"
                                         Interval="1"
                                         Maximum="10"
                                         Minimum="0"
                                         Value="{Binding Scanner.MedianValue, Delay=150, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                    <Extensions:NumericUpDown Interval="1"
+                                    <Extensions:NumericUpDown
+                                        Interval="1"
                                         Maximum="50"
                                         Minimum="1"
                                         Value="{Binding Scanner.VerticalLineThreshold, UpdateSourceTrigger=PropertyChanged}" />
@@ -193,14 +197,16 @@
                                     </Button>
                                 </StackPanel>
                             </UniformGrid>
-                            <Button local:Policy.PolicyName="InvertImage"
+                            <Button
+                                local:Policy.PolicyName="InvertImage"
                                 AutomationProperties.Name="{local:Loc REVERSE}"
                                 Command="{Binding InvertImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                 Content="{local:Loc REVERSE}" />
                         </StackPanel>
                         <UniformGrid Columns="2">
                             <StackPanel>
-                                <Slider AutoToolTipPlacement="TopLeft"
+                                <Slider
+                                    AutoToolTipPlacement="TopLeft"
                                     AutomationProperties.Name="{local:Loc BW}"
                                     IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}"
                                     IsSnapToTickEnabled="True"
@@ -216,22 +222,22 @@
                                         </LinearGradientBrush>
                                     </Slider.Background>
                                 </Slider>
-                                <Button local:Policy.PolicyName="InvertImage"
+                                <Button
+                                    local:Policy.PolicyName="InvertImage"
                                     AutomationProperties.Name="{local:Loc BW}"
                                     BorderBrush="Cyan"
                                     Command="{Binding BlackAndWhiteImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                     Content="{local:Loc BW}" />
                             </StackPanel>
-                            <Button x:Name="BtnPreview"
+                            <Button
+                                x:Name="BtnPreview"
                                 local:Policy.PolicyName="LoadCroppedImage"
                                 AutomationProperties.Name="{local:Loc PREVIEWFILE}"
                                 Background="Green"
                                 BorderBrush="Cyan"
                                 Command="{Binding LoadCroppedImage}">
                                 <StackPanel Orientation="Horizontal">
-                                    <Image Width="32"
-                                        Height="32"
-                                        Visibility="{Binding SeçiliResim, Converter={StaticResource NullToVisibilityConverter}}">
+                                    <Image Width="32" Height="32" Visibility="{Binding SeçiliResim, Converter={StaticResource NullToVisibilityConverter}}">
                                         <Image.Source>
                                             <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
                                                 <Binding Source="Shell32.dll" />
@@ -252,7 +258,8 @@
                         <UniformGrid Columns="2">
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc WIDTHCOUNT}" />
-                                <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc WIDTHCOUNT}"
+                                <Extensions:NumericUpDown
+                                    AutomationProperties.Name="{local:Loc WIDTHCOUNT}"
                                     Interval="1"
                                     Maximum="{Binding SeçiliResim.Resim.PixelWidth}"
                                     Minimum="1"
@@ -260,7 +267,8 @@
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc HEIGHTCOUNT}" />
-                                <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc HEIGHTCOUNT}"
+                                <Extensions:NumericUpDown
+                                    AutomationProperties.Name="{local:Loc HEIGHTCOUNT}"
                                     Interval="1"
                                     Maximum="{Binding SeçiliResim.Resim.PixelHeight}"
                                     Minimum="1"
@@ -268,26 +276,24 @@
                             </StackPanel>
                         </UniformGrid>
                         <UniformGrid Columns="2">
-                            <Button local:Policy.PolicyName="SplitImage"
+                            <Button
+                                local:Policy.PolicyName="SplitImage"
                                 AutomationProperties.Name="{local:Loc SLICE}"
                                 BorderBrush="Cyan"
                                 Command="{Binding SplitImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc SLICE}" />
-                                    <Image Width="16"
-                                        Height="16"
-                                        Source="{Binding Source='.jpg', Converter={StaticResource FilePathToIconConverter}}" />
+                                    <Image Width="16" Height="16" Source="{Binding Source='.jpg', Converter={StaticResource FilePathToIconConverter}}" />
                                 </StackPanel>
                             </Button>
-                            <Button local:Policy.PolicyName="MergeHorizontal"
+                            <Button
+                                local:Policy.PolicyName="MergeHorizontal"
                                 AutomationProperties.Name="{local:Loc MERGE}"
                                 BorderBrush="Cyan"
                                 Command="{Binding MergeHorizontal, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc MERGE}" />
-                                    <Image Width="16"
-                                        Height="16"
-                                        Source="{Binding Source='.jpg', Converter={StaticResource FilePathToIconConverter}}" />
+                                    <Image Width="16" Height="16" Source="{Binding Source='.jpg', Converter={StaticResource FilePathToIconConverter}}" />
                                 </StackPanel>
                             </Button>
                         </UniformGrid>
@@ -297,16 +303,19 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <Extensions:NumericUpDown Interval="1"
+                            <Extensions:NumericUpDown
+                                Interval="1"
                                 IsReadOnly="True"
                                 Minimum="1"
                                 Value="{Binding Scanner.SliceCountWidth}" />
-                            <Extensions:NumericUpDown Grid.Column="1"
+                            <Extensions:NumericUpDown
+                                Grid.Column="1"
                                 Interval="1"
                                 IsReadOnly="True"
                                 Minimum="1"
                                 Value="{Binding Scanner.SliceCountHeight}" />
-                            <Button Grid.Column="2"
+                            <Button
+                                Grid.Column="2"
                                 local:Policy.PolicyName="SplitAllImage"
                                 AutomationProperties.Name="{local:Loc SLICE}"
                                 BorderBrush="Cyan"
@@ -322,9 +331,7 @@
                                             </Image.Source>
                                         </Image>
                                         <TextBlock VerticalAlignment="Center" Text="{local:Loc SLICE}" />
-                                        <Image Width="16"
-                                            Height="16"
-                                            Source="{Binding Source='.pdf', Converter={StaticResource FilePathToIconConverter}}" />
+                                        <Image Width="16" Height="16" Source="{Binding Source='.pdf', Converter={StaticResource FilePathToIconConverter}}" />
                                     </StackPanel>
                                 </Button.Content>
                             </Button>
@@ -339,11 +346,13 @@
                                 <ColumnDefinition Width="Auto" />
                                 <ColumnDefinition />
                             </Grid.ColumnDefinitions>
-                            <CheckBox VerticalAlignment="Center"
+                            <CheckBox
+                                VerticalAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 IsChecked="{Binding AutoRotate, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                 IsEnabled="{Binding CompressImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
-                                <ComboBox VerticalContentAlignment="Center"
+                                <ComboBox
+                                    VerticalContentAlignment="Center"
                                     IsEnabled="{Binding AutoRotate, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                     SelectedValue="{Binding SelectedRotation, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                     SelectedValuePath="Tag">
@@ -358,9 +367,7 @@
                                         </Image>
                                     </ComboBoxItem>
                                     <ComboBoxItem Tag="{Binding Path=[1], Source={StaticResource PageRotations}}">
-                                        <Image Width="16"
-                                            Height="16"
-                                            RenderTransformOrigin="0.5,0.5">
+                                        <Image Width="16" Height="16" RenderTransformOrigin="0.5,0.5">
                                             <Image.RenderTransform>
                                                 <TransformGroup>
                                                     <RotateTransform Angle="90" />
@@ -375,9 +382,7 @@
                                         </Image>
                                     </ComboBoxItem>
                                     <ComboBoxItem Tag="{Binding Path=[2], Source={StaticResource PageRotations}}">
-                                        <Image Width="16"
-                                            Height="16"
-                                            RenderTransformOrigin="0.5,0.5">
+                                        <Image Width="16" Height="16" RenderTransformOrigin="0.5,0.5">
                                             <Image.RenderTransform>
                                                 <TransformGroup>
                                                     <RotateTransform Angle="-90" />
@@ -393,7 +398,8 @@
                                     </ComboBoxItem>
                                 </ComboBox>
                             </CheckBox>
-                            <ToggleButton Grid.Column="1"
+                            <ToggleButton
+                                Grid.Column="1"
                                 BorderBrush="{x:Null}"
                                 IsChecked="{Binding CompressImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                 IsEnabled="{Binding ResizeRatioImage, Converter={StaticResource ReverseBooleanConverter}, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
@@ -406,9 +412,7 @@
                                     </Image.Source>
                                 </Image>
                             </ToggleButton>
-                            <ToggleButton Grid.Column="2"
-                                BorderBrush="{x:Null}"
-                                IsChecked="{Binding ResizeRatioImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
+                            <ToggleButton Grid.Column="2" BorderBrush="{x:Null}" IsChecked="{Binding ResizeRatioImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
                                 <Image Width="16" Height="16">
                                     <Image.Source>
                                         <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -418,26 +422,28 @@
                                     </Image.Source>
                                 </Image>
                             </ToggleButton>
-                            <Extensions:NumericUpDown Grid.Column="3"
+                            <Extensions:NumericUpDown
+                                Grid.Column="3"
                                 Interval="1"
                                 IsReadOnly="True"
                                 Minimum="1"
                                 Value="{Binding Scanner.SliceCountWidth}" />
-                            <Extensions:NumericUpDown Grid.Column="4"
+                            <Extensions:NumericUpDown
+                                Grid.Column="4"
                                 Interval="1"
                                 IsReadOnly="True"
                                 Minimum="1"
                                 Value="{Binding Scanner.SliceCountHeight}" />
-                            <Border Grid.Column="5"
-                                BorderBrush="White"
-                                BorderThickness="1">
-                                <Extensions:NumericUpDown Interval="1"
+                            <Border Grid.Column="5" BorderBrush="White" BorderThickness="1">
+                                <Extensions:NumericUpDown
+                                    Interval="1"
                                     IsEnabled="{Binding ResizeRatioImage, Converter={StaticResource ReverseBooleanConverter}, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                                     IsReadOnly="True"
                                     Minimum="0"
                                     Value="{Binding BorderSize, RelativeSource={RelativeSource AncestorType=local:ToolBox}}" />
                             </Border>
-                            <Button Grid.Column="6"
+                            <Button
+                                Grid.Column="6"
                                 local:Policy.PolicyName="MergeAllImage"
                                 AutomationProperties.Name="{local:Loc MERGE}"
                                 BorderBrush="Cyan"
@@ -453,9 +459,7 @@
                                             </Image.Source>
                                         </Image>
                                         <TextBlock VerticalAlignment="Center" Text="{local:Loc MERGE}" />
-                                        <Image Width="16"
-                                            Height="16"
-                                            Source="{Binding Source='.pdf', Converter={StaticResource FilePathToIconConverter}}" />
+                                        <Image Width="16" Height="16" Source="{Binding Source='.pdf', Converter={StaticResource FilePathToIconConverter}}" />
                                     </StackPanel>
                                 </Button.Content>
                             </Button>
@@ -465,18 +469,18 @@
                                 <ColumnDefinition />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Extensions:ButtonedTextBox VerticalContentAlignment="Center"
+                            <Extensions:ButtonedTextBox
+                                VerticalContentAlignment="Center"
                                 d:Text="Watermark"
                                 AutomationProperties.Name="{local:Loc TEXT}"
                                 CopyButtonVisibility="Collapsed"
                                 Description="{local:Loc TEXT}"
                                 OpenButtonVisibility="Collapsed"
                                 Text="{Binding Scanner.Watermark, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <Extensions:ContentToggleButton Grid.Column="1"
-                                Width="32"
-                                Background="{Binding Scanner.WatermarkColor, Mode=OneWay}">
+                            <Extensions:ContentToggleButton Grid.Column="1" Width="32" Background="{Binding Scanner.WatermarkColor, Mode=OneWay}">
                                 <Extensions:ContentToggleButton.OverContent>
-                                    <Extensions:ColorPicker Width="350"
+                                    <Extensions:ColorPicker
+                                        Width="350"
                                         Height="250"
                                         HexCode="{Binding Scanner.WatermarkColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         PredefinedColorVisibility="Visible" />
@@ -484,11 +488,10 @@
                             </Extensions:ContentToggleButton>
                         </Grid>
                         <UniformGrid Columns="2">
-                            <StackPanel HorizontalAlignment="Center"
-                                IsEnabled="{Binding Scanner.CroppedImageThumb, Mode=OneWay, Converter={StaticResource NullableToBooleanConverter}}"
-                                Orientation="Horizontal">
+                            <StackPanel HorizontalAlignment="Center" IsEnabled="{Binding Scanner.CroppedImageThumb, Mode=OneWay, Converter={StaticResource NullableToBooleanConverter}}" Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc TEXTSIZE}" />
-                                <Slider Width="50"
+                                <Slider
+                                    Width="50"
                                     AutoToolTipPlacement="TopLeft"
                                     AutomationProperties.Name="{local:Loc TEXTSIZE}"
                                     Maximum="1024"
@@ -498,7 +501,8 @@
                             </StackPanel>
                             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc TEXTANGLE}" />
-                                <Slider Width="50"
+                                <Slider
+                                    Width="50"
                                     AutoToolTipPlacement="TopLeft"
                                     AutomationProperties.Name="{local:Loc TEXTANGLE}"
                                     Maximum="360"
@@ -508,10 +512,9 @@
                             </StackPanel>
                         </UniformGrid>
                         <UniformGrid Columns="2">
-                            <TextBlock HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                Text="{local:Loc FONT}" />
-                            <ComboBox Margin="0,0,-1,0"
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{local:Loc FONT}" />
+                            <ComboBox
+                                Margin="0,0,-1,0"
                                 VerticalContentAlignment="Center"
                                 local:Policy.PolicyName="WatermarkFont"
                                 AutomationProperties.Name="{local:Loc FONT}"
@@ -530,14 +533,13 @@
                                 </ComboBox.ItemsPanel>
                             </ComboBox>
                         </UniformGrid>
-                        <Button local:Policy.PolicyName="SetWatermark"
+                        <Button
+                            local:Policy.PolicyName="SetWatermark"
                             AutomationProperties.Name="{local:Loc DRAWTEXT}"
                             Command="{Binding SetWatermark, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                             Content="{local:Loc DRAWTEXT}" />
                         <UniformGrid Columns="2">
-                            <Button local:Policy.PolicyName="AutoCropImage"
-                                AutomationProperties.Name="{local:Loc TRIMIMAGE}"
-                                Command="{Binding AutoCropImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
+                            <Button local:Policy.PolicyName="AutoCropImage" AutomationProperties.Name="{local:Loc TRIMIMAGE}" Command="{Binding AutoCropImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock VerticalAlignment="Center">
                                         <Run AutomationProperties.Name="{local:Loc Auto}" Text="{local:Loc Auto}" />
@@ -553,17 +555,20 @@
                                     </Image>
                                 </StackPanel>
                             </Button>
-                            <Extensions:NumericUpDown Interval="1"
+                            <Extensions:NumericUpDown
+                                Interval="1"
                                 Maximum="255"
                                 Minimum="0"
                                 Value="{Binding Path=AutoCropThreshold, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                         </UniformGrid>
                         <UniformGrid Columns="2">
-                            <Extensions:NumericUpDown IsReadOnly="True"
+                            <Extensions:NumericUpDown
+                                IsReadOnly="True"
                                 Maximum="3"
                                 Minimum="-3"
                                 Value="{Binding CustomDeskewAngle, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
-                            <Button local:Policy.PolicyName="ToolBoxManualDeskewImage"
+                            <Button
+                                local:Policy.PolicyName="ToolBoxManualDeskewImage"
                                 AutomationProperties.Name="{local:Loc DESKEW}"
                                 Command="{Binding ToolBoxManualDeskewImage}"
                                 CommandParameter="{Binding Scanner.CroppedImage}"
@@ -571,12 +576,11 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc SRCCOLOR}" />
-                            <Extensions:ContentToggleButton local:Policy.PolicyName="SourceColor"
-                                AutomationProperties.Name="{local:Loc SRCCOLOR}"
-                                Background="{Binding Scanner.SourceColor, Mode=OneWay}">
+                            <Extensions:ContentToggleButton local:Policy.PolicyName="SourceColor" AutomationProperties.Name="{local:Loc SRCCOLOR}" Background="{Binding Scanner.SourceColor, Mode=OneWay}">
                                 <TextBlock d:Text="Red" Text="{Binding Scanner.SourceColor, Mode=OneWay}" />
                                 <Extensions:ContentToggleButton.OverContent>
-                                    <Extensions:ColorPicker Width="350"
+                                    <Extensions:ColorPicker
+                                        Width="350"
                                         Height="250"
                                         HexCode="{Binding Scanner.SourceColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         PredefinedColorVisibility="Visible" />
@@ -585,12 +589,11 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc DSTCOLOR}" />
-                            <Extensions:ContentToggleButton local:Policy.PolicyName="TargetColor"
-                                AutomationProperties.Name="{local:Loc DSTCOLOR}"
-                                Background="{Binding Scanner.TargetColor, Mode=OneWay}">
+                            <Extensions:ContentToggleButton local:Policy.PolicyName="TargetColor" AutomationProperties.Name="{local:Loc DSTCOLOR}" Background="{Binding Scanner.TargetColor, Mode=OneWay}">
                                 <TextBlock d:Text="Blue" Text="{Binding Scanner.TargetColor, Mode=OneWay}" />
                                 <Extensions:ContentToggleButton.OverContent>
-                                    <Extensions:ColorPicker Width="350"
+                                    <Extensions:ColorPicker
+                                        Width="350"
                                         Height="250"
                                         HexCode="{Binding Scanner.TargetColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         PredefinedColorVisibility="Visible" />
@@ -599,7 +602,8 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock Text="{local:Loc THRESHOLD}" />
-                            <Slider VerticalAlignment="Center"
+                            <Slider
+                                VerticalAlignment="Center"
                                 local:Policy.PolicyName="Threshold"
                                 AutomationProperties.Name="{local:Loc THRESHOLD}"
                                 IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}"
@@ -609,7 +613,8 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc HUE}" />
-                            <Slider local:Policy.PolicyName="Hue"
+                            <Slider
+                                local:Policy.PolicyName="Hue"
                                 AutomationProperties.Name="{local:Loc HUE}"
                                 Background="{DynamicResource Colorfull}"
                                 IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}"
@@ -619,7 +624,8 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc SATURATION}" />
-                            <Slider local:Policy.PolicyName="Saturation"
+                            <Slider
+                                local:Policy.PolicyName="Saturation"
                                 AutomationProperties.Name="{local:Loc SATURATION}"
                                 IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}"
                                 Maximum="2"
@@ -635,7 +641,8 @@
                         </UniformGrid>
                         <UniformGrid Columns="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc LIGHTNESS}" />
-                            <Slider local:Policy.PolicyName="Lightness"
+                            <Slider
+                                local:Policy.PolicyName="Lightness"
                                 AutomationProperties.Name="{local:Loc LIGHTNESS}"
                                 IsEnabled="{Binding ElementName=BtnApply, Path=IsEnabled}"
                                 Maximum="1"
@@ -649,11 +656,13 @@
                                 </Slider.Background>
                             </Slider>
                         </UniformGrid>
-                        <Button local:Policy.PolicyName="ResetCroppedImage"
+                        <Button
+                            local:Policy.PolicyName="ResetCroppedImage"
                             AutomationProperties.Name="{local:Loc RESET}"
                             Command="{Binding ResetCroppedImage, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"
                             Content="{local:Loc RESET}" />
-                        <Button x:Name="BtnApply"
+                        <Button
+                            x:Name="BtnApply"
                             local:Policy.PolicyName="ApplyColorChange"
                             AutomationProperties.Name="{local:Loc APPLY}"
                             Command="{Binding ApplyColorChange, RelativeSource={RelativeSource AncestorType=local:ToolBox}}"

@@ -25,7 +25,10 @@ public class Jb2ImageViewer : ImageViewer
 
     public override RelayCommand<object> ViewerNext { get; set; }
 
-    public static bool IsJb2File(string filepath) => string.Equals(Path.GetExtension(filepath), ".jb2", StringComparison.InvariantCultureIgnoreCase);
+    public static bool IsJb2File(string filepath)
+    {
+        return string.Equals(Path.GetExtension(filepath), ".jb2", StringComparison.InvariantCultureIgnoreCase);
+    }
 
     protected override async Task LoadImageAsync(string filepath, ImageViewer imageViewer)
     {

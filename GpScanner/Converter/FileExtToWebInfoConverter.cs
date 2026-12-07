@@ -11,9 +11,15 @@ namespace GpScanner.Converter;
 
 public sealed class FileExtToWebInfoConverter : IValueConverter
 {
-    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value is string extension ? GetData(extension) : null;
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return value is string extension ? GetData(extension) : null;
+    }
 
-    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => throw new NotImplementedException();
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
 
     private string ExtractSection(string html, string startTag, string endTag)
     {
@@ -46,5 +52,8 @@ public sealed class FileExtToWebInfoConverter : IValueConverter
         }
     }
 
-    private string StripHtml(string html) => Regex.Replace(html, "<.*?>", "").Trim();
+    private string StripHtml(string html)
+    {
+        return Regex.Replace(html, "<.*?>", "").Trim();
+    }
 }

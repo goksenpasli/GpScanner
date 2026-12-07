@@ -69,9 +69,9 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
     private static DispatcherTimer flaganimationtimer;
     private static DispatcherTimer timer;
     private readonly string AppName;
-    private readonly string[] drawcontrolimages = [ ".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp" ];
+    private readonly string[] drawcontrolimages = [".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp"];
     private readonly IdleTimeIndexer ıdleTimeIndexer;
-    private readonly string[] sqlitedangerouscommands = [ "truncate", "drop", "alter", "delete" ];
+    private readonly string[] sqlitedangerouscommands = ["truncate", "drop", "alter", "delete"];
     private int cycleIndex;
     private GridLength mainWindowDocumentGuiControlLength = new(1, GridUnitType.Star);
     private GridLength mainWindowGuiControlLength = new(3, GridUnitType.Star);
@@ -101,7 +101,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                         () =>
                         {
                             using AppDbContext context = new();
-                            List<string> fileNames = [ .. context.Data?.AsNoTracking().Select(z => z.FileName) ];
+                            List<string> fileNames = [.. context.Data?.AsNoTracking().Select(z => z.FileName)];
                             ConcurrentBag<Scanner> result = [];
                             _ = Parallel.ForEach(
                                 fileNames,
@@ -121,7 +121,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                             return result.OrderBy(x => x.FileName, new StrCmpLogicalComparer()).ToList();
                         });
 
-                    Dosyalar = [ with(data) ];
+                    Dosyalar = [with(data)];
                     OnPropertyChanged(nameof(AramaMetni));
                     FileLoadProgress = 1;
                 }
@@ -187,7 +187,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                     ICollectionView view = MainWindow.cvs.View;
                     if (view is not null)
                     {
-                        HashSet<Scanner> lookupHash = [ .. filtered ];
+                        HashSet<Scanner> lookupHash = [.. filtered];
                         view.Filter = o => o is Scanner s && lookupHash.Contains(s);
                     }
                     fileContentMatches = null;
@@ -215,7 +215,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                     await Task.Run(
                         async () =>
                         {
-                            List<string> pdffilelist = [ .. Dosyalar.Where(z => z.Seçili && string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)).Select(z => z.FileName) ];
+                            List<string> pdffilelist = [.. Dosyalar.Where(z => z.Seçili && string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)).Select(z => z.FileName)];
                             string savefilename = PdfGeneration.GetPdfScanPath();
                             pdffilelist.ToArray().MergePdf().Save(savefilename);
                             FileInfo fi = new(savefilename);
@@ -233,7 +233,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                         await Task.Run(
                             () =>
                             {
-                                List<string> pdffilelist = [ .. Dosyalar.Where(z => z.Seçili && string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)).Select(z => z.FileName) ];
+                                List<string> pdffilelist = [.. Dosyalar.Where(z => z.Seçili && string.Equals(Path.GetExtension(z.FileName), ".pdf", StringComparison.OrdinalIgnoreCase)).Select(z => z.FileName)];
                                 pdffilelist.ToArray().MergePdf().Save(saveFileDialog.FileName);
                             });
                     }
@@ -258,7 +258,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                     return;
                 }
                 zipfilecancellationToken = new CancellationTokenSource();
-                List<string> filelist = [ .. Dosyalar.Where(z => File.Exists(z.FileName) && z.Seçili).Select(z => z.FileName) ];
+                List<string> filelist = [.. Dosyalar.Where(z => File.Exists(z.FileName) && z.Seçili).Select(z => z.FileName)];
                 ScannerService.GetScanner().ProgressState = TaskbarItemProgressState.Normal;
                 await SimpleArchiveViewer.ZipCompress(filelist, saveFileDialog.FileName, new Progress<double>(progress => ZipProgress = ScannerService.GetScanner().PdfSaveProgressValue = progress), zipfilecancellationToken, UseLzma);
             },
@@ -873,7 +873,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                     BatchDialogOpen = true;
                     Filesavetask = Task.WhenAll(Tasks);
                     await Filesavetask;
-                    BatchFolderProcessedFileList = OrderBatchFiles([ .. tempResults ]);
+                    BatchFolderProcessedFileList = OrderBatchFiles([.. tempResults]);
                     scanner.PdfSaveProgressValue = 0;
                     BatchTxtOcrs?.Clear();
                 }
@@ -890,7 +890,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         BatchMergeSelectedFiles = new RelayCommand<object>(
             async parameter =>
             {
-                string[] files = [ .. BatchFolderProcessedFileList.Where(z => z.Checked).Select(z => z.Name) ];
+                string[] files = [.. BatchFolderProcessedFileList.Where(z => z.Checked).Select(z => z.Name)];
                 if (files.All(z => File.Exists(z)))
                 {
                     await files.SavePdfFilesAsync();
@@ -1060,7 +1060,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                 {
                     return;
                 }
-                List<Scanner> listboxFiles = [ .. MainWindow.cvs.View.OfType<Scanner>() ];
+                List<Scanner> listboxFiles = [.. MainWindow.cvs.View.OfType<Scanner>()];
                 Scanner currentFile = listboxFiles.Where(z => z.Seçili).ElementAtOrDefault(cycleIndex);
                 if (currentFile is null)
                 {
@@ -1220,7 +1220,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                 SaveFileDialog saveFileDialog = new() { Filter = "Zip Dosyası(*.zip)|*.zip", FileName = "Error.zip" };
                 if (saveFileDialog.ShowDialog() == true)
                 {
-                    await SimpleArchiveViewer.ZipCompress([ ErrorLogPath ], saveFileDialog.FileName, null, null, true);
+                    await SimpleArchiveViewer.ZipCompress([ErrorLogPath], saveFileDialog.FileName, null, null, true);
                 }
             },
             parameter => File.Exists(ErrorLogPath));
@@ -1312,7 +1312,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
             {
                 if (parameter is object[] obj && obj[0] is string filepath && File.Exists(filepath) && obj[1] is TwainCtrl twainCtrl)
                 {
-                    await twainCtrl.AddFiles([ filepath ], twainCtrl.DecodeHeight);
+                    await twainCtrl.AddFiles([filepath], twainCtrl.DecodeHeight);
                 }
             },
             parameter => true);
@@ -1342,7 +1342,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                 SaveFileDialog saveFileDialog = new() { Filter = "Zip Dosyası(*.zip)|*.zip", FileName = $"{monthname} {Translation.GetResStringValue("MERGE")}" };
                 if (saveFileDialog.ShowDialog() == true)
                 {
-                    List<string> zippedfiles = [ .. data.Where(z => z.Count > 0).SelectMany(z => ((ExtendedContributionData)z).Name) ];
+                    List<string> zippedfiles = [.. data.Where(z => z.Count > 0).SelectMany(z => ((ExtendedContributionData)z).Name)];
                     ScannerService.GetScanner().ProgressState = TaskbarItemProgressState.Normal;
                     await SimpleArchiveViewer.ZipCompress(zippedfiles, saveFileDialog.FileName, new Progress<double>(progress => ZipProgress = ScannerService.GetScanner().PdfSaveProgressValue = progress), zipfilecancellationToken);
                 }
@@ -2041,7 +2041,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                 OnPropertyChanged(nameof(HistoryList));
             }
         }
-    } = [ .. Settings.Default?.FileSearchHistory?.OfType<string>() ];
+    } = [.. Settings.Default?.FileSearchHistory?.OfType<string>()];
 
     public ObservableCollection<string> HistorySaveList { get; set; } = [];
 
@@ -2396,7 +2396,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
 
     public RelayCommand<object> RunSqliteVacuumCommand { get; }
 
-    public List<string[]> SampleSqlQueryLists { get; } = [ [ "1", "Select * From Data;" ], [ "2", "Select * From Data Where FileContent='';" ], [ "3", "Select * From Data Where QrData='';" ], ];
+    public List<string[]> SampleSqlQueryLists { get; } = [["1", "Select * From Data;"], ["2", "Select * From Data Where FileContent='';"], ["3", "Select * From Data Where QrData='';"],];
 
     public ICommand SavePatchProfile { get; }
 
@@ -2557,7 +2557,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
 
     public int[] SettingsPagePdfDpiList { get; } = PdfViewer.PdfViewer.DpiList;
 
-    public int[] SettingsPagePictureResizeList { get; } = [ .. Enumerable.Range(5, 100).Where(z => z % 5 == 0) ];
+    public int[] SettingsPagePictureResizeList { get; } = [.. Enumerable.Range(5, 100).Where(z => z % 5 == 0)];
 
     public bool ShowUnindexedFileWarn
     {
@@ -2649,9 +2649,9 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
     }
 
-    bool FontExists(string fontName)
+    private bool FontExists(string fontName)
     {
-        using var fonts = new InstalledFontCollection();
+        using InstalledFontCollection fonts = new();
 
         return fonts.Families.Any(f =>
             string.Equals(f.Name, fontName, StringComparison.OrdinalIgnoreCase));
@@ -2822,7 +2822,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
             return Translation.GetResStringValue("DEFAULTSCANNAME");
         }
 
-        List<string> patchcodes = [ .. Settings.Default.PatchCodes.Cast<string>() ];
+        List<string> patchcodes = [.. Settings.Default.PatchCodes.Cast<string>()];
         string matchingPatchCode = patchcodes?.Find(z => z.Split('|')[0] == qrcodetag);
         return matchingPatchCode?.Split('|')[1] ?? Translation.GetResStringValue("DEFAULTSCANNAME");
     }
@@ -2838,7 +2838,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         ConcurrentBag<Scanner> templist = [];
         try
         {
-            List<string> allfilepaths = [ .. Settings.Default.AdditionalIndexFolders.OfType<string>(), Twainsettings.Settings.Default.AutoFolder, ];
+            List<string> allfilepaths = [.. Settings.Default.AdditionalIndexFolders.OfType<string>(), Twainsettings.Settings.Default.AutoFolder,];
             IProgress<double> progress = new Progress<double>(p => FileLoadProgress = p);
             return await Task.Run(
                 () =>
@@ -2868,7 +2868,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                             }
                         });
 
-                    List<Scanner> sorted = [ .. templist ];
+                    List<Scanner> sorted = [.. templist];
                     sorted.Sort(new ScannerStrCmpLogicalComparer());
 
                     return new ObservableCollection<Scanner>(sorted);
@@ -2880,7 +2880,10 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
     }
 
-    public bool NeedAppUpdate() => Settings.Default.CheckAppUpdate && DateTime.Now > Settings.Default.LastCheckDate.AddDays(Settings.Default.UpdateInterval);
+    public bool NeedAppUpdate()
+    {
+        return Settings.Default.CheckAppUpdate && DateTime.Now > Settings.Default.LastCheckDate.AddDays(Settings.Default.UpdateInterval);
+    }
 
     public void RefreshItems<T>(ObservableCollection<T> collection, Func<T, bool> predicate, Action<T> refreshAction)
     {
@@ -2943,7 +2946,10 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
     }
 
-    internal void NotifyBaşlangıçTarihi() => OnPropertyChanged(nameof(BaşlangıçTarihi));
+    internal void NotifyBaşlangıçTarihi()
+    {
+        OnPropertyChanged(nameof(BaşlangıçTarihi));
+    }
 
     private void AddToSearchListoryList(int historyCount = 15)
     {
@@ -2962,7 +2968,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
         fileSearchHistory.Insert(0, AramaMetni);
         Settings.Default.Save();
-        HistoryList = [ .. Settings.Default.FileSearchHistory.OfType<string>() ];
+        HistoryList = [.. Settings.Default.FileSearchHistory.OfType<string>()];
     }
 
     private void AnimationOnTick(object sender, EventArgs e)
@@ -3029,7 +3035,10 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         return LangFlowDirection;
     }
 
-    private Version CheckFileVersion(string filepath) => File.Exists(filepath) ? new Version(FileVersionInfo.GetVersionInfo(filepath).FileVersion) : null;
+    private Version CheckFileVersion(string filepath)
+    {
+        return File.Exists(filepath) ? new Version(FileVersionInfo.GetVersionInfo(filepath).FileVersion) : null;
+    }
 
     private async void CreateEmptySqliteDatabaseAsync()
     {
@@ -3071,7 +3080,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
     }
 
-    private void CreateFileAssociationCurrentUser(string extension, string fileTypeDescription,string exepath, string iconPath, string iconindex = "0", bool delete = false)
+    private void CreateFileAssociationCurrentUser(string extension, string fileTypeDescription, string exepath, string iconPath, string iconindex = "0", bool delete = false)
     {
         string extensionKeyPath = $@"Software\Classes\{extension}";
         string fileTypeKeyPath = $@"Software\Classes\{fileTypeDescription}";
@@ -3344,7 +3353,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
             }
 
             IOrderedEnumerable<ContributionData> collection = contributiondata.Where(z => z.ContrubutionDate >= first && z.ContrubutionDate <= last).OrderBy(z => z.ContrubutionDate);
-            return[ .. collection ];
+            return [.. collection];
         }
         catch (Exception ex)
         {
@@ -3408,20 +3417,23 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
             _ => Tuple.Create(XmlLanguage.GetLanguage("en-US"), "English")
         };
     }
-    private long GetTotalFileSizeMB(string[] files) => (files?.Aggregate(0L, (accumulator, item) => accumulator += new FileInfo(item).Length) / 1024 / 1024) ?? 0;
+    private long GetTotalFileSizeMB(string[] files)
+    {
+        return (files?.Aggregate(0L, (accumulator, item) => accumulator += new FileInfo(item).Length) / 1024 / 1024) ?? 0;
+    }
 
     private async Task<ObservableCollection<UnindexedData>> GetUnindexedFileData()
     {
         try
         {
 
-            List<string> unindexedfileextensions = [ ".pdf", ".webp", ".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp", ".docx", ".xlsx", ".xls", ".xlsb", ".csv", ".ods", ".odt", ".zip", ".rar", ".7z", ".tar", ".arj", ".gzip", ".j2k", ".jb2", ".jb2zip" ];
+            List<string> unindexedfileextensions = [".pdf", ".webp", ".tiff", ".tif", ".jpg", ".jpe", ".gif", ".jpeg", ".jfif", ".png", ".bmp", ".docx", ".xlsx", ".xls", ".xlsb", ".csv", ".ods", ".odt", ".zip", ".rar", ".7z", ".tar", ".arj", ".gzip", ".j2k", ".jb2", ".jb2zip"];
             HashSet<string> scannerunindexedfiles = (await GetScannerFileData())?.Where(z => unindexedfileextensions.Contains(Path.GetExtension(z?.FileName?.ToLowerInvariant()))).Select(z => z.FileName).ToHashSet();
             using AppDbContext context = new();
             List<string> scannedDatabaseFiles = await context?.Data?.AsNoTracking()?.Select(x => x.FileName).ToListAsync();
             if (scannerunindexedfiles is not null && scannedDatabaseFiles is not null)
             {
-                List<UnindexedData> UnindexedFiles = [ .. scannerunindexedfiles.Except(scannedDatabaseFiles).Select(z => new UnindexedData { FileName = z }) ];
+                List<UnindexedData> UnindexedFiles = [.. scannerunindexedfiles.Except(scannedDatabaseFiles).Select(z => new UnindexedData { FileName = z })];
                 foreach (UnindexedData item in UnindexedFiles)
                 {
                     string fileType = GetFileType(item.FileName, new SHFILEINFO());
@@ -3432,7 +3444,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
                         FilterTypes.Add(checkboxitem);
                     }
                 }
-                return[ .. UnindexedFiles ];
+                return [.. UnindexedFiles];
             }
         }
         catch (Exception)
@@ -3466,7 +3478,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         {
             using AppDbContext context = new();
             List<ReminderData> reminders = await context.ReminderData.AsNoTracking().Where(z => z.Seen).OrderBy(z => z.Tarih).ToListAsync();
-            return[ .. reminders ];
+            return [.. reminders];
         }
         catch (Exception)
         {
@@ -3527,7 +3539,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
             }
             BurnFiles = burnfiles;
             CompressedFiles = compressedfiles;
-            TotalFileSize = GetTotalFileSizeMB([ .. BurnFiles.Where(File.Exists) ]);
+            TotalFileSize = GetTotalFileSizeMB([.. BurnFiles.Where(File.Exists)]);
         }
 
         if (e.PropertyName is "SelectedContributionYear")
@@ -3566,7 +3578,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
 
     private void InitializeBatchFiles(out List<string> files, out int slicecount, out Scanner scanner, out List<Task> Tasks)
     {
-        files = [ .. FastFileSearch.EnumerateFilepaths(BatchFolder).Where(file => BatchSupportedExtensions?.BatchImageFileExtensions.Any(z => z.Checked && z.Name == Path.GetExtension(file).ToLowerInvariant()) == true) ];
+        files = [.. FastFileSearch.EnumerateFilepaths(BatchFolder).Where(file => BatchSupportedExtensions?.BatchImageFileExtensions.Any(z => z.Checked && z.Name == Path.GetExtension(file).ToLowerInvariant()) == true)];
         slicecount = files.Count > Settings.Default.ProcessorCount ? files.Count / Settings.Default.ProcessorCount : 1;
         scanner = ScannerService.GetScanner();
         scanner.ProgressState = TaskbarItemProgressState.Normal;
@@ -3623,7 +3635,10 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         }
     }
 
-    private ObservableCollection<TessFiles> OrderBatchFiles(ObservableCollection<TessFiles> batchFolderProcessedFileList) => [ .. batchFolderProcessedFileList.OrderBy(z => z.Name, new StrCmpLogicalComparer()) ];
+    private ObservableCollection<TessFiles> OrderBatchFiles(ObservableCollection<TessFiles> batchFolderProcessedFileList)
+    {
+        return [.. batchFolderProcessedFileList.OrderBy(z => z.Name, new StrCmpLogicalComparer())];
+    }
 
     private async Task<string> ProcessFileAsync(string unIndexedFile, CancellationToken cancellationToken = default)
     {
@@ -3762,7 +3777,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
 
     private void RegisterSimplePdfFileWatcher()
     {
-        List<string> folders = [ .. Settings.Default.AdditionalIndexFolders.OfType<string>(), Twainsettings.Settings.Default.AutoFolder, ];
+        List<string> folders = [.. Settings.Default.AdditionalIndexFolders.OfType<string>(), Twainsettings.Settings.Default.AutoFolder,];
         MultiFolderWatcher.Watch(this, folders);
     }
 
@@ -3772,7 +3787,7 @@ public class GpScannerViewModel : InpcBase, IDataErrorInfo
         {
             using AppDbContext context = new();
             List<ReminderData> reminders = await context.ReminderData.AsNoTracking().Where(z => z.Tarih >= DateTime.Today && !z.Seen).OrderBy(z => z.Tarih).ToListAsync();
-            return[ .. reminders ];
+            return [.. reminders];
         }
         catch (Exception)
         {

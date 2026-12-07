@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="GpScanner.TesseractView"
+﻿<UserControl
+    x:Class="GpScanner.TesseractView"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ComponentModel="clr-namespace:System.ComponentModel;assembly=WindowsBase"
@@ -19,9 +20,7 @@
     <UserControl.Resources>
         <Extension:ReverseBooleanConverter x:Key="ReverseBooleanConverter" />
         <Converter:TesseractDataFilesContentLengthConverter x:Key="TesseractDataFilesContentLengthConverter" />
-        <TwainConverter:NumberRangeToColorConverter x:Key="ListBoxNumberRangeToColorConverter"
-            MaxNumber="6"
-            MinNumber="1" />
+        <TwainConverter:NumberRangeToColorConverter x:Key="ListBoxNumberRangeToColorConverter" MaxNumber="6" MinNumber="1" />
         <CollectionViewSource x:Key="Files" Source="{Binding OcrDatas}">
             <CollectionViewSource.SortDescriptions>
                 <ComponentModel:SortDescription PropertyName="OcrLangName" />
@@ -30,7 +29,8 @@
     </UserControl.Resources>
     <GroupBox>
         <GroupBox.Header>
-            <Extension:ButtonedTextBox VerticalContentAlignment="Center"
+            <Extension:ButtonedTextBox
+                VerticalContentAlignment="Center"
                 CancelCommand="{Binding ResetTesseractFilter}"
                 Command="{Binding DataContext.ExploreFile, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
                 CommandParameter="{Binding Tessdatafolder}"
@@ -46,22 +46,22 @@
             </Grid.RowDefinitions>
             <GroupBox>
                 <AdornerDecorator>
-                    <ItemsControl d:ItemsSource="{d:SampleData ItemCount=5}"
+                    <ItemsControl
+                        d:ItemsSource="{d:SampleData ItemCount=5}"
                         IsEnabled="{Binding IsFolderWritable, ValidatesOnDataErrors=True}"
                         ItemsSource="{Binding Mode=OneWay, Source={StaticResource Files}}"
                         Validation.ErrorTemplate="{StaticResource ValidationErrorTemplate}">
                         <ItemsControl.Template>
                             <ControlTemplate>
-                                <ScrollViewer Padding="{TemplateBinding Padding}"
-                                    CanContentScroll="True"
-                                    VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer Padding="{TemplateBinding Padding}" CanContentScroll="True" VerticalScrollBarVisibility="Auto">
                                     <ItemsPresenter />
                                 </ScrollViewer>
                             </ControlTemplate>
                         </ItemsControl.Template>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Button HorizontalContentAlignment="Stretch"
+                                <Button
+                                    HorizontalContentAlignment="Stretch"
                                     twainctrl:Policy.PolicyName="TesseractDownload"
                                     Command="{Binding DataContext.TesseractDownload, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
                                     CommandParameter="{Binding Mode=OneWay}"
@@ -79,13 +79,15 @@
                                                 </MultiBinding>
                                             </Image.Source>
                                         </Image>
-                                        <ProgressBar Grid.Column="1"
+                                        <ProgressBar
+                                            Grid.Column="1"
                                             Background="{x:Null}"
                                             Maximum="100"
                                             Minimum="0"
                                             Value="{Binding ProgressValue}" />
                                         <TextBlock Grid.Column="1" Text="{Binding OcrLangName}" />
-                                        <TextBlock Grid.Column="1"
+                                        <TextBlock
+                                            Grid.Column="1"
                                             HorizontalAlignment="Right"
                                             d:Text="0 MB"
                                             Tag="{Binding OcrName, Converter={StaticResource TesseractDataFilesContentLengthConverter}}"
@@ -103,7 +105,8 @@
                     </ItemsControl>
                 </AdornerDecorator>
             </GroupBox>
-            <Extension:FadedToolTipControl d:IsHidden="True"
+            <Extension:FadedToolTipControl
+                d:IsHidden="True"
                 Background="{StaticResource BorderBackground}"
                 BorderBrush="{StaticResource GroupBoxBackGround}"
                 PopupParent="{Binding ElementName=LbTessFiles}"
@@ -138,7 +141,8 @@
             </Extension:FadedToolTipControl>
             <GroupBox Grid.Row="1">
                 <AdornerDecorator>
-                    <ListBox x:Name="LbTessFiles"
+                    <ListBox
+                        x:Name="LbTessFiles"
                         d:ItemsSource="{d:SampleData ItemCount=5}"
                         twainctrl:Policy.PolicyName="DefaultTtsLang"
                         Background="{StaticResource BorderBackground}"
@@ -153,18 +157,15 @@
                                     <Setter.Value>
                                         <ControlTemplate>
                                             <CheckBox VerticalContentAlignment="Center" IsChecked="{Binding Checked}">
-                                                <TextBlock VerticalAlignment="Center" FontWeight="Bold"><Run d:Text="DisplayName"
+                                                <TextBlock VerticalAlignment="Center" FontWeight="Bold"><Run d:Text="DisplayName" BaselineAlignment="Center" Text="{Binding DisplayName, Mode=OneWay}" /><Hyperlink
                                                         BaselineAlignment="Center"
-                                                        Text="{Binding DisplayName, Mode=OneWay}" /><Hyperlink BaselineAlignment="Center"
                                                         Command="{Binding DataContext.TesseractRemove, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
                                                         CommandParameter="{Binding Mode=OneWay}"
                                                         FontFamily="Segoe UI Black"
                                                         IsEnabled="{Binding DataContext.IsFolderWritable, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, ValidatesOnDataErrors=True}"
                                                         TextDecorations="None">
                                                         <InlineUIContainer>
-                                                            <Image Width="16"
-                                                                Height="16"
-                                                                Source="/TwainControl;component/Icons/delete.png" />
+                                                            <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                                                         </InlineUIContainer>
                                                     </Hyperlink></TextBlock>
                                             </CheckBox>

@@ -1,18 +1,15 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ice="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
     xmlns:local="clr-namespace:Extensions">
     <local:StringToColorHexCodeConverter x:Key="StringToColorHexCodeConverter" />
     <DataTemplate x:Key="ColorItemTemplate">
-        <Rectangle Width="16"
-            Height="16"
-            Fill="{Binding Name}">
+        <Rectangle Width="16" Height="16" Fill="{Binding Name}">
             <Rectangle.ToolTip>
                 <TextBlock>
                     <Run Text="{Binding Name, Mode=OneWay}" /><LineBreak />
-                    <Run FontWeight="Bold"
-                        Foreground="Red"
-                        Text="{Binding Name, Mode=OneWay, Converter={StaticResource StringToColorHexCodeConverter}}" />
+                    <Run FontWeight="Bold" Foreground="Red" Text="{Binding Name, Mode=OneWay, Converter={StaticResource StringToColorHexCodeConverter}}" />
                 </TextBlock>
             </Rectangle.ToolTip>
         </Rectangle>
@@ -21,7 +18,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:ColorPicker">
-                    <Grid Background="{DynamicResource BorderBackground}"
+                    <Grid
+                        Background="{DynamicResource BorderBackground}"
                         IsEnabled="{TemplateBinding IsEnabled}"
                         SnapsToDevicePixels="True"
                         UseLayoutRounding="True">
@@ -35,7 +33,8 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <ListBox Grid.RowSpan="3"
+                        <ListBox
+                            Grid.RowSpan="3"
                             Grid.Column="1"
                             ItemTemplate="{StaticResource ColorItemTemplate}"
                             ItemsSource="{Binding ListBoxColors, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
@@ -53,9 +52,7 @@
                                 </Style>
                             </ListBox.ItemContainerStyle>
                         </ListBox>
-                        <Rectangle Name="RgbGrid"
-                            Grid.Row="0"
-                            Grid.Column="0">
+                        <Rectangle Name="RgbGrid" Grid.Row="0" Grid.Column="0">
                             <Rectangle.Fill>
                                 <LinearGradientBrush ice:Freeze="true" StartPoint="0.0,0" EndPoint="1,0">
                                     <GradientStop Color="Black" />
@@ -64,12 +61,14 @@
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
-                        <Rectangle Name="SpectrumGrid"
+                        <Rectangle
+                            Name="SpectrumGrid"
                             Grid.Row="1"
                             Grid.Column="0"
                             Fill="{Binding SpectrumGridBackground, RelativeSource={RelativeSource TemplatedParent}}"
                             Opacity="1" />
-                        <local:ButtonedTextBox Grid.Row="2"
+                        <local:ButtonedTextBox
+                            Grid.Row="2"
                             Grid.Column="0"
                             IsReadOnly="True"
                             OpenButtonVisibility="Collapsed"
@@ -78,7 +77,8 @@
                             Text="{Binding HexCode, RelativeSource={RelativeSource TemplatedParent}}"
                             TextBlock.Foreground="{Binding HexCode, RelativeSource={RelativeSource TemplatedParent}}"
                             Visibility="{Binding HexCodeVisibility, RelativeSource={RelativeSource TemplatedParent}}" />
-                        <Slider Grid.Row="3"
+                        <Slider
+                            Grid.Row="3"
                             Grid.ColumnSpan="2"
                             Maximum="255"
                             Minimum="0"

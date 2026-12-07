@@ -12,9 +12,15 @@ namespace TwainControl
     {
         private static readonly HttpClient client = new() { Timeout = TimeSpan.FromMinutes(5) };
 
-        public static async Task<XDocument> GetScannerCapabilitiesAsync(string eSCLUri) => await GetScannerDataAsync(eSCLUri, "ScannerCapabilities").ConfigureAwait(false);
+        public static async Task<XDocument> GetScannerCapabilitiesAsync(string eSCLUri)
+        {
+            return await GetScannerDataAsync(eSCLUri, "ScannerCapabilities").ConfigureAwait(false);
+        }
 
-        public static async Task<XDocument> GetScannerStatusAsync(string eSCLUri) => await GetScannerDataAsync(eSCLUri, "ScannerStatus").ConfigureAwait(false);
+        public static async Task<XDocument> GetScannerStatusAsync(string eSCLUri)
+        {
+            return await GetScannerDataAsync(eSCLUri, "ScannerStatus").ConfigureAwait(false);
+        }
 
         public static async Task<BitmapImage> ScanDocumentAsync(string eSCLUri,
                                                                 int dpi,

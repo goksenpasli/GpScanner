@@ -7,9 +7,15 @@ public static class ControlExtensions
 {
     public static readonly DependencyProperty FlipHorizontallyProperty = DependencyProperty.RegisterAttached("FlipHorizontally", typeof(FlowDirection), typeof(ControlExtensions), new PropertyMetadata(FlowDirection.LeftToRight, OnFlipHorizontallyChanged));
 
-    public static FlowDirection GetFlipHorizontally(this DependencyObject obj) => (FlowDirection)obj.GetValue(FlipHorizontallyProperty);
+    public static FlowDirection GetFlipHorizontally(this DependencyObject obj)
+    {
+        return (FlowDirection)obj.GetValue(FlipHorizontallyProperty);
+    }
 
-    public static void SetFlipHorizontally(this DependencyObject obj, FlowDirection value) => obj.SetValue(FlipHorizontallyProperty, value);
+    public static void SetFlipHorizontally(this DependencyObject obj, FlowDirection value)
+    {
+        obj.SetValue(FlipHorizontallyProperty, value);
+    }
 
     private static void OnFlipHorizontallyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

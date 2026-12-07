@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.PdfImportViewerControl"
+﻿<UserControl
+    x:Class="TwainControl.PdfImportViewerControl"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -43,7 +44,8 @@
                 <Setter Property="Template" Value="{StaticResource ComboBoxStyle}" />
             </Style>
             <Style BasedOn="{StaticResource NumericUpDownStyle}" TargetType="Extensions:NumericUpDown" />
-            <Image x:Key="PdfImage"
+            <Image
+                x:Key="PdfImage"
                 Width="16"
                 Height="16"
                 x:Shared="false"
@@ -56,21 +58,19 @@
             <RowDefinition />
         </Grid.RowDefinitions>
         <WrapPanel Orientation="Horizontal">
-            <Menu Background="{x:Null}"
-                IsEnabled="{Binding PdfToolBarControlIsEnabled}"
-                IsMainMenu="False">
+            <Menu Background="{x:Null}" IsEnabled="{Binding PdfToolBarControlIsEnabled}" IsMainMenu="False">
                 <MenuItem>
-                    <MenuItem Name="Clear"
+                    <MenuItem
+                        Name="Clear"
                         AutomationProperties.Name="{local:Loc CLEARLIST}"
                         Command="{Binding ClearPdfHistory, Mode=OneWay}"
                         Header="{local:Loc CLEARLIST}">
                         <MenuItem.Icon>
-                            <Image Width="16"
-                                Height="16"
-                                Source="/TwainControl;component/Icons/delete.png" />
+                            <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem AutomationProperties.Name="{local:Loc CLOSEFILE}"
+                    <MenuItem
+                        AutomationProperties.Name="{local:Loc CLOSEFILE}"
                         Command="{Binding ClosePdfFile, Mode=OneWay}"
                         CommandParameter="{Binding Source={x:Reference PdfViewer}}"
                         Header="{local:Loc CLOSEFILE}">
@@ -86,19 +86,16 @@
                         </MenuItem.Icon>
                     </MenuItem>
                     <Separator />
-                    <MenuItem AutomationProperties.Name="{local:Loc DOCUMENT}"
-                        IsEnabled="{Binding ElementName=Clear, Path=IsEnabled}"
-                        ItemsSource="{Binding PdfLoadHistory, Mode=OneWay, Source={x:Static properties:Settings.Default}}">
+                    <MenuItem AutomationProperties.Name="{local:Loc DOCUMENT}" IsEnabled="{Binding ElementName=Clear, Path=IsEnabled}" ItemsSource="{Binding PdfLoadHistory, Mode=OneWay, Source={x:Static properties:Settings.Default}}">
                         <MenuItem.Header>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc DOCUMENT}" />
-                                <Extensions:NumericUpDown IsReadOnly="True"
+                                <Extensions:NumericUpDown
+                                    IsReadOnly="True"
                                     Maximum="100"
                                     Minimum="1"
                                     Value="{Binding PdfLoadHistoryCount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}" />
-                                <TextBlock VerticalAlignment="Center"
-                                    AutomationProperties.Name="{local:Loc FILE}"
-                                    Text="{local:Loc FILE}" />
+                                <TextBlock VerticalAlignment="Center" AutomationProperties.Name="{local:Loc FILE}" Text="{local:Loc FILE}" />
                             </StackPanel>
                         </MenuItem.Header>
                         <MenuItem.Icon>
@@ -114,10 +111,9 @@
                         <MenuItem.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Margin="2" Orientation="Horizontal">
-                                    <TextBlock VerticalAlignment="Center"
-                                        Tag="{Binding Mode=OneWay, Converter={StaticResource PdfPageCountConverter}}"
-                                        Text="{Binding Tag.Result, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}" />
-                                    <Pdfviewer:PdfShadowedImage x:Name="PdfImg"
+                                    <TextBlock VerticalAlignment="Center" Tag="{Binding Mode=OneWay, Converter={StaticResource PdfPageCountConverter}}" Text="{Binding Tag.Result, IsAsync=True, RelativeSource={RelativeSource Mode=Self}}" />
+                                    <Pdfviewer:PdfShadowedImage
+                                        x:Name="PdfImg"
                                         Width="128"
                                         Height="128"
                                         Source="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Tag.Result, IsAsync=True}">
@@ -129,13 +125,12 @@
                                                         <System:Int32>1</System:Int32>
                                                     </Binding.Source>
                                                 </Binding>
-                                                <Binding ElementName="PdfViewer"
-                                                    Mode="OneWay"
-                                                    Path="PdfFilePath" />
+                                                <Binding ElementName="PdfViewer" Mode="OneWay" Path="PdfFilePath" />
                                             </MultiBinding>
                                         </Image.Tag>
                                     </Pdfviewer:PdfShadowedImage>
-                                    <Extensions:FileBreadCrumbControl VerticalAlignment="Center"
+                                    <Extensions:FileBreadCrumbControl
+                                        VerticalAlignment="Center"
                                         Background="{x:Null}"
                                         FilePath="{Binding Mode=OneWay}"
                                         InternalBackground="{DynamicResource BorderBackground}"
@@ -143,22 +138,20 @@
                                         Orientation="Vertical"
                                         ShowFileName="Visible" />
                                     <TextBlock>
-                                        <Hyperlink Command="{Binding DataContext.PdfViewerFullScreen, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
+                                        <Hyperlink
+                                            Command="{Binding DataContext.PdfViewerFullScreen, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
                                             CommandParameter="{Binding Mode=OneWay}"
                                             IsEnabled="{Binding ElementName=PdfImg, Path=Source, Mode=OneWay, Converter={StaticResource NullableToBooleanConverter}}"
                                             TextDecorations="None">
-                                            <Run FontFamily="Wingdings 2"
+                                            <Run
+                                                FontFamily="Wingdings 2"
                                                 FontSize="17"
                                                 FontWeight="Bold"
                                                 Text="4" />
                                         </Hyperlink>
-                                        <Hyperlink Command="{Binding RemovePdfHistoryFile, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
-                                            CommandParameter="{Binding Mode=OneWay}"
-                                            TextDecorations="None">
+                                        <Hyperlink Command="{Binding RemovePdfHistoryFile, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" CommandParameter="{Binding Mode=OneWay}" TextDecorations="None">
                                             <InlineUIContainer BaselineAlignment="Center">
-                                                <Image Width="16"
-                                                    Height="16"
-                                                    Source="/TwainControl;component/Icons/delete.png" />
+                                                <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                                             </InlineUIContainer>
                                         </Hyperlink>
                                     </TextBlock>
@@ -186,12 +179,14 @@
                 </MenuItem>
             </Menu>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Button local:Policy.PolicyName="AddAllFileToControlPanel"
+            <Button
+                local:Policy.PolicyName="AddAllFileToControlPanel"
                 BorderBrush="Cyan"
                 Command="{Binding AddAllFileToControlPanel}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}">
                 <Button.Content>
-                    <TextBlock Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection}"
+                    <TextBlock
+                        Extensions:ControlExtensions.FlipHorizontally="{Binding FlowDirection}"
                         FontFamily="Wingdings"
                         FontSize="16"
                         Text="ç" />
@@ -199,16 +194,16 @@
             </Button>
             <Extensions:ContentToggleButton IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, ElementName=PdfViewer}">
                 <Extensions:ContentToggleButton.OverContent>
-                    <Border Background="{DynamicResource BorderBackground}"
-                        BorderBrush="{DynamicResource GroupBoxBackGround}"
-                        BorderThickness="1">
+                    <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                         <StackPanel Orientation="Horizontal">
-                            <Extensions:NumericUpDown Interval="1"
+                            <Extensions:NumericUpDown
+                                Interval="1"
                                 IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, Source={x:Reference PdfViewer}}"
                                 Maximum="{Binding Source={x:Reference PdfViewer}, Path=ToplamSayfa}"
                                 Minimum="1"
                                 Value="{Binding SayfaBaşlangıç, UpdateSourceTrigger=PropertyChanged}" />
-                            <Extensions:NumericUpDown Interval="1"
+                            <Extensions:NumericUpDown
+                                Interval="1"
                                 IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, Source={x:Reference PdfViewer}}"
                                 Maximum="{Binding Source={x:Reference PdfViewer}, Path=ToplamSayfa}"
                                 Minimum="1"
@@ -217,9 +212,7 @@
                     </Border>
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
-            <Extensions:ContentToggleButton IsEnabled="{Binding PdfToolBarControlIsEnabled}"
-                StaysOpen="True"
-                TopMost="False">
+            <Extensions:ContentToggleButton IsEnabled="{Binding PdfToolBarControlIsEnabled}" StaysOpen="True" TopMost="False">
                 <Grid>
                     <Image Width="16" Height="16">
                         <Image.Source>
@@ -229,14 +222,16 @@
                             </MultiBinding>
                         </Image.Source>
                     </Image>
-                    <Image Width="12"
+                    <Image
+                        Width="12"
                         Height="12"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Bottom"
                         Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.pdf}" />
                 </Grid>
                 <Extensions:ContentToggleButton.OverContent>
-                    <Extensions:ResizablePanel Width="720"
+                    <Extensions:ResizablePanel
+                        Width="720"
                         Height="480"
                         MinWidth="360"
                         MinHeight="200">
@@ -246,7 +241,8 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ListBox ItemsSource="{Binding Scanner.MergePdfFiles}"
+                            <ListBox
+                                ItemsSource="{Binding Scanner.MergePdfFiles}"
                                 VirtualizingPanel.CacheLengthUnit="Pixel"
                                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                                 VirtualizingPanel.ScrollUnit="Pixel"
@@ -258,16 +254,16 @@
                                                 <ControlTemplate>
                                                     <StackPanel>
                                                         <TextBlock>
-                                                            <Run d:Text="DOCUMENT"
-                                                                AutomationProperties.Name="{local:Loc DOCUMENT}"
-                                                                Text="{local:Loc DOCUMENT}" />
+                                                            <Run d:Text="DOCUMENT" AutomationProperties.Name="{local:Loc DOCUMENT}" Text="{local:Loc DOCUMENT}" />
                                                             <Run Text="{Binding PageNumber, Mode=OneTime}" />
                                                         </TextBlock>
-                                                        <Extensions:NumericUpDown BorderBrush="{Binding BorderBrush}"
+                                                        <Extensions:NumericUpDown
+                                                            BorderBrush="{Binding BorderBrush}"
                                                             Maximum="{Binding Items.Count, Mode=OneWay, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             Minimum="1"
                                                             Value="{Binding PageNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                                        <ContentPresenter d:ContentTemplateSelector="{StaticResource PdfEypViewerSelector}"
+                                                        <ContentPresenter
+                                                            d:ContentTemplateSelector="{StaticResource PdfEypViewerSelector}"
                                                             d:Height="315"
                                                             d:Width="315"
                                                             Content="{Binding Mode=OneWay, Path=FileName}"
@@ -280,9 +276,7 @@
                                 </ListBox.ItemContainerStyle>
                                 <ListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False"
-                                            ItemSize="230,330"
-                                            SpacingMode="None" />
+                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False" ItemSize="230,330" SpacingMode="None" />
                                     </ItemsPanelTemplate>
                                 </ListBox.ItemsPanel>
                                 <ListBox.ItemTemplate>
@@ -295,7 +289,8 @@
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
-                            <CheckBox Grid.Row="1"
+                            <CheckBox
+                                Grid.Row="1"
                                 AutomationProperties.Name="{local:Loc ADDFIRST}"
                                 Content="{local:Loc ADDFIRST}"
                                 IsChecked="{Binding MergePdfFileToFirst}"
@@ -303,15 +298,11 @@
                             <UniformGrid Grid.Row="2" Columns="3">
                                 <Button AutomationProperties.Name="{local:Loc FILE}" Command="{Binding MergePdfListAddFile}">
                                     <StackPanel Orientation="Horizontal">
-                                        <Image Width="32"
-                                            Height="32"
-                                            Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.pdf}" />
+                                        <Image Width="32" Height="32" Source="{Binding Converter={StaticResource FilePathToIconConverter}, Source=.pdf}" />
                                         <TextBlock VerticalAlignment="Center" Text="{local:Loc FILE}" />
                                     </StackPanel>
                                 </Button>
-                                <Button x:Name="MergePdf"
-                                    AutomationProperties.Name="{local:Loc MERGEPDF}"
-                                    Command="{Binding MergePdfListToCurrentFile}">
+                                <Button x:Name="MergePdf" AutomationProperties.Name="{local:Loc MERGEPDF}" Command="{Binding MergePdfListToCurrentFile}">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -325,9 +316,7 @@
                                                 </MultiBinding>
                                             </Image.Source>
                                         </Image>
-                                        <TextBlock Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            TextWrapping="Wrap">
+                                        <TextBlock Grid.Column="1" VerticalAlignment="Center" TextWrapping="Wrap">
                                             <Run AutomationProperties.Name="{local:Loc FILE}" Text="{local:Loc FILE}" />
                                             <Run Text="{local:Loc MERGEPDF}" />
                                         </TextBlock>
@@ -351,13 +340,15 @@
                     </Extensions:ResizablePanel>
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
-            <Extensions:ContentToggleButton Command="{Binding LoadPdfExtractFile}"
+            <Extensions:ContentToggleButton
+                Command="{Binding LoadPdfExtractFile}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}"
                 StaysOpen="True"
                 TopMost="False">
                 <Canvas Width="16" Height="16">
-                    <Image Canvas.Left="2"
+                    <Image
+                        Canvas.Left="2"
                         Canvas.Top="-2"
                         Width="16"
                         Height="16">
@@ -368,7 +359,8 @@
                             </MultiBinding>
                         </Image.Source>
                     </Image>
-                    <Image Canvas.Left="-2"
+                    <Image
+                        Canvas.Left="-2"
                         Canvas.Top="2"
                         Width="16"
                         Height="16">
@@ -381,7 +373,8 @@
                     </Image>
                 </Canvas>
                 <Extensions:ContentToggleButton.OverContent>
-                    <Extensions:ResizablePanel Width="500"
+                    <Extensions:ResizablePanel
+                        Width="500"
                         Height="300"
                         MinWidth="500"
                         MinHeight="300">
@@ -390,7 +383,8 @@
                                 <RowDefinition />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ListBox ItemsSource="{Binding PdfPages}"
+                            <ListBox
+                                ItemsSource="{Binding PdfPages}"
                                 SelectionMode="Extended"
                                 Tag="{Binding Source={x:Reference PdfViewer}}"
                                 VirtualizingPanel.CacheLengthUnit="Pixel"
@@ -399,12 +393,11 @@
                                 VirtualizingPanel.VirtualizationMode="Standard">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <CheckBox VerticalContentAlignment="Center"
-                                            BorderThickness="1"
-                                            IsChecked="{Binding Selected}">
+                                        <CheckBox VerticalContentAlignment="Center" BorderThickness="1" IsChecked="{Binding Selected}">
                                             <CheckBox.Content>
                                                 <StackPanel>
-                                                    <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc PAGENUMBER}"
+                                                    <Extensions:NumericUpDown
+                                                        AutomationProperties.Name="{local:Loc PAGENUMBER}"
                                                         BorderBrush="{Binding BorderBrush}"
                                                         Maximum="{Binding Items.Count, Mode=OneWay, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                         Minimum="1"
@@ -413,7 +406,8 @@
                                                         <Run d:Text="PAGENUMBER" Text="{local:Loc PAGENUMBER}" />
                                                         <Run Text="{Binding PageNumber, Mode=OneTime}" />
                                                         <LineBreak />
-                                                        <Hyperlink local:Policy.PolicyName="CopyPdfBitmapFile"
+                                                        <Hyperlink
+                                                            local:Policy.PolicyName="CopyPdfBitmapFile"
                                                             Command="{Binding Tag.CopyPdfBitmapFile, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             CommandParameter="{Binding PageNumber, Mode=OneWay}"
                                                             TextDecorations="None">
@@ -427,7 +421,8 @@
                                                                     </Image.Source>
                                                                 </Image>
                                                             </InlineUIContainer>
-                                                        </Hyperlink><Hyperlink local:Policy.PolicyName="FlipPdfPage"
+                                                        </Hyperlink><Hyperlink
+                                                            local:Policy.PolicyName="FlipPdfPage"
                                                             BaselineAlignment="Center"
                                                             Command="{Binding Tag.FlipPdfPage, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             CommandParameter="{Binding PageNumber, Mode=OneWay}"
@@ -442,27 +437,26 @@
                                                                     </Image.Source>
                                                                 </Image>
                                                             </InlineUIContainer>
-                                                        </Hyperlink><Hyperlink local:Policy.PolicyName="RotateSelectedPage"
+                                                        </Hyperlink><Hyperlink
+                                                            local:Policy.PolicyName="RotateSelectedPage"
                                                             BaselineAlignment="Center"
                                                             Command="{Binding Tag.RotateSelectedPage, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             CommandParameter="{Binding PageNumber, Mode=OneWay}"
                                                             TextDecorations="None">
                                                             <InlineUIContainer BaselineAlignment="Center">
-                                                                <Image Width="16"
-                                                                    Height="16"
-                                                                    Source="/TwainControl;component/Icons/rotate.png" />
+                                                                <Image Width="16" Height="16" Source="/TwainControl;component/Icons/rotate.png" />
                                                             </InlineUIContainer>
-                                                        </Hyperlink><Hyperlink local:Policy.PolicyName="InvertSelectedPage"
+                                                        </Hyperlink><Hyperlink
+                                                            local:Policy.PolicyName="InvertSelectedPage"
                                                             BaselineAlignment="Center"
                                                             Command="{Binding Tag.InvertSelectedPage, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                             CommandParameter="{Binding PageNumber, Mode=OneWay}"
                                                             TextDecorations="None">
-                                                            <Run FontFamily="Wingdings"
-                                                                FontSize="18"
-                                                                Text="[" />
+                                                            <Run FontFamily="Wingdings" FontSize="18" Text="[" />
                                                         </Hyperlink>
                                                     </TextBlock>
-                                                    <Pdfviewer:ShadowedImage Width="96"
+                                                    <Pdfviewer:ShadowedImage
+                                                        Width="96"
                                                         Height="96"
                                                         HorizontalAlignment="Center"
                                                         ShowShadow="True"
@@ -481,63 +475,45 @@
                                 </ListBox.ItemTemplate>
                                 <ListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False"
-                                            ItemSize="140,170"
-                                            StretchItems="False" />
+                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False" ItemSize="140,170" StretchItems="False" />
                                     </ItemsPanelTemplate>
                                 </ListBox.ItemsPanel>
                             </ListBox>
-                            <UniformGrid Grid.Row="1"
-                                Columns="3"
-                                Rows="2">
+                            <UniformGrid Grid.Row="1" Columns="3" Rows="2">
                                 <Extensions:ContentToggleButton>
-                                    <Image Width="24"
-                                        Height="24"
-                                        Source="/TwainControl;component/Icons/selectall.png" />
+                                    <Image Width="24" Height="24" Source="/TwainControl;component/Icons/selectall.png" />
                                     <Extensions:ContentToggleButton.OverContent>
                                         <UniformGrid Width="{Binding Path=ActualWidth, Source={x:Reference BtnMarkReverse}}" Rows="3">
                                             <Button AutomationProperties.Name="{local:Loc ALL}" Command="{Binding PdfImportViewerTümünüİşaretle}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Image Width="24"
-                                                        Height="24"
-                                                        Source="/TwainControl;component/Icons/selectall.png" />
+                                                    <Image Width="24" Height="24" Source="/TwainControl;component/Icons/selectall.png" />
                                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc ALL}" />
                                                 </StackPanel>
                                             </Button>
                                             <Button AutomationProperties.Name="{local:Loc ODD}" Command="{Binding PdfImportViewerTekİşaretle}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Image Width="24"
-                                                        Height="24"
-                                                        Source="/TwainControl;component/Icons/selectall.png" />
+                                                    <Image Width="24" Height="24" Source="/TwainControl;component/Icons/selectall.png" />
                                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc ODD}" />
                                                 </StackPanel>
                                             </Button>
                                             <Button AutomationProperties.Name="{local:Loc EVEN}" Command="{Binding PdfImportViewerÇiftİşaretle}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <Image Width="24"
-                                                        Height="24"
-                                                        Source="/TwainControl;component/Icons/selectall.png" />
+                                                    <Image Width="24" Height="24" Source="/TwainControl;component/Icons/selectall.png" />
                                                     <TextBlock VerticalAlignment="Center" Text="{local:Loc EVEN}" />
                                                 </StackPanel>
                                             </Button>
                                         </UniformGrid>
                                     </Extensions:ContentToggleButton.OverContent>
                                 </Extensions:ContentToggleButton>
-                                <Button x:Name="BtnMarkReverse"
-                                    AutomationProperties.Name="{local:Loc REVERSE}"
-                                    Command="{Binding PdfImportViewerTersiniİşaretle}">
+                                <Button x:Name="BtnMarkReverse" AutomationProperties.Name="{local:Loc REVERSE}" Command="{Binding PdfImportViewerTersiniİşaretle}">
                                     <StackPanel Orientation="Horizontal">
-                                        <Image Width="24"
-                                            Height="24"
-                                            Source="/TwainControl;component/Icons/inverse.png" />
+                                        <Image Width="24" Height="24" Source="/TwainControl;component/Icons/inverse.png" />
                                         <TextBlock VerticalAlignment="Center" Text="{local:Loc REVERSE}" />
                                     </StackPanel>
                                 </Button>
                                 <Button AutomationProperties.Name="{local:Loc RANDOM}" Command="{Binding ShufflePdfPages}">
                                     <StackPanel Orientation="Horizontal">
-                                        <Canvas Width="16"
-                                            Height="16"
-                                            Background="Transparent">
+                                        <Canvas Width="16" Height="16" Background="Transparent">
                                             <Canvas.Resources>
                                                 <Style BasedOn="{StaticResource RandomDiceStyle}" TargetType="Ellipse" />
                                             </Canvas.Resources>
@@ -550,32 +526,35 @@
                                         <TextBlock VerticalAlignment="Center" Text="{local:Loc RANDOM}" />
                                     </StackPanel>
                                 </Button>
-                                <Button AutomationProperties.Name="{local:Loc SAVESELECTED}"
-                                    Command="{Binding ExtractMultiplePdfFile}"
-                                    CommandParameter="{Binding Source={x:Reference PdfViewer}}">
+                                <Button AutomationProperties.Name="{local:Loc SAVESELECTED}" Command="{Binding ExtractMultiplePdfFile}" CommandParameter="{Binding Source={x:Reference PdfViewer}}">
                                     <StackPanel Orientation="Horizontal">
-                                        <Image Width="24"
+                                        <Image
+                                            Width="24"
                                             Height="24"
                                             VerticalAlignment="Bottom"
                                             Source="/TwainControl;component/Icons/save.png" />
-                                        <TextBlock Grid.Column="1"
+                                        <TextBlock
+                                            Grid.Column="1"
                                             VerticalAlignment="Center"
                                             Text="{local:Loc SAVESELECTED}"
                                             TextWrapping="Wrap" />
                                     </StackPanel>
                                 </Button>
-                                <Button HorizontalContentAlignment="Stretch"
+                                <Button
+                                    HorizontalContentAlignment="Stretch"
                                     VerticalContentAlignment="Stretch"
                                     AutomationProperties.Name="{local:Loc SORT}"
                                     Command="{Binding LoadArrangedPdfFile}"
                                     CommandParameter="{Binding Source={x:Reference PdfViewer}}">
                                     <Grid>
-                                        <ProgressBar Background="{x:Null}"
+                                        <ProgressBar
+                                            Background="{x:Null}"
                                             BorderBrush="{x:Null}"
                                             Maximum="1"
                                             Value="{Binding Scanner.PdfSaveProgressValue}" />
                                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                            <Image Width="24"
+                                            <Image
+                                                Width="24"
                                                 Height="24"
                                                 VerticalAlignment="Bottom"
                                                 Source="/TwainControl;component/Icons/save.png" />
@@ -587,14 +566,16 @@
                                         </StackPanel>
                                     </Grid>
                                 </Button>
-                                <Button HorizontalContentAlignment="Stretch"
+                                <Button
+                                    HorizontalContentAlignment="Stretch"
                                     VerticalContentAlignment="Stretch"
                                     local:Policy.PolicyName="RemoveArrangedPdfFile"
                                     AutomationProperties.Name="{local:Loc DELETE}"
                                     Command="{Binding RemoveArrangedPdfFile}"
                                     CommandParameter="{Binding Source={x:Reference PdfViewer}}">
                                     <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-                                        <Image Width="24"
+                                        <Image
+                                            Width="24"
                                             Height="24"
                                             VerticalAlignment="Center"
                                             Source="/TwainControl;component/Icons/delete.png" />
@@ -606,7 +587,8 @@
                     </Extensions:ResizablePanel>
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
-            <Button local:Policy.PolicyName="ReversePdfFile"
+            <Button
+                local:Policy.PolicyName="ReversePdfFile"
                 Command="{Binding ReversePdfFile}"
                 CommandParameter="{Binding ElementName=PdfViewer}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -619,7 +601,8 @@
                     </Image.Source>
                 </Image>
             </Button>
-            <Button local:Policy.PolicyName="AddPdfAttachmentFile"
+            <Button
+                local:Policy.PolicyName="AddPdfAttachmentFile"
                 Command="{Binding AddPdfAttachmentFile}"
                 CommandParameter="{Binding ElementName=PdfViewer}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -632,9 +615,7 @@
                     </Image.Source>
                 </Image>
             </Button>
-            <Button BorderBrush="Cyan"
-                Command="{Binding CopyPdfBitmapFile}"
-                CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}">
+            <Button BorderBrush="Cyan" Command="{Binding CopyPdfBitmapFile}" CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}">
                 <Image Width="16" Height="16">
                     <Image.Source>
                         <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -644,7 +625,8 @@
                     </Image.Source>
                 </Image>
             </Button>
-            <Button local:Policy.PolicyName="PasteFileToPdfFile"
+            <Button
+                local:Policy.PolicyName="PasteFileToPdfFile"
                 BorderBrush="Cyan"
                 Command="{Binding PasteFileToPdfFile}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}"
@@ -660,16 +642,16 @@
                     </Image>
                 </Button.Content>
             </Button>
-            <Button local:Policy.PolicyName="RotateSelectedPage"
+            <Button
+                local:Policy.PolicyName="RotateSelectedPage"
                 BorderBrush="Cyan"
                 Command="{Binding RotateSelectedPage}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}">
-                <Image Width="16"
-                    Height="16"
-                    Source="/TwainControl;component/Icons/rotate.png" />
+                <Image Width="16" Height="16" Source="/TwainControl;component/Icons/rotate.png" />
             </Button>
-            <Button local:Policy.PolicyName="FlipPdfPage"
+            <Button
+                local:Policy.PolicyName="FlipPdfPage"
                 BorderBrush="Cyan"
                 Command="{Binding FlipPdfPage}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}"
@@ -683,17 +665,17 @@
                     </Image.Source>
                 </Image>
             </Button>
-            <Button local:Policy.PolicyName="ReadPdfTag"
+            <Button
+                local:Policy.PolicyName="ReadPdfTag"
                 BorderBrush="Cyan"
                 Command="{Binding ReadPdfTag}"
                 CommandParameter="{Binding ElementName=PdfViewer, Path=PdfFilePath, Mode=OneWay}">
                 <Button.Content>
-                    <TextBlock FontFamily="Wingdings 2"
-                        FontSize="16"
-                        Text="-" />
+                    <TextBlock FontFamily="Wingdings 2" FontSize="16" Text="-" />
                 </Button.Content>
             </Button>
-            <Button local:Policy.PolicyName="MergeSelectedImagesToPdfFile"
+            <Button
+                local:Policy.PolicyName="MergeSelectedImagesToPdfFile"
                 BorderBrush="Cyan"
                 Command="{Binding MergeSelectedImagesToPdfFile}"
                 CommandParameter="{Binding ElementName=PdfViewer, Mode=OneWay}"
@@ -723,7 +705,8 @@
                 <Extensions:ContentToggleButton.OverContent>
                     <GroupBox MaxWidth="250">
                         <StackPanel>
-                            <Extensions:ButtonedTextBox VerticalAlignment="Center"
+                            <Extensions:ButtonedTextBox
+                                VerticalAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 AutomationProperties.Name="{local:Loc WATERMARK}"
                                 CopyButtonVisibility="Collapsed"
@@ -737,9 +720,7 @@
                                 TitleCaseMenuVisibility="Visible"
                                 Watermark="{local:Loc WATERMARK}" />
                             <UniformGrid Columns="2">
-                                <ComboBox Height="22.4"
-                                    VerticalContentAlignment="Center"
-                                    SelectedItem="{Binding PdfWatermarkFont}">
+                                <ComboBox Height="22.4" VerticalContentAlignment="Center" SelectedItem="{Binding PdfWatermarkFont}">
                                     <ComboBox.Items>
                                         <System:String>Arial</System:String>
                                         <System:String>Calibri</System:String>
@@ -754,7 +735,8 @@
                                 </ComboBox>
                                 <Extensions:ContentToggleButton Background="{Binding PdfWatermarkColor, Mode=OneWay}">
                                     <Extensions:ContentToggleButton.OverContent>
-                                        <Extensions:ColorPicker Width="350"
+                                        <Extensions:ColorPicker
+                                            Width="350"
                                             Height="250"
                                             HexCode="{Binding PdfWatermarkColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                             PredefinedColorVisibility="Visible" />
@@ -764,14 +746,16 @@
                             <UniformGrid Columns="2">
                                 <StackPanel>
                                     <TextBlock Text="{local:Loc TEXTSIZE}" />
-                                    <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc TEXTSIZE}"
+                                    <Extensions:NumericUpDown
+                                        AutomationProperties.Name="{local:Loc TEXTSIZE}"
                                         Interval="1"
                                         IsReadOnly="True"
                                         Maximum="512"
                                         Minimum="1"
                                         Value="{Binding PdfWatermarkFontSize, UpdateSourceTrigger=PropertyChanged}" />
                                     <TextBlock Text="{local:Loc TEXTANGLE}" />
-                                    <Slider Width="50"
+                                    <Slider
+                                        Width="50"
                                         AutoToolTipPlacement="TopLeft"
                                         AutomationProperties.Name="{local:Loc TEXTANGLE}"
                                         Maximum="360"
@@ -780,16 +764,16 @@
                                         Style="{DynamicResource Slider}"
                                         Value="{Binding PdfWatermarkFontAngle}" />
                                 </StackPanel>
-                                <Border Width="42"
+                                <Border
+                                    Width="42"
                                     Height="59.4"
                                     BorderBrush="Gray"
                                     BorderThickness="1">
                                     <Border.Effect>
-                                        <DropShadowEffect BlurRadius="3"
-                                            Opacity="0.33"
-                                            ShadowDepth="3" />
+                                        <DropShadowEffect BlurRadius="3" Opacity="0.33" ShadowDepth="3" />
                                     </Border.Effect>
-                                    <TextBlock HorizontalAlignment="Center"
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
                                         VerticalAlignment="Center"
                                         FontWeight="Bold"
                                         Foreground="{Binding PdfWatermarkColor, Mode=OneWay}"
@@ -806,7 +790,8 @@
                                     </TextBlock>
                                 </Border>
                             </UniformGrid>
-                            <Button AutomationProperties.Name="{local:Loc WATERMARK}"
+                            <Button
+                                AutomationProperties.Name="{local:Loc WATERMARK}"
                                 BorderBrush="Cyan"
                                 Command="{Binding PdfWaterMark}"
                                 CommandParameter="{Binding Source={x:Reference PdfViewer}}">
@@ -831,14 +816,14 @@
             </Extensions:ContentToggleButton>
             <Extensions:ContentToggleButton IsEnabled="{Binding PdfToolBarControlIsEnabled}">
                 <Canvas Width="16" Height="16">
-                    <TextBlock Canvas.Top="0"
-                        FontSize="10"
-                        Text="1" />
-                    <TextBlock Canvas.Left="4"
+                    <TextBlock Canvas.Top="0" FontSize="10" Text="1" />
+                    <TextBlock
+                        Canvas.Left="4"
                         Canvas.Top="2"
                         FontSize="10"
                         Text="2" />
-                    <TextBlock Canvas.Left="8"
+                    <TextBlock
+                        Canvas.Left="8"
                         Canvas.Top="4"
                         FontSize="10"
                         Text="3" />
@@ -846,7 +831,8 @@
                 <Extensions:ContentToggleButton.OverContent>
                     <GroupBox>
                         <StackPanel>
-                            <ListBox HorizontalContentAlignment="Center"
+                            <ListBox
+                                HorizontalContentAlignment="Center"
                                 d:ItemsSource="{d:SampleData ItemCount=5}"
                                 ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfLayout}}"
                                 SelectedItem="{Binding Scanner.Layout}">
@@ -861,7 +847,8 @@
                                     </ItemsPanelTemplate>
                                 </ListBox.ItemsPanel>
                             </ListBox>
-                            <Extensions:ButtonedTextBox VerticalAlignment="Center"
+                            <Extensions:ButtonedTextBox
+                                VerticalAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 CopyButtonVisibility="Collapsed"
                                 FontSizeButtonVisibility="Collapsed"
@@ -873,7 +860,8 @@
                                 Text="{Binding Scanner.PdfBatchNumberText, UpdateSourceTrigger=PropertyChanged}"
                                 TitleCaseMenuVisibility="Visible">
                                 <Extensions:ButtonedTextBox.Description>
-                                    <CheckBox VerticalAlignment="Center"
+                                    <CheckBox
+                                        VerticalAlignment="Center"
                                         VerticalContentAlignment="Center"
                                         Content="n"
                                         FontFamily="Wingdings 3"
@@ -902,7 +890,8 @@
                             </Extensions:ButtonedTextBox>
                             <UniformGrid Columns="2">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc TEXTSIZE}" />
-                                <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc TEXTSIZE}"
+                                <Extensions:NumericUpDown
+                                    AutomationProperties.Name="{local:Loc TEXTSIZE}"
                                     Interval="1"
                                     IsReadOnly="True"
                                     Maximum="512"
@@ -923,9 +912,7 @@
                                     </TextBlock>
                                 </CheckBox>
                             </StackPanel>
-                            <ComboBox Height="22.4"
-                                VerticalContentAlignment="Center"
-                                SelectedItem="{Binding PdfWatermarkFont}">
+                            <ComboBox Height="22.4" VerticalContentAlignment="Center" SelectedItem="{Binding PdfWatermarkFont}">
                                 <ComboBox.Items>
                                     <System:String>Arial</System:String>
                                     <System:String>Calibri</System:String>
@@ -942,17 +929,14 @@
                                 <ComboBox.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Rectangle Width="16"
-                                                Height="16"
-                                                Fill="{Binding ElementName=Tb, Path=Text}" />
-                                            <TextBlock x:Name="Tb"
-                                                VerticalAlignment="Center"
-                                                Text="{Binding Mode=OneWay}" />
+                                            <Rectangle Width="16" Height="16" Fill="{Binding ElementName=Tb, Path=Text}" />
+                                            <TextBlock x:Name="Tb" VerticalAlignment="Center" Text="{Binding Mode=OneWay}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
-                            <Button AutomationProperties.Name="{local:Loc APPLY}"
+                            <Button
+                                AutomationProperties.Name="{local:Loc APPLY}"
                                 BorderBrush="Cyan"
                                 Command="{Binding AddPageNumber}"
                                 CommandParameter="{Binding Source={x:Reference PdfViewer}}">
@@ -973,37 +957,32 @@
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
             <Extensions:ContentToggleButton IsEnabled="{Binding PdfToolBarControlIsEnabled}">
-                <TextBlock FontFamily="Wingdings"
-                    FontSize="16"
-                    Text="[" />
+                <TextBlock FontFamily="Wingdings" FontSize="16" Text="[" />
                 <Extensions:ContentToggleButton.OverContent>
-                    <Border Background="{DynamicResource BorderBackground}"
-                        BorderBrush="{DynamicResource GroupBoxBackGround}"
-                        BorderThickness="1">
+                    <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                         <StackPanel>
-                            <Button AutomationProperties.Name="{local:Loc BW}"
+                            <Button
+                                AutomationProperties.Name="{local:Loc BW}"
                                 Command="{Binding BlackAndWhitePdfPage}"
                                 CommandParameter="{Binding Source={x:Reference PdfViewer}}"
                                 Content="{local:Loc BW}" />
-                            <Button AutomationProperties.Name="{local:Loc INVERTCOLOR}"
+                            <Button
+                                AutomationProperties.Name="{local:Loc INVERTCOLOR}"
                                 Command="{Binding InvertPdfPage}"
                                 CommandParameter="{Binding Source={x:Reference PdfViewer}}"
                                 Content="{local:Loc INVERTCOLOR}" />
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock VerticalAlignment="Center" Text="{local:Loc DESPECKLE}" />
-                                <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc DESPECKLE}"
+                                <Extensions:NumericUpDown
+                                    AutomationProperties.Name="{local:Loc DESPECKLE}"
                                     Interval="1"
                                     IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, Source={x:Reference PdfViewer}}"
                                     IsReadOnly="True"
                                     Maximum="10"
                                     Minimum="0"
                                     Value="{Binding PdfMedianValue}" />
-                                <Button local:Policy.PolicyName="ApplyPdfMedianFilter"
-                                    Command="{Binding ApplyPdfMedianFilter}"
-                                    CommandParameter="{Binding Source={x:Reference PdfViewer}}">
-                                    <Image Width="24"
-                                        Height="24"
-                                        Source="/TwainControl;component/Icons/save.png" />
+                                <Button local:Policy.PolicyName="ApplyPdfMedianFilter" Command="{Binding ApplyPdfMedianFilter}" CommandParameter="{Binding Source={x:Reference PdfViewer}}">
+                                    <Image Width="24" Height="24" Source="/TwainControl;component/Icons/save.png" />
                                 </Button>
                             </StackPanel>
                         </StackPanel>
@@ -1011,7 +990,8 @@
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc SLICE}"
+            <Extensions:NumericUpDown
+                AutomationProperties.Name="{local:Loc SLICE}"
                 Interval="1"
                 IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, ElementName=PdfViewer}"
                 IsReadOnly="True"
@@ -1027,9 +1007,7 @@
                     </TextBlock>
                 </Extensions:NumericUpDown.ToolTip>
             </Extensions:NumericUpDown>
-            <Button local:Policy.PolicyName="SplitPdf"
-                Command="{Binding SplitPdf}"
-                CommandParameter="{Binding ElementName=PdfViewer}">
+            <Button local:Policy.PolicyName="SplitPdf" Command="{Binding SplitPdf}" CommandParameter="{Binding ElementName=PdfViewer}">
                 <Image Width="16" Height="16">
                     <Image.Source>
                         <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -1040,7 +1018,8 @@
                 </Image>
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Extensions:SplitButton Command="{Binding OcrCurrentPdfPage}"
+            <Extensions:SplitButton
+                Command="{Binding OcrCurrentPdfPage}"
                 CommandParameter="{Binding DataContext, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
                 DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled, RelativeSource={RelativeSource AncestorType=local:TwainCtrl}}"
@@ -1054,7 +1033,8 @@
                     </Image.Source>
                 </Image>
                 <Extensions:SplitButton.InternalContent>
-                    <Extensions:ResizablePanel Width="360"
+                    <Extensions:ResizablePanel
+                        Width="360"
                         Height="360"
                         MinWidth="360"
                         MinHeight="360">
@@ -1066,7 +1046,8 @@
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="16" />
                             </Grid.RowDefinitions>
-                            <Extensions:ButtonedTextBox FontSizeButtonVisibility="Visible"
+                            <Extensions:ButtonedTextBox
+                                FontSizeButtonVisibility="Visible"
                                 IsReadOnly="True"
                                 OpenButtonVisibility="Collapsed"
                                 PasteButtonVisibility="Collapsed"
@@ -1076,7 +1057,8 @@
                                 TextWrapping="Wrap"
                                 VerticalScrollBarVisibility="Auto" />
                             <controls:TranslateView Grid.Row="1" />
-                            <Extensions:ButtonedTextBox Grid.Row="2"
+                            <Extensions:ButtonedTextBox
+                                Grid.Row="2"
                                 FontSizeButtonVisibility="Visible"
                                 IsReadOnly="True"
                                 OpenButtonVisibility="Collapsed"
@@ -1086,16 +1068,15 @@
                                 Text="{Binding Çeviri, Mode=OneWay}"
                                 TextWrapping="Wrap"
                                 VerticalScrollBarVisibility="Auto" />
-                            <Extensions:ButtonedTextBox Grid.Row="3"
+                            <Extensions:ButtonedTextBox
+                                Grid.Row="3"
                                 IsReadOnly="True"
                                 PasteButtonVisibility="Collapsed"
                                 RemainingLengthVisibility="Collapsed"
                                 ResetButtonVisibility="Collapsed"
                                 Text="{Binding QrText, Mode=OneWay}">
                                 <Extensions:ButtonedTextBox.Description>
-                                    <Canvas Width="16"
-                                        Height="16"
-                                        Background="{DynamicResource Qr}" />
+                                    <Canvas Width="16" Height="16" Background="{DynamicResource Qr}" />
                                 </Extensions:ButtonedTextBox.Description>
                             </Extensions:ButtonedTextBox>
                             <ProgressBar Grid.Row="4" IsIndeterminate="{Binding OcrProgressIndeterminate}" />
@@ -1104,14 +1085,13 @@
                 </Extensions:SplitButton.InternalContent>
             </Extensions:SplitButton>
             <Grid>
-                <ProgressBar d:Value="0.65"
+                <ProgressBar
+                    d:Value="0.65"
                     Background="{DynamicResource BorderBackground}"
                     Foreground="{DynamicResource GroupBoxBackGround}"
                     Maximum="1"
                     Value="{Binding PdfOcrProgressValue, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
-                <TextBlock VerticalAlignment="Center"
-                    d:Text="OCR DPI"
-                    Text="{Binding ElementName=PdfViewer, Path=Dpi, Mode=OneWay, StringFormat={}DPI {0}}" />
+                <TextBlock VerticalAlignment="Center" d:Text="OCR DPI" Text="{Binding ElementName=PdfViewer, Path=Dpi, Mode=OneWay, StringFormat={}DPI {0}}" />
             </Grid>
             <Image Width="16" Height="16">
                 <Image.Source>
@@ -1121,7 +1101,8 @@
                     </MultiBinding>
                 </Image.Source>
             </Image>
-            <Extensions:NumericUpDown Interval="1"
+            <Extensions:NumericUpDown
+                Interval="1"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}"
                 IsReadOnly="True"
                 Maximum="{Binding Source={x:Static System:Environment.ProcessorCount}}"
@@ -1129,17 +1110,14 @@
                 TextBlock.TextAlignment="Center"
                 Value="{Binding PdfOcrProcessorCount, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
             <Button Command="{Binding CancelPdfOcr, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
-                <Image Width="16"
-                    Height="16"
-                    Source="/TwainControl;component/Icons/delete.png" />
+                <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
             <Extensions:ContentToggleButton>
-                <Image Width="16"
-                    Height="16"
-                    Source="{Binding Source='.eyp', Converter={StaticResource FilePathToIconConverter}}" />
+                <Image Width="16" Height="16" Source="{Binding Source='.eyp', Converter={StaticResource FilePathToIconConverter}}" />
                 <Extensions:ContentToggleButton.OverContent>
-                    <Extensions:ResizablePanel Width="470"
+                    <Extensions:ResizablePanel
+                        Width="470"
                         Height="365"
                         MinWidth="470"
                         MinHeight="365">
@@ -1148,7 +1126,8 @@
                                 <RowDefinition />
                                 <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
-                            <ListBox ItemTemplateSelector="{StaticResource PdfEypListBoxViewerSelector}"
+                            <ListBox
+                                ItemTemplateSelector="{StaticResource PdfEypListBoxViewerSelector}"
                                 ItemsSource="{Binding EypAttachments, Source={x:Reference PdfViewer}}"
                                 VirtualizingPanel.CacheLengthUnit="Pixel"
                                 VirtualizingPanel.IsVirtualizingWhenGrouping="True"
@@ -1156,9 +1135,7 @@
                                 VirtualizingPanel.VirtualizationMode="Standard">
                                 <ListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False"
-                                            ItemSize="220,330"
-                                            SpacingMode="None" />
+                                        <Extensions:VirtualizingWrapPanel CanHorizontallyScroll="False" ItemSize="220,330" SpacingMode="None" />
                                     </ItemsPanelTemplate>
                                 </ListBox.ItemsPanel>
                             </ListBox>
@@ -1169,7 +1146,8 @@
                                         <Run AutomationProperties.Name="{local:Loc CONTENT}" Text="{local:Loc CONTENT}" />
                                     </TextBlock>
                                 </Expander.Header>
-                                <ListBox ItemsSource="{Binding EypNonSuportedAttachments, Source={x:Reference PdfViewer}}"
+                                <ListBox
+                                    ItemsSource="{Binding EypNonSuportedAttachments, Source={x:Reference PdfViewer}}"
                                     VirtualizingPanel.CacheLengthUnit="Pixel"
                                     VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                                     VirtualizingPanel.ScrollUnit="Pixel"
@@ -1179,7 +1157,8 @@
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate>
-                                                        <ContentPresenter d:ContentTemplateSelector="{StaticResource PdfEypViewerSelector}"
+                                                        <ContentPresenter
+                                                            d:ContentTemplateSelector="{StaticResource PdfEypViewerSelector}"
                                                             d:Height="315"
                                                             d:Width="315"
                                                             Content="{Binding Mode=OneWay}"
@@ -1201,9 +1180,7 @@
                 </Extensions:ContentToggleButton.OverContent>
             </Extensions:ContentToggleButton>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Extensions:SplitButton Command="{Binding CompressPdfFile}"
-                CommandParameter="{Binding Mode=OneWay, Source={x:Reference PdfViewer}}"
-                IsEnabled="{Binding PdfToolBarControlIsEnabled}">
+            <Extensions:SplitButton Command="{Binding CompressPdfFile}" CommandParameter="{Binding Mode=OneWay, Source={x:Reference PdfViewer}}" IsEnabled="{Binding PdfToolBarControlIsEnabled}">
                 <Image Width="16" Height="16">
                     <Image.Source>
                         <MultiBinding Converter="{StaticResource SystemFileIconConverter}">
@@ -1213,20 +1190,17 @@
                     </Image.Source>
                 </Image>
                 <Extensions:SplitButton.InternalContent>
-                    <Border Background="{DynamicResource BorderBackground}"
-                        BorderBrush="{DynamicResource GroupBoxBackGround}"
-                        BorderThickness="1">
+                    <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                         <UniformGrid Rows="3">
                             <TextBlock VerticalAlignment="Center">
                                 <Run Text="{Binding PdfCompressDpi, Mode=OneWay}" />
                                 <Run Text="DPI" />
                                 <InlineUIContainer BaselineAlignment="Center">
-                                    <ToggleButton Content="°"
-                                        FontFamily="Wingdings"
-                                        IsChecked="{Binding CompressorDpiSnap}" />
+                                    <ToggleButton Content="°" FontFamily="Wingdings" IsChecked="{Binding CompressorDpiSnap}" />
                                 </InlineUIContainer>
                             </TextBlock>
-                            <Slider AutoToolTipPlacement="TopLeft"
+                            <Slider
+                                AutoToolTipPlacement="TopLeft"
                                 IsSnapToTickEnabled="{Binding CompressorDpiSnap, Mode=OneWay}"
                                 Maximum="600"
                                 Minimum="72"
@@ -1238,7 +1212,8 @@
                                 <Run Text="{local:Loc JPEGQUALITY}" />
                                 <Run Text="{Binding PdfQuality, Mode=OneWay, StringFormat={}{0}%}" />
                             </TextBlock>
-                            <Slider AutoToolTipPlacement="TopLeft"
+                            <Slider
+                                AutoToolTipPlacement="TopLeft"
                                 AutomationProperties.Name="{local:Loc JPEGQUALITY}"
                                 LargeChange="1"
                                 Maximum="100"
@@ -1246,7 +1221,8 @@
                                 SmallChange="1"
                                 Style="{DynamicResource Slider}"
                                 Value="{Binding PdfQuality, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                            <CheckBox VerticalAlignment="Center"
+                            <CheckBox
+                                VerticalAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 Content="PDF MOZJPEG"
                                 IsChecked="{Binding UseMozJpeg, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
@@ -1257,7 +1233,8 @@
                                     </MultiBinding>
                                 </CheckBox.IsEnabled>
                             </CheckBox>
-                            <CheckBox VerticalAlignment="Center"
+                            <CheckBox
+                                VerticalAlignment="Center"
                                 VerticalContentAlignment="Center"
                                 AutomationProperties.Name="{local:Loc BW}"
                                 IsChecked="{Binding EncodeAsJb2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
@@ -1270,14 +1247,16 @@
                     </Border>
                 </Extensions:SplitButton.InternalContent>
             </Extensions:SplitButton>
-            <ProgressBar Width="10"
+            <ProgressBar
+                Width="10"
                 Background="{DynamicResource BorderBackground}"
                 Foreground="{DynamicResource GroupBoxBackGround}"
                 Maximum="1"
                 Orientation="Vertical"
                 Value="{Binding PdfImportControlProgressValue}" />
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Button local:Policy.PolicyName="EncryptPdfFile"
+            <Button
+                local:Policy.PolicyName="EncryptPdfFile"
                 Command="{Binding EncryptPdfFile}"
                 CommandParameter="{Binding Mode=OneWay}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -1291,7 +1270,8 @@
                 </Image>
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-            <Button local:Policy.PolicyName="ClosePdfFile"
+            <Button
+                local:Policy.PolicyName="ClosePdfFile"
                 Command="{Binding ClosePdfFile}"
                 CommandParameter="{Binding ElementName=PdfViewer}"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}">
@@ -1304,39 +1284,28 @@
                     </Image.Source>
                 </Image>
             </Button>
-            <Expander d:IsExpanded="True"
+            <Expander
+                d:IsExpanded="True"
                 ExpandDirection="Right"
                 IsEnabled="{Binding PdfToolBarControlIsEnabled}"
                 IsExpanded="{Binding ToolBoxIsExpanded, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                 <WrapPanel IsEnabled="{Binding PdfFilePath, Converter={StaticResource NullableToBooleanConverter}, ElementName=PdfViewer}" Orientation="Horizontal">
-                    <ComboBox VerticalContentAlignment="Center"
-                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfColor}}"
-                        SelectedItem="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
+                    <ComboBox VerticalContentAlignment="Center" ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfColor}}" SelectedItem="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Rectangle Width="12"
-                                        Height="12"
-                                        Fill="{Binding ElementName=Tb, Path=Text}" />
-                                    <TextBlock x:Name="Tb"
-                                        VerticalAlignment="Center"
-                                        Text="{Binding Mode=OneWay}" />
+                                    <Rectangle Width="12" Height="12" Fill="{Binding ElementName=Tb, Path=Text}" />
+                                    <TextBlock x:Name="Tb" VerticalAlignment="Center" Text="{Binding Mode=OneWay}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <ComboBox VerticalContentAlignment="Center"
-                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfColor}}"
-                        SelectedItem="{Binding GraphObjectFillColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
+                    <ComboBox VerticalContentAlignment="Center" ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfColor}}" SelectedItem="{Binding GraphObjectFillColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ComboBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal">
-                                    <Rectangle Width="12"
-                                        Height="12"
-                                        Fill="{Binding ElementName=Tb, Path=Text}" />
-                                    <TextBlock x:Name="Tb"
-                                        VerticalAlignment="Center"
-                                        Text="{Binding Mode=OneWay}" />
+                                    <Rectangle Width="12" Height="12" Fill="{Binding ElementName=Tb, Path=Text}" />
+                                    <TextBlock x:Name="Tb" VerticalAlignment="Center" Text="{Binding Mode=OneWay}" />
                                 </StackPanel>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
@@ -1364,12 +1333,8 @@
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="12"
-                                                            Height="12"
-                                                            Fill="{Binding ElementName=Tb, Path=Text}" />
-                                                        <TextBlock x:Name="Tb"
-                                                            VerticalAlignment="Center"
-                                                            Text="{Binding Mode=OneWay}" />
+                                                        <Rectangle Width="12" Height="12" Fill="{Binding ElementName=Tb, Path=Text}" />
+                                                        <TextBlock x:Name="Tb" VerticalAlignment="Center" Text="{Binding Mode=OneWay}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ComboBox.ItemTemplate>
@@ -1378,26 +1343,22 @@
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Rectangle Width="12"
-                                                            Height="12"
-                                                            Fill="{Binding ElementName=Tb, Path=Text}" />
-                                                        <TextBlock x:Name="Tb"
-                                                            VerticalAlignment="Center"
-                                                            Text="{Binding Mode=OneWay}" />
+                                                        <Rectangle Width="12" Height="12" Fill="{Binding ElementName=Tb, Path=Text}" />
+                                                        <TextBlock x:Name="Tb" VerticalAlignment="Center" Text="{Binding Mode=OneWay}" />
                                                     </StackPanel>
                                                 </DataTemplate>
                                             </ComboBox.ItemTemplate>
                                         </ComboBox>
                                     </UniformGrid>
-                                    <ComboBox Grid.Row="1"
-                                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource LinearFillMode}}"
-                                        SelectedItem="{Binding SelectedGradientMode}" />
-                                    <CheckBox Grid.Row="2"
+                                    <ComboBox Grid.Row="1" ItemsSource="{Binding Mode=OneWay, Source={StaticResource LinearFillMode}}" SelectedItem="{Binding SelectedGradientMode}" />
+                                    <CheckBox
+                                        Grid.Row="2"
                                         VerticalContentAlignment="Center"
                                         AutomationProperties.Name="{local:Loc APPLYCOLOR}"
                                         Content="{local:Loc APPLYCOLOR}"
                                         IsChecked="{Binding IsLinearDraw}" />
-                                    <Rectangle Grid.Row="3"
+                                    <Rectangle
+                                        Grid.Row="3"
                                         Width="{Binding Width, RelativeSource={RelativeSource AncestorType=Grid}}"
                                         Height="32"
                                         Fill="{Binding CombinedLinearBrush}" />
@@ -1412,9 +1373,7 @@
                                     <TextBlock VerticalAlignment="Center" Text="{Binding Mode=OneWay, StringFormat=\{0:P0\}}" />
                                     <Rectangle Width="16" Height="16">
                                         <Rectangle.Fill>
-                                            <SolidColorBrush ice:Freeze="True"
-                                                Opacity="{Binding Mode=OneWay}"
-                                                Color="{Binding GraphObjectFillColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
+                                            <SolidColorBrush ice:Freeze="True" Opacity="{Binding Mode=OneWay}" Color="{Binding GraphObjectFillColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </Rectangle.Fill>
                                     </Rectangle>
                                 </StackPanel>
@@ -1422,24 +1381,15 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Extensions:ContentToggleButton DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
-                        <TextBlock FontFamily="Wingdings"
-                            FontSize="16"
-                            Text="!" />
+                        <TextBlock FontFamily="Wingdings" FontSize="16" Text="!" />
                         <Extensions:ContentToggleButton.OverContent>
-                            <Border Background="{DynamicResource BorderBackground}"
-                                BorderBrush="{DynamicResource GroupBoxBackGround}"
-                                BorderThickness="1">
+                            <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                                 <StackPanel Orientation="Horizontal">
-                                    <ComboBox VerticalContentAlignment="Center"
-                                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfDashLayout}}"
-                                        SelectedItem="{Binding PenDash}" />
-                                    <ComboBox VerticalContentAlignment="Center"
-                                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfPenLineLayout}}"
-                                        SelectedItem="{Binding PenLineCap}" />
-                                    <ComboBox VerticalContentAlignment="Center"
-                                        ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfPenLineJoinLayout}}"
-                                        SelectedItem="{Binding PenLineJoin}" />
-                                    <Extensions:NumericUpDown Width="80"
+                                    <ComboBox VerticalContentAlignment="Center" ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfDashLayout}}" SelectedItem="{Binding PenDash}" />
+                                    <ComboBox VerticalContentAlignment="Center" ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfPenLineLayout}}" SelectedItem="{Binding PenLineCap}" />
+                                    <ComboBox VerticalContentAlignment="Center" ItemsSource="{Binding Mode=OneWay, Source={StaticResource PdfPenLineJoinLayout}}" SelectedItem="{Binding PenLineJoin}" />
+                                    <Extensions:NumericUpDown
+                                        Width="80"
                                         Interval="0.5"
                                         Maximum="512"
                                         Minimum="0.5"
@@ -1451,9 +1401,7 @@
                     <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
                     <ToggleButton IsChecked="{Binding DrawEllipse, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
-                            <Ellipse Width="16"
-                                Height="16"
-                                d:Stroke="Black">
+                            <Ellipse Width="16" Height="16" d:Stroke="Black">
                                 <Ellipse.Stroke>
                                     <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                 </Ellipse.Stroke>
@@ -1465,7 +1413,8 @@
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding DrawLine, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
-                            <Line d:Stroke="Black"
+                            <Line
+                                d:Stroke="Black"
                                 X1="0"
                                 X2="16"
                                 Y1="0"
@@ -1478,7 +1427,8 @@
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding DrawReverseLine, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
-                            <Line d:Stroke="Black"
+                            <Line
+                                d:Stroke="Black"
                                 X1="16"
                                 X2="0"
                                 Y1="0"
@@ -1491,9 +1441,7 @@
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding DrawRect, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
-                            <Rectangle Width="16"
-                                Height="16"
-                                d:Stroke="Black">
+                            <Rectangle Width="16" Height="16" d:Stroke="Black">
                                 <Rectangle.Stroke>
                                     <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                 </Rectangle.Stroke>
@@ -1505,7 +1453,8 @@
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding DrawRoundedRect, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
-                            <Rectangle Width="16"
+                            <Rectangle
+                                Width="16"
                                 Height="16"
                                 d:Stroke="Black"
                                 RadiusX="3"
@@ -1523,17 +1472,14 @@
                     <ToggleButton IsChecked="{Binding DrawLines, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
                             <Canvas Width="16" Height="16">
-                                <TextBlock Canvas.Top="-3"
+                                <TextBlock
+                                    Canvas.Top="-3"
                                     d:Text="0"
                                     FontSize="10"
                                     Foreground="Red"
                                     Text="{Binding Points.Count, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
-                                <Viewbox Canvas.Top="2"
-                                    Width="16"
-                                    Height="16">
-                                    <Path d:Stroke="Black"
-                                        Data="M 10.506667,247.04 L 88.906667,120.64 L 150.506667,225.44 L 274.506667,74.24"
-                                        StrokeThickness="20">
+                                <Viewbox Canvas.Top="2" Width="16" Height="16">
+                                    <Path d:Stroke="Black" Data="M 10.506667,247.04 L 88.906667,120.64 L 150.506667,225.44 L 274.506667,74.24" StrokeThickness="20">
                                         <Path.Stroke>
                                             <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </Path.Stroke>
@@ -1545,17 +1491,14 @@
                     <ToggleButton IsChecked="{Binding DrawBeziers, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
                             <Canvas Width="16" Height="16">
-                                <TextBlock Canvas.Top="-3"
+                                <TextBlock
+                                    Canvas.Top="-3"
                                     d:Text="0"
                                     FontSize="10"
                                     Foreground="Red"
                                     Text="{Binding Points.Count, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
-                                <Viewbox Canvas.Top="2"
-                                    Width="16"
-                                    Height="16">
-                                    <Path d:Stroke="Black"
-                                        Data="M 10,100 C 100,100 200,200 200,200"
-                                        StrokeThickness="20">
+                                <Viewbox Canvas.Top="2" Width="16" Height="16">
+                                    <Path d:Stroke="Black" Data="M 10,100 C 100,100 200,200 200,200" StrokeThickness="20">
                                         <Path.Stroke>
                                             <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </Path.Stroke>
@@ -1567,18 +1510,15 @@
                     <ToggleButton IsChecked="{Binding DrawCurve, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
                             <Canvas Width="16" Height="16">
-                                <TextBlock Canvas.Top="-3"
+                                <TextBlock
+                                    Canvas.Top="-3"
                                     d:Text="0"
                                     FontSize="10"
                                     Foreground="Red">
                                     <Run d:Text="0" Text="{Binding Points.Count, Mode=OneWay, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" /><Run Text="/" /><Run Text="{Binding PolygonCount, Mode=OneWay, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
                                 </TextBlock>
-                                <Viewbox Canvas.Top="2"
-                                    Width="16"
-                                    Height="16">
-                                    <Path d:Stroke="Black"
-                                        Data="M 10,100 C 100,0 200,200 300,100"
-                                        StrokeThickness="20">
+                                <Viewbox Canvas.Top="2" Width="16" Height="16">
+                                    <Path d:Stroke="Black" Data="M 10,100 C 100,0 200,200 300,100" StrokeThickness="20">
                                         <Path.Stroke>
                                             <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </Path.Stroke>
@@ -1590,18 +1530,15 @@
                     <ToggleButton IsChecked="{Binding DrawPolygon, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <ToggleButton.Content>
                             <Canvas Width="16" Height="16">
-                                <TextBlock Canvas.Top="-3"
+                                <TextBlock
+                                    Canvas.Top="-3"
                                     d:Text="0"
                                     FontSize="10"
                                     Foreground="Red">
                                     <Run d:Text="0" Text="{Binding Points.Count, Mode=OneWay, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" /><Run Text="/" /><Run Text="{Binding PolygonCount, Mode=OneWay, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
                                 </TextBlock>
-                                <Viewbox Canvas.Top="3"
-                                    Width="16"
-                                    Height="16">
-                                    <Path d:Stroke="Black"
-                                        Data="F1 M 19.6015,19.6015L 21.6741,6.51512L 9.86878,0.499996L 0.5,9.86878L 6.51513,21.6741L 19.6015,19.6015 Z "
-                                        StrokeThickness="1">
+                                <Viewbox Canvas.Top="3" Width="16" Height="16">
+                                    <Path d:Stroke="Black" Data="F1 M 19.6015,19.6015L 21.6741,6.51512L 9.86878,0.499996L 0.5,9.86878L 6.51513,21.6741L 19.6015,19.6015 Z " StrokeThickness="1">
                                         <Path.Stroke>
                                             <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectColor, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </Path.Stroke>
@@ -1613,14 +1550,13 @@
                             </Canvas>
                         </ToggleButton.Content>
                     </ToggleButton>
-                    <Extensions:NumericUpDown Interval="1"
+                    <Extensions:NumericUpDown
+                        Interval="1"
                         IsReadOnly="True"
                         Minimum="3"
                         Value="{Binding PolygonCount, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" />
                     <Button Command="{Binding ClearLines, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
-                        <Image Width="16"
-                            Height="16"
-                            Source="/TwainControl;component/Icons/delete.png" />
+                        <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                     </Button>
                     <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
                     <ToggleButton IsChecked="{Binding DrawImage, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}" IsEnabled="{Binding DrawnImage, Converter={StaticResource NullableToBooleanConverter}, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
@@ -1649,7 +1585,8 @@
                     </Button>
                     <Extensions:ContentToggleButton AutomationProperties.Name="{local:Loc DRAWTEXT}" DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <Extensions:ContentToggleButton.OverContent>
-                            <Extensions:ResizablePanel Width="300"
+                            <Extensions:ResizablePanel
+                                Width="300"
                                 Height="200"
                                 MinWidth="300"
                                 MinHeight="200">
@@ -1669,7 +1606,8 @@
                                             </InkCanvas.DefaultDrawingAttributes>
                                         </InkCanvas>
                                     </GroupBox>
-                                    <Extensions:ColorPicker Grid.RowSpan="2"
+                                    <Extensions:ColorPicker
+                                        Grid.RowSpan="2"
                                         Grid.Column="1"
                                         ColorPickerColumnCount="5"
                                         HexCode="{Binding InkDrawColor, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -1678,22 +1616,15 @@
                                         SelectorLength="0*"
                                         SliderVisibility="Collapsed" />
                                     <StackPanel Grid.Row="1">
-                                        <Button AutomationProperties.Name="{local:Loc LOAD}"
-                                            Command="{Binding LoadInkDrawImage}"
-                                            Content="{local:Loc LOAD}" />
-                                        <Button AutomationProperties.Name="{local:Loc DELETE}"
-                                            Command="{Binding ClearInkDrawImage}"
-                                            Content="{local:Loc DELETE}" />
-                                        <Button AutomationProperties.Name="{local:Loc SAVESELECTED}"
-                                            Command="{Binding SaveInkDrawImage}"
-                                            Content="{local:Loc SAVESELECTED}" />
-                                        <ComboBox Height="20"
-                                            ItemsSource="{Binding InkCollection, Source={x:Static properties:Settings.Default}}"
-                                            SelectedItem="{Binding SelectedInk}">
+                                        <Button AutomationProperties.Name="{local:Loc LOAD}" Command="{Binding LoadInkDrawImage}" Content="{local:Loc LOAD}" />
+                                        <Button AutomationProperties.Name="{local:Loc DELETE}" Command="{Binding ClearInkDrawImage}" Content="{local:Loc DELETE}" />
+                                        <Button AutomationProperties.Name="{local:Loc SAVESELECTED}" Command="{Binding SaveInkDrawImage}" Content="{local:Loc SAVESELECTED}" />
+                                        <ComboBox Height="20" ItemsSource="{Binding InkCollection, Source={x:Static properties:Settings.Default}}" SelectedItem="{Binding SelectedInk}">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate>
                                                     <Viewbox Width="100" Height="100">
-                                                        <InkCanvas Background="Transparent"
+                                                        <InkCanvas
+                                                            Background="Transparent"
                                                             EditingMode="None"
                                                             EditingModeInverted="None"
                                                             Strokes="{Binding Mode=OneWay, Converter={StaticResource Base64StringToStrokeCollectionConverter}}" />
@@ -1707,18 +1638,13 @@
                         </Extensions:ContentToggleButton.OverContent>
                     </Extensions:ContentToggleButton>
                     <Extensions:ContentToggleButton AutomationProperties.Name="{local:Loc DRAWTEXT}" DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
-                        <TextBlock FontFamily="Wingdings"
-                            FontSize="16"
-                            Text="7" />
+                        <TextBlock FontFamily="Wingdings" FontSize="16" Text="7" />
                         <Extensions:ContentToggleButton.OverContent>
-                            <Border Background="{DynamicResource BorderBackground}"
-                                BorderBrush="{DynamicResource GroupBoxBackGround}"
-                                BorderThickness="1">
+                            <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock VerticalAlignment="Center"
-                                        AutomationProperties.Name="{local:Loc DRAWTEXT}"
-                                        Text="{local:Loc DRAWTEXT}" />
-                                    <TextBox Width="200"
+                                    <TextBlock VerticalAlignment="Center" AutomationProperties.Name="{local:Loc DRAWTEXT}" Text="{local:Loc DRAWTEXT}" />
+                                    <TextBox
+                                        Width="200"
                                         VerticalContentAlignment="Center"
                                         BorderThickness="2"
                                         Text="{Binding Text}">
@@ -1726,7 +1652,8 @@
                                             <SolidColorBrush ice:Freeze="True" Color="{Binding GraphObjectFillColor, Converter={StaticResource XKnownColorToBrushConverter}}" />
                                         </TextBox.BorderBrush>
                                     </TextBox>
-                                    <Extensions:NumericUpDown Width="80"
+                                    <Extensions:NumericUpDown
+                                        Width="80"
                                         Interval="1"
                                         Maximum="512"
                                         Minimum="1"
@@ -1757,16 +1684,10 @@
                             </Image.Source>
                         </Image>
                         <Extensions:ContentToggleButton.OverContent>
-                            <Border Background="{DynamicResource BorderBackground}"
-                                BorderBrush="{DynamicResource GroupBoxBackGround}"
-                                BorderThickness="1">
+                            <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock VerticalAlignment="Center"
-                                        AutomationProperties.Name="{local:Loc TAG}"
-                                        Text="{local:Loc TAG}" />
-                                    <TextBox Width="64"
-                                        VerticalContentAlignment="Center"
-                                        Text="{Binding AnnotationText}" />
+                                    <TextBlock VerticalAlignment="Center" AutomationProperties.Name="{local:Loc TAG}" Text="{local:Loc TAG}" />
+                                    <TextBox Width="64" VerticalContentAlignment="Center" Text="{Binding AnnotationText}" />
                                     <ToggleButton IsChecked="{Binding DrawAnnotation}">
                                         <ToggleButton.Content>
                                             <Image Width="16" Height="16">
@@ -1781,20 +1702,17 @@
                                     </ToggleButton>
                                     <Extensions:ContentToggleButton AutomationProperties.Name="{local:Loc TAG}" Command="{Binding ReadAnnotation}">
                                         <Extensions:ContentToggleButton.OverContent>
-                                            <GroupBox Width="200"
-                                                Height="200"
-                                                Header="{local:Loc TAG}">
+                                            <GroupBox Width="200" Height="200" Header="{local:Loc TAG}">
                                                 <ListBox ItemsSource="{Binding Annotations}">
                                                     <ListBox.ItemTemplate>
                                                         <DataTemplate>
                                                             <TextBlock>
-                                                                <Hyperlink BaselineAlignment="Center"
+                                                                <Hyperlink
+                                                                    BaselineAlignment="Center"
                                                                     Command="{Binding RemoveAnnotation, RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}"
                                                                     CommandParameter="{Binding Path=Content, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
                                                                     TextDecorations="None">
-                                                                    <Image Width="16"
-                                                                        Height="16"
-                                                                        Source="/TwainControl;component/Icons/delete.png" />
+                                                                    <Image Width="16" Height="16" Source="/TwainControl;component/Icons/delete.png" />
                                                                 </Hyperlink>
                                                                 <Run Text="{Binding Mode=OneWay, Path=Contents}" />
                                                                 <Run Foreground="Red" Text="{Binding Mode=OneWay, Path=Subject}" />
@@ -1811,9 +1729,7 @@
                         </Extensions:ContentToggleButton.OverContent>
                     </Extensions:ContentToggleButton>
                     <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
-                    <Extensions:ContentToggleButton ArrowVisibility="Collapsed"
-                        AutomationProperties.Name="{local:Loc APPLY}"
-                        DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
+                    <Extensions:ContentToggleButton ArrowVisibility="Collapsed" AutomationProperties.Name="{local:Loc APPLY}" DataContext="{Binding RelativeSource={RelativeSource AncestorType=local:PdfImportViewerControl}}">
                         <StackPanel Orientation="Horizontal">
                             <Image Width="16" Height="16">
                                 <Image.Source>
@@ -1823,14 +1739,10 @@
                                     </MultiBinding>
                                 </Image.Source>
                             </Image>
-                            <TextBlock VerticalAlignment="Center"
-                                FontSize="10"
-                                Text="{local:Loc APPLY}" />
+                            <TextBlock VerticalAlignment="Center" FontSize="10" Text="{local:Loc APPLY}" />
                         </StackPanel>
                         <Extensions:ContentToggleButton.OverContent>
-                            <Border Background="{DynamicResource BorderBackground}"
-                                BorderBrush="{DynamicResource GroupBoxBackGround}"
-                                BorderThickness="1">
+                            <Border Background="{DynamicResource BorderBackground}" BorderBrush="{DynamicResource GroupBoxBackGround}" BorderThickness="1">
                                 <StackPanel>
                                     <ToggleButton AutomationProperties.Name="{local:Loc APPLY}" IsChecked="{Binding SinglePage}">
                                         <ToggleButton.Style>
@@ -1851,14 +1763,14 @@
                                                             <Setter.Value>
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <Canvas Width="16" Height="16">
-                                                                        <TextBlock Canvas.Top="0"
-                                                                            FontSize="10"
-                                                                            Text="1" />
-                                                                        <TextBlock Canvas.Left="4"
+                                                                        <TextBlock Canvas.Top="0" FontSize="10" Text="1" />
+                                                                        <TextBlock
+                                                                            Canvas.Left="4"
                                                                             Canvas.Top="2"
                                                                             FontSize="10"
                                                                             Text="2" />
-                                                                        <TextBlock Canvas.Left="8"
+                                                                        <TextBlock
+                                                                            Canvas.Left="8"
                                                                             Canvas.Top="4"
                                                                             FontSize="10"
                                                                             Text="3" />
@@ -1878,28 +1790,26 @@
                                     <UniformGrid Rows="2">
                                         <MenuItem IsCheckable="True" IsChecked="{Binding ApplyPortrait}">
                                             <MenuItem.Header>
-                                                <Rectangle Width="42"
+                                                <Rectangle
+                                                    Width="42"
                                                     Height="59.4"
                                                     Stroke="Black"
                                                     StrokeThickness="1">
                                                     <Rectangle.Effect>
-                                                        <DropShadowEffect BlurRadius="3"
-                                                            Opacity="0.33"
-                                                            ShadowDepth="3" />
+                                                        <DropShadowEffect BlurRadius="3" Opacity="0.33" ShadowDepth="3" />
                                                     </Rectangle.Effect>
                                                 </Rectangle>
                                             </MenuItem.Header>
                                         </MenuItem>
                                         <MenuItem IsCheckable="True" IsChecked="{Binding ApplyLandscape}">
                                             <MenuItem.Header>
-                                                <Rectangle Width="59.4"
+                                                <Rectangle
+                                                    Width="59.4"
                                                     Height="42"
                                                     Stroke="Black"
                                                     StrokeThickness="1">
                                                     <Rectangle.Effect>
-                                                        <DropShadowEffect BlurRadius="3"
-                                                            Opacity="0.33"
-                                                            ShadowDepth="3" />
+                                                        <DropShadowEffect BlurRadius="3" Opacity="0.33" ShadowDepth="3" />
                                                     </Rectangle.Effect>
                                                 </Rectangle>
                                             </MenuItem.Header>
@@ -1912,7 +1822,8 @@
                 </WrapPanel>
             </Expander>
         </WrapPanel>
-        <local:EypPdfViewer x:Name="PdfViewer"
+        <local:EypPdfViewer
+            x:Name="PdfViewer"
             Grid.Row="1"
             d:OpenButtonVisibility="Visible"
             local:Policy.PolicyName="EypPdfViewer"

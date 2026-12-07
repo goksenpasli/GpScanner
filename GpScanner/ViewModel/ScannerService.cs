@@ -4,5 +4,8 @@ namespace GpScanner;
 
 public class ScannerService : IScannerService
 {
-    public Scanner GetScanner() => ToolBox.Scanner;
+    public Scanner GetScanner()
+    {
+        return ToolBox.Scanner;
+    }
 }

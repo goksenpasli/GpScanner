@@ -83,14 +83,17 @@ namespace GpScanner.ViewModel
             }
         }
 
-        private void LoadFileFiltersCheckboxes() => NoneItemChecked = BatchImageFileExtensions.All(item => !item.Checked);
+        private void LoadFileFiltersCheckboxes()
+        {
+            NoneItemChecked = BatchImageFileExtensions.All(item => !item.Checked);
+        }
 
         private void LoadFromSettings()
         {
             string saved = Settings.Default.BatchImageExtensions;
             if (!string.IsNullOrWhiteSpace(saved))
             {
-                HashSet<string> enabledExts = [ .. saved.Split([ '|' ], StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToLowerInvariant()) ];
+                HashSet<string> enabledExts = [.. saved.Split(['|'], StringSplitOptions.RemoveEmptyEntries).Select(x => x.ToLowerInvariant())];
 
                 foreach (TessFiles item in BatchImageFileExtensions)
                 {

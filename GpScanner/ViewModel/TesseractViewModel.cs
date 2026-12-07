@@ -334,7 +334,7 @@ public class TesseractViewModel : InpcBase, IDataErrorInfo
 
     private ObservableCollection<TesseractOcrData> TesseractDownloadData()
     {
-        return[ new() { OcrName = "afr.traineddata", OcrLangName = "Afrikaans" }, new() { OcrName = "amh.traineddata", OcrLangName = "Amharic" }, new() { OcrName = "ara.traineddata", OcrLangName = "Arabic" }, new()
+        return [ new() { OcrName = "afr.traineddata", OcrLangName = "Afrikaans" }, new() { OcrName = "amh.traineddata", OcrLangName = "Amharic" }, new() { OcrName = "ara.traineddata", OcrLangName = "Arabic" }, new()
         {
             OcrName = "asm.traineddata",
             OcrLangName = "Assamese"

@@ -1,4 +1,5 @@
-﻿<UserControl x:Class="TwainControl.PdfSettings"
+﻿<UserControl
+    x:Class="TwainControl.PdfSettings"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:Converter="clr-namespace:TwainControl.Converter"
@@ -21,26 +22,27 @@
             <Extensions:FilePathToIconConverter x:Key="FilePathToIconConverter" />
             <Extensions:StringNullableToBooleanConverter x:Key="StringNullableToBooleanConverter" />
             <Extensions:SystemFileIconConverter x:Key="SystemFileIconConverter" />
-            <Converter:NumberRangeToColorConverter x:Key="ComboBoxNumberRangeToColorConverter"
-                MaxNumber="51"
-                MinNumber="3" />
+            <Converter:NumberRangeToColorConverter x:Key="ComboBoxNumberRangeToColorConverter" MaxNumber="51" MinNumber="3" />
         </ResourceDictionary>
     </UserControl.Resources>
     <GroupBox Background="{StaticResource GroupBoxBackGround}">
         <GroupBox.Header>
-            <CheckBox VerticalAlignment="Center"
+            <CheckBox
+                VerticalAlignment="Center"
                 VerticalContentAlignment="Center"
                 local:Policy.PolicyName="PasswordProtect"
                 AutomationProperties.Name="{local:Loc ENCRYPT}"
                 IsChecked="{Binding Scanner.PasswordProtect}">
                 <CheckBox.Content>
                     <StackPanel>
-                        <TextBlock HorizontalAlignment="Center"
+                        <TextBlock
+                            HorizontalAlignment="Center"
                             FontSize="14"
                             FontWeight="Bold"
                             Foreground="Red"
                             Text="{local:Loc ENCRYPT}" />
-                        <TextBlock VerticalAlignment="Center"
+                        <TextBlock
+                            VerticalAlignment="Center"
                             AutomationProperties.Name="{local:Loc PDFWARN}"
                             FontSize="14"
                             FontStyle="Italic"
@@ -57,10 +59,9 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition />
                 </Grid.ColumnDefinitions>
-                <TextBlock VerticalAlignment="Center"
-                    AutomationProperties.Name="{local:Loc PASSWORD}"
-                    Text="{local:Loc PASSWORD}" />
-                <PasswordBox Grid.Column="1"
+                <TextBlock VerticalAlignment="Center" AutomationProperties.Name="{local:Loc PASSWORD}" Text="{local:Loc PASSWORD}" />
+                <PasswordBox
+                    Grid.Column="1"
                     Margin="1"
                     local:Policy.PolicyName="PasswordProtect"
                     IsEnabled="{Binding Scanner.PasswordProtect}"
@@ -69,22 +70,26 @@
             </Grid>
             <Separator />
             <StackPanel IsEnabled="{Binding Scanner.PdfPassword, Converter={StaticResource StringNullableToBooleanConverter}}">
-                <CheckBox local:Policy.PolicyName="AllowPrint"
+                <CheckBox
+                    local:Policy.PolicyName="AllowPrint"
                     AutomationProperties.Name="{local:Loc ALLOWPRINT}"
                     Content="{local:Loc ALLOWPRINT}"
                     IsChecked="{Binding Scanner.AllowPrint}" />
-                <CheckBox local:Policy.PolicyName="AllowCopy"
+                <CheckBox
+                    local:Policy.PolicyName="AllowCopy"
                     AutomationProperties.Name="{local:Loc ALLOWCOPY}"
                     Content="{local:Loc ALLOWCOPY}"
                     IsChecked="{Binding Scanner.AllowCopy}" />
-                <CheckBox local:Policy.PolicyName="AllowEdit"
+                <CheckBox
+                    local:Policy.PolicyName="AllowEdit"
                     AutomationProperties.Name="{local:Loc ALLOWEDIT}"
                     Content="{local:Loc ALLOWEDIT}"
                     IsChecked="{Binding Scanner.AllowEdit}" />
             </StackPanel>
             <GroupBox>
                 <StackPanel>
-                    <Extensions:ButtonedTextBox VerticalContentAlignment="Center"
+                    <Extensions:ButtonedTextBox
+                        VerticalContentAlignment="Center"
                         local:Policy.PolicyName="UserName"
                         CopyButtonVisibility="Collapsed"
                         IsEnabled="{Binding IsAdministrator}"
@@ -99,7 +104,8 @@
                             </Image.Source>
                         </Image>
                     </Extensions:ButtonedTextBox>
-                    <Extensions:ButtonedTextBox VerticalContentAlignment="Center"
+                    <Extensions:ButtonedTextBox
+                        VerticalContentAlignment="Center"
                         local:Policy.PolicyName="CreatorAppName"
                         CopyButtonVisibility="Collapsed"
                         IsEnabled="{Binding IsAdministrator}"
@@ -125,12 +131,14 @@
                         </Image>
                         <UniformGrid Columns="2" Rows="2">
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc CWIDTH}" />
-                            <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc CWIDTH}"
+                            <Extensions:NumericUpDown
+                                AutomationProperties.Name="{local:Loc CWIDTH}"
                                 Minimum="1"
                                 StringFormat="{}{0} CM"
                                 Value="{Binding Path=CustomPaperWidth, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock VerticalAlignment="Center" Text="{local:Loc CHEIGHT}" />
-                            <Extensions:NumericUpDown AutomationProperties.Name="{local:Loc CHEIGHT}"
+                            <Extensions:NumericUpDown
+                                AutomationProperties.Name="{local:Loc CHEIGHT}"
                                 Minimum="1"
                                 StringFormat="{}{0} CM"
                                 Value="{Binding Path=CustomPaperHeight, Source={x:Static properties:Settings.Default}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
@@ -147,12 +155,11 @@
                                 <Run AutomationProperties.Name="{local:Loc RES}" Text="{local:Loc RES}" />
                                 <Run Text="{Binding Path=ImgLoadResolution, Mode=OneWay, Source={x:Static properties:Settings.Default}, StringFormat={}{0} DPI}" />
                             </TextBlock>
-                            <ToggleButton Content="°"
-                                FontFamily="Wingdings"
-                                IsChecked="{Binding DpiSnap}" />
+                            <ToggleButton Content="°" FontFamily="Wingdings" IsChecked="{Binding DpiSnap}" />
                         </StackPanel>
                     </HeaderedContentControl.Header>
-                    <Slider AutomationProperties.Name="{local:Loc RES}"
+                    <Slider
+                        AutomationProperties.Name="{local:Loc RES}"
                         IsSnapToTickEnabled="{Binding DpiSnap, Mode=OneWay}"
                         Maximum="1200"
                         Minimum="72"
@@ -170,7 +177,8 @@
                             <Run Text="{Binding Path=BwThreshold, Mode=OneWay, Source={x:Static properties:Settings.Default}, StringFormat={}{0}}" />
                         </TextBlock>
                     </HeaderedContentControl.Header>
-                    <Slider IsSnapToTickEnabled="True"
+                    <Slider
+                        IsSnapToTickEnabled="True"
                         Maximum="255"
                         Minimum="1"
                         SmallChange="1"
@@ -179,7 +187,8 @@
                 </HeaderedContentControl>
             </UniformGrid>
             <Separator />
-            <CheckBox local:Policy.PolicyName="ApplyPdfSaveOcr"
+            <CheckBox
+                local:Policy.PolicyName="ApplyPdfSaveOcr"
                 AutomationProperties.Name="{local:Loc OCR}"
                 IsChecked="{Binding Scanner.ApplyPdfSaveOcr}"
                 IsEnabled="{Binding Source={x:Static tesseract:Ocr.TesseractDataExists}}">
@@ -187,34 +196,33 @@
                     <TextBlock TextWrapping="Wrap">
                         <Run AutomationProperties.Name="{local:Loc FILE}" Text="{local:Loc FILE}" />
                         <Run Text="{local:Loc OCR}" />
-                        <Run AutomationProperties.Name="{local:Loc OCRTIME}"
+                        <Run
+                            AutomationProperties.Name="{local:Loc OCRTIME}"
                             FontWeight="Bold"
                             Foreground="Red"
                             Text="{local:Loc OCRTIME}" />
                     </TextBlock>
                 </CheckBox.Content>
             </CheckBox>
-            <CheckBox local:Policy.PolicyName="ApplyPdfInternalOcr"
-                AutomationProperties.Name="{local:Loc PDFINTERNALDESC}"
-                IsChecked="{Binding Path=UsePdfInternalTextData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
+            <CheckBox local:Policy.PolicyName="ApplyPdfInternalOcr" AutomationProperties.Name="{local:Loc PDFINTERNALDESC}" IsChecked="{Binding Path=UsePdfInternalTextData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
                 <CheckBox.Content>
                     <TextBlock TextWrapping="Wrap">
                         <Run AutomationProperties.Name="{local:Loc PDFINTERNAL}" Text="{local:Loc PDFINTERNAL}" />
-                        <Run FontWeight="Bold"
-                            Foreground="Red"
-                            Text="{local:Loc PDFINTERNALDESC}" />
+                        <Run FontWeight="Bold" Foreground="Red" Text="{local:Loc PDFINTERNALDESC}" />
                     </TextBlock>
                 </CheckBox.Content>
             </CheckBox>
             <Separator />
-            <CheckBox local:Policy.PolicyName="ApplyDataBaseOcr"
+            <CheckBox
+                local:Policy.PolicyName="ApplyDataBaseOcr"
                 AutomationProperties.Name="{local:Loc ADDOCRTODB}"
                 IsChecked="{Binding Scanner.ApplyDataBaseOcr}"
                 IsEnabled="{Binding Source={x:Static tesseract:Ocr.TesseractDataExists}}">
                 <CheckBox.Content>
                     <TextBlock TextWrapping="Wrap">
                         <Run Text="{local:Loc ADDOCRTODB}" />
-                        <Run AutomationProperties.Name="{local:Loc ADDOCRTOOLTIP}"
+                        <Run
+                            AutomationProperties.Name="{local:Loc ADDOCRTOOLTIP}"
                             FontWeight="Bold"
                             Foreground="Red"
                             Text="{local:Loc ADDOCRTOOLTIP}" />
@@ -224,28 +232,21 @@
             <Separator />
             <CheckBox local:Policy.PolicyName="UseMozJpegEncoding" IsChecked="{Binding Scanner.UseMozJpegEncoding}">
                 <CheckBox.Content>
-                    <TextBlock FontWeight="Bold"
-                        Foreground="{StaticResource Colorfull}"
-                        Text="MOZJPEG" />
+                    <TextBlock FontWeight="Bold" Foreground="{StaticResource Colorfull}" Text="MOZJPEG" />
                 </CheckBox.Content>
             </CheckBox>
-            <CheckBox VerticalContentAlignment="Center"
-                local:Policy.PolicyName="UseDeskewAngle"
-                IsChecked="{Binding Path=UseDeskewAngle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
+            <CheckBox VerticalContentAlignment="Center" local:Policy.PolicyName="UseDeskewAngle" IsChecked="{Binding Path=UseDeskewAngle, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Static properties:Settings.Default}}">
                 <CheckBox.Content>
                     <TextBlock>
                         <InlineUIContainer BaselineAlignment="Center">
-                            <Extensions:AngleGauge Width="16"
+                            <Extensions:AngleGauge
+                                Width="16"
                                 Height="16"
                                 Margin="1"
                                 Angle="90" />
                         </InlineUIContainer>
-                        <Run AutomationProperties.Name="{local:Loc FILE}"
-                            BaselineAlignment="Subscript"
-                            Text="{local:Loc FILE}" />
-                        <Run AutomationProperties.Name="{local:Loc LOAD}"
-                            BaselineAlignment="Subscript"
-                            Text="{local:Loc LOAD}" />
+                        <Run AutomationProperties.Name="{local:Loc FILE}" BaselineAlignment="Subscript" Text="{local:Loc FILE}" />
+                        <Run AutomationProperties.Name="{local:Loc LOAD}" BaselineAlignment="Subscript" Text="{local:Loc LOAD}" />
                     </TextBlock>
                 </CheckBox.Content>
             </CheckBox>
@@ -279,9 +280,7 @@
                                                 </MultiBinding>
                                             </Image.Source>
                                         </Image>
-                                        <TextBlock FontFamily="Wingdings"
-                                            FontSize="16"
-                                            Text="è" />
+                                        <TextBlock FontFamily="Wingdings" FontSize="16" Text="è" />
                                         <Image Width="32" Height="32">
                                             <Image.Effect>
                                                 <Extensions:BlackWhiteEffect Threshold="0.8" />
@@ -305,7 +304,8 @@
                         </Image>
                     </InlineUIContainer>
                 </TextBlock>
-                <ComboBox AutomationProperties.Name="{local:Loc BW}"
+                <ComboBox
+                    AutomationProperties.Name="{local:Loc BW}"
                     FontWeight="Bold"
                     Foreground="{Binding Mode=OneWay, Path=SelectedItem, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource ComboBoxNumberRangeToColorConverter}}"
                     ItemsSource="{Binding Jb2SaturationValues}"
@@ -314,7 +314,8 @@
                     <Run Text="{local:Loc BW}" />
                     <Run AutomationProperties.Name="{local:Loc THRESHOLD}" Text="{local:Loc THRESHOLD}" />
                 </TextBlock>
-                <ComboBox FontWeight="Bold"
+                <ComboBox
+                    FontWeight="Bold"
                     Foreground="{Binding Mode=OneWay, Path=SelectedItem, RelativeSource={RelativeSource Mode=Self}, Converter={StaticResource ComboBoxNumberRangeToColorConverter}}"
                     ItemsSource="{Binding Jb2ThresholdValues}"
                     SelectedItem="{Binding Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Path=Jb2Threshold, Source={x:Static properties:Settings.Default}}" />

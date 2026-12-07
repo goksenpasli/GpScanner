@@ -45,9 +45,15 @@ public class SplitButton : ButtonBase
 
     public bool TopMost { get => (bool)GetValue(TopMostProperty); set => SetValue(TopMostProperty, value); }
 
-    public static bool GetAlwaysOnTop(DependencyObject obj) => (bool)obj.GetValue(AlwaysOnTopProperty);
+    public static bool GetAlwaysOnTop(DependencyObject obj)
+    {
+        return (bool)obj.GetValue(AlwaysOnTopProperty);
+    }
 
-    public static void SetAlwaysOnTop(DependencyObject obj, bool value) => obj.SetValue(AlwaysOnTopProperty, value);
+    public static void SetAlwaysOnTop(DependencyObject obj, bool value)
+    {
+        obj.SetValue(AlwaysOnTopProperty, value);
+    }
 
     public override void OnApplyTemplate()
     {
@@ -78,5 +84,8 @@ public class SplitButton : ButtonBase
         }
     }
 
-    private void PART_Popup_Closed(object sender, EventArgs e) => _toggleButton.IsChecked = false;
+    private void PART_Popup_Closed(object sender, EventArgs e)
+    {
+        _toggleButton.IsChecked = false;
+    }
 }

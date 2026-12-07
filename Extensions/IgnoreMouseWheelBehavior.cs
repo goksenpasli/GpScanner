@@ -7,9 +7,15 @@ public static class IgnoreMouseWheelBehavior
 {
     public static readonly DependencyProperty IgnoreMouseWheelProperty = DependencyProperty.RegisterAttached("IgnoreMouseWheel", typeof(bool), typeof(IgnoreMouseWheelBehavior), new PropertyMetadata(false, OnIgnoreMouseWheelChanged));
 
-    public static bool GetIgnoreMouseWheel(UIElement element) => (bool)element.GetValue(IgnoreMouseWheelProperty);
+    public static bool GetIgnoreMouseWheel(UIElement element)
+    {
+        return (bool)element.GetValue(IgnoreMouseWheelProperty);
+    }
 
-    public static void SetIgnoreMouseWheel(UIElement element, bool value) => element.SetValue(IgnoreMouseWheelProperty, value);
+    public static void SetIgnoreMouseWheel(UIElement element, bool value)
+    {
+        element.SetValue(IgnoreMouseWheelProperty, value);
+    }
 
     private static void OnIgnoreMouseWheelChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
